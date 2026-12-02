@@ -88,7 +88,7 @@ async function probeSeat(code, seat) {
     ms = await c.firstWelcomeMs(3000);
     res = ms !== null ? 'in' : 'no welcome';
   }
-  try { c.ws.close(); } catch { /* closed already */ }
+  try { c.ws.close(); } catch {}
   return { res, ms };
 }
 
@@ -100,7 +100,7 @@ async function probeStranger(code) {
     await sleep(500);
   }
   const res = ok && c.welcome() ? 'in' : `HTTP ${c.status} ${c.errors()}`;
-  try { c.ws.close(); } catch { /* closed already */ }
+  try { c.ws.close(); } catch {}
   return res;
 }
 
@@ -126,7 +126,7 @@ const wrong = open(code, { playerId: hw.playerId, token: 'x'.repeat(32) });
 await wrong.ready;
 await sleep(1200);
 verdict('wrong token is a silent stranger', !wrong.welcome() && wrong.closed === null && wrong.errors().length === 0, `welcome ${!!wrong.welcome()}, closed ${JSON.stringify(wrong.closed)}`);
-try { wrong.ws.close(); } catch { /* closed already */ }
+try { wrong.ws.close(); } catch {}
 
 const h1 = await rawHeader(code, null);
 const h2 = await rawHeader(code, 'foo');
@@ -138,7 +138,7 @@ verdict('response never echoes the seat entry', h3.status === '101' && h3.protoc
 seatSocket = open(code, hw);
 await seatSocket.ready;
 await seatSocket.firstWelcomeMs(3000);
-const keep = setInterval(() => { try { seatSocket.ws.send('ping'); } catch { /* closed already */ } }, 25_000);
+const keep = setInterval(() => { try { seatSocket.ws.send('ping'); } catch {} }, 25_000);
 
 log('phase P: personal pause in a started game');
 const pcode = await create();
@@ -171,7 +171,7 @@ await back.firstWelcomeMs(3000);
 await sleep(800);
 const cleared = pl[0].lastView()?.players.find((p) => p.id === pw.playerId)?.pausedUntil === null;
 verdict('returning through the seat clears the pause', cleared, `cleared ${cleared}`);
-for (const c of [...pl, back]) try { c.ws.close(); } catch { /* closed already */ }
+for (const c of [...pl, back]) try { c.ws.close(); } catch {}
 
 log('phase A: 66 stalled sockets (never read, never answer a close) in the room with the seated player');
 const codes = {};
@@ -209,7 +209,7 @@ for (let i = 1; i <= 130; i += 1) {
   const c = open('BCDFG');
   const ok = await c.ready;
   if (!ok && c.status === 429 && first429 === null) first429 = i;
-  try { c.ws.close(); } catch { /* closed already */ }
+  try { c.ws.close(); } catch {}
 }
 verdict('upgrade limit answers 429', first429 !== null && first429 >= 60 && first429 <= 125, `first 429 at upgrade ${first429} (pass: between 60 and 125; limit is 120 per minute and approximate)`);
 

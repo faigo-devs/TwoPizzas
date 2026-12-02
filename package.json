@@ -10,7 +10,8 @@
     "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"core/test/*.test.ts\" \"app/i18n/test/*.test.ts\" \"app/game/test/*.test.ts\"",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "check": "node scripts/check-dist.mjs",
-    "test:all": "npm test && npm --prefix worker test && node --test scripts/check-dist.test.mjs"
+    "test:all": "npm test && npm --prefix worker test && node --test scripts/check-dist.test.mjs scripts/code-rules.test.mjs",
+    "rules": "node scripts/code-rules.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.0",

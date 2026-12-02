@@ -744,6 +744,16 @@ a decision that no longer holds is marked superseded with the id that replaces i
   tool pinned a vulnerable `ws` (dev server only, never deployed), so `worker/package.json` overrides it to the fixed
   8.23 line until the tool's own pin moves. Astro moved to 7.4.14 for two moderate advisories; it needs Node 22.23.4
   or later.
+- **D-124.** Two anti-slop checks run in `npm run test:all`, so also in CI. `app/i18n/test/slop.test.ts` refuses, in
+  both languages, the filler words and phrases of generated text (a fixed list per language, matched as whole words),
+  the em dash, emoji, stacked `!?`, three dots and a word written twice in a row (also inside plural forms). The en
+  dash stays, because it writes ranges such as 3–6; "really" and "de fapt" stay, because they mark a real contrast.
+  `scripts/code-rules.mjs` (also `npm run rules`) enforces the comment rule of `CLAUDE.md` on every code file: no prose
+  comment in any syntax (`//`, `/* */`, `<!-- -->`, `#` in YAML, TOML and `.htaccess`), doc comments only in
+  multi-line layout and at most two sentences, no `@ts-ignore` or `@ts-nocheck`, no `any`, no `debugger`, and no
+  `console` call outside `scripts/` and the log port in `worker/src/index.ts`. It reads strings, template literals and
+  regular expressions so that `//` inside them is not a comment, and lets directives (`@ts-expect-error`,
+  `eslint-disable`, `///` references, a shebang) through.
 
 ## 11. Sources
 

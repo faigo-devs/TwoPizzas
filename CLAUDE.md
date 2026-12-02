@@ -35,7 +35,8 @@ npm run dev         # client; proxies /api/room to a local `wrangler dev` on 127
 npm run build       # static page into dist/, then the policy hashes
 npm run check       # output check of dist/
 npm test            # engine and copy tests (node --test, type stripping)
-npm run test:all    # root, room server and output-check tests together
+npm run test:all    # root, room server, output-check and code-rule tests together
+npm run rules       # code rules alone: prose comments, doc comment shape, any, console, debugger
 npm run typecheck
 cd worker && npm test && npm run check   # room server tests and dry-run bundle
 cd worker && npm run bench                # room cost per action, with the time budget asserted
@@ -48,6 +49,8 @@ node scripts/staging-check.mjs https://<staging host>   # room server limits on 
 - **No prose comments in code**, in any syntax (`//`, `#`, `/* */`, `<!-- -->`, section markers, commented-out code).
   API doc comments on exported symbols stay, one or two sentences, always in multi-line layout (opening and closing on
   their own lines). Whatever needs explaining goes to `docs/spec.md`, section 10, before it is removed from a file.
+  `scripts/code-rules.mjs` enforces this rule, and `app/i18n/test/slop.test.ts` keeps filler phrases out of the copy
+  (D-124).
 - No names of people, no email addresses, no mentions, in code, documents, commits or copy. Colleagues by role only.
   The one exception is the firm's contact address for data-protection requests, which the owner chose to publish in
   the privacy text; it is written only in `app/i18n/identity.ts`.
