@@ -754,6 +754,13 @@ a decision that no longer holds is marked superseded with the id that replaces i
   `console` call outside `scripts/` and the log port in `worker/src/index.ts`. It reads strings, template literals and
   regular expressions so that `//` inside them is not a comment, and lets directives (`@ts-expect-error`,
   `eslint-disable`, `///` references, a shebang) through.
+- **D-125.** The lobby agenda note comes from the framework profile (`agendaNote`): Scrum keeps "game minutes, not
+  real timeboxes", Kanban says that Kanban has no timeboxes and the clock only fits the session into under an hour,
+  because the Kanban Guide prescribes no events and no timeboxes. With it, the seven minors of the final fidelity
+  review are applied: "in this game" before the tour's done rule, the full Sprint Backlog definition on the tour
+  board, any Developer selects in talk with the Product Owner, the Developers vote on the goal the game offers,
+  "usually" instead of "should" for the Kanban retrospective, WIP limit marked as a common practice in the Kanban
+  tour, and the Scrum tour's example action no longer a WIP limit.
 
 ## 11. Sources
 

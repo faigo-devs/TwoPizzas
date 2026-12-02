@@ -8,6 +8,7 @@ import { Panel } from '../../ui/Hero.tsx';
 import { PlayerList, RoomCode } from '../../ui/Lobby.tsx';
 import { act, copyCode } from '../controller.ts';
 import { avatarOf, facilitatorRole, key, playerName } from '../format.ts';
+import { profileOf } from '../framework.ts';
 import type { AppState } from '../store.ts';
 
 export interface LobbyProps {
@@ -22,7 +23,7 @@ function Agenda({ view, t }: { view: PlayerView; t: Translate }) {
   return (
     <details class="lg-obs lg-obs--fold lg-agenda">
       <summary>{t('lobby.agenda.title')}</summary>
-      <p class="lg-muted">{t('lobby.agenda.note')}</p>
+      <p class="lg-muted">{t(profileOf(view.framework).agendaNote)}</p>
       <p class="lg-muted lg-agenda__legend">{t('lobby.agenda.legend', { first: iteration(1), second: iteration(2) })}</p>
       <ol class="lg-agenda__list">
         {entries.map((entry) => {

@@ -33,6 +33,7 @@ export interface Profile {
   readonly incrementTitle: Key;
   readonly rejectedText: Key;
   readonly dailyAsk: Key;
+  readonly agendaNote: Key;
   readonly tourTitleSuffixSteps: readonly string[];
   readonly tourSuffix: string;
 }
@@ -61,6 +62,7 @@ const scrum: Profile = {
   incrementTitle: 'inspect.increment',
   rejectedText: 'inspect.verdict.rejectedText',
   dailyAsk: 'daily.ask.goal',
+  agendaNote: 'lobby.agenda.note',
   tourTitleSuffixSteps: [],
   tourSuffix: '',
 };
@@ -89,6 +91,7 @@ const kanban: Profile = {
   incrementTitle: 'delivery.verdicts',
   rejectedText: 'inspect.verdict.rejectedTextKanban',
   dailyAsk: 'daily.ask.ready',
+  agendaNote: 'lobby.agenda.note.kanban',
   tourTitleSuffixSteps: ['review'],
   tourSuffix: '.kanban',
 };

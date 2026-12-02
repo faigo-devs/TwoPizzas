@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { sessionAgenda } from '../../../core/agenda.ts';
+import { profileOf } from '../../game/framework.ts';
 import { createT } from '../index.ts';
 
 test('D-110: the lobby agenda copy names every event, the total and the real duration range in both languages', () => {
@@ -20,6 +21,15 @@ test('D-110: the lobby agenda copy names every event, the total and the real dur
     assert.ok(t('lobby.agenda.half', { name: 'X', n: 2 }).includes('2'));
     assert.ok(t('lobby.agenda.row', { minutes: '6 / 4' }).includes('6 / 4'));
   }
+});
+
+test('D-125: the Kanban agenda note says Kanban has no timeboxes and never speaks of real ones', () => {
+  assert.equal(profileOf('kanban').agendaNote, 'lobby.agenda.note.kanban');
+  assert.equal(profileOf('scrum').agendaNote, 'lobby.agenda.note');
+  const en = createT('en')('lobby.agenda.note.kanban');
+  const ro = createT('ro')('lobby.agenda.note.kanban');
+  assert.ok(/no timeboxes/.test(en) && !/real timeboxes/.test(en));
+  assert.ok(/nu are timebox[-‑]uri/u.test(ro) && !/timebox[-‑]urile reale/u.test(ro));
 });
 
 test('D-110: the agenda note says these are game minutes, not real timeboxes', () => {

@@ -397,9 +397,8 @@ Făcută de un evaluator independent pe toate textele și pe regulile jocului, f
 - Utilizatori (`docs/reviews/user-triage-2026-11-19.md`): „Înainte” apare doar în bara de jos după sarcină; backlogul
   grupat pe teme; link de cameră pe lângă cod; durata rundelor Kanban, de urmărit în sesiunea cu oameni.
 - Mărimea paginii: JS 451 kB față de bugetul de 455 kB (D-116); împărțirea pachetului JS.
-- Fidelitate (`docs/reviews/fidelity-2026-11-19-final.md`, cu text EN și RO): nota din agenda lobby-ului pentru Kanban;
-  regula verificării în turul Scrum; glosele Sprint Backlog și Increment; „oricine poate selecta”; cine alege Sprint
-  Goal pe cardul de planificare; „ar trebui” la practicile Kanban; exemplul de acțiune din turul Scrum.
+- Fidelitate (`docs/reviews/fidelity-2026-11-19-final.md`): **toate cele 7 minore aplicate pe 2 decembrie** (D-125),
+  inclusiv cele două opționale (WIP limit „practică uzuală” în turul Kanban, exemplul de acțiune din turul Scrum).
 - Cod (`docs/reviews/code-architecture-2026-11-19-final.md`): **toate minorele închise pe 2 decembrie** (D-119–D-122):
   testul pentru cheile de text dinamice, `Guard` și `try/catch` în transporturile locale, citirea camerei reluată după
   o eroare, `shiftItem` comun pentru `plan.pull`/`plan.unpull`, limitele Kanban în `FrameworkRules`, bugetul de timp
