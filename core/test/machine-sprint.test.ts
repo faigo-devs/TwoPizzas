@@ -69,6 +69,18 @@ test('a context switch hides the item for the configured delay and the server is
   assert.equal(code(tryAct(room, 'p1', { type: 'item.open', itemId: target.id, mode: 'work' })), 'not_allowed');
 });
 
+test('D-123: a work view shows no part to a player who is not a worker of the open item', () => {
+  const room = sprintRunning(4, 1010101, solos(2));
+  const target = room.state.items.find((own) => own.status === 'todo');
+  assert.ok(target !== undefined);
+  act(room, 'p1', { type: 'item.take', itemId: target.id });
+  act(room, 'p1', { type: 'item.open', itemId: target.id, mode: 'work' });
+  wait(room, SwitchMs);
+  assert.ok(viewFor(room.state, 'p1', room.now).workspace?.part);
+  item(room, target.id).workers = [];
+  assert.equal(viewFor(room.state, 'p1', room.now).workspace, null);
+});
+
 test('D-068: submitting never says whether the answer is right', () => {
   const room = sprintRunning(4, 1020202, solos(2));
   const target = room.state.items.find((own) => own.status === 'todo');

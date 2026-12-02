@@ -192,9 +192,7 @@ function play(framework: Framework, players: number, seed: number): PlayResult {
     }
     assertInvariants(state);
     result.phases.add(state.phase.kind);
-    if (step % 25 === 0) {
-      for (const id of ids) assertNoLeak(state, viewFor(state, id, now));
-    }
+    for (const id of ids) assertNoLeak(state, viewFor(state, id, now));
     if (state.phase.kind === 'summary') result.finished = true;
     if (!acted) now += 5000;
   }

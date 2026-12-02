@@ -14,6 +14,7 @@ export interface SocketAttachment {
   playerId: string | null;
   windowStart: number;
   count: number;
+  strikes: number;
   acceptedAt: number;
   heardAt: number;
   closing: boolean;

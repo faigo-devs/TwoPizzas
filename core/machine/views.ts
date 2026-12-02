@@ -79,8 +79,9 @@ function workspaceView(s: RoomState, p: Player, now: number): WorkspaceView | nu
   if (item === undefined || item.puzzle === null) return null;
   const ready = now >= p.open.readyAt;
   if (p.open.mode === 'work') {
+    const index = item.workers.indexOf(p.id);
+    if (index < 0) return null;
     const blocked = rulesFor(s).submitBlocked(s);
-    const index = Math.max(0, item.workers.indexOf(p.id));
     const part = item.puzzle.parts[index] ?? item.puzzle.parts[0] ?? null;
     return {
       itemId: item.id,
@@ -88,7 +89,7 @@ function workspaceView(s: RoomState, p: Player, now: number): WorkspaceView | nu
       readyAt: p.open.readyAt,
       part: ready ? part : null,
       submission: null,
-      canSubmit: ready && item.status === 'doing' && item.workers.includes(p.id) && !blocked,
+      canSubmit: ready && item.status === 'doing' && !blocked,
       canVerdict: false,
     };
   }

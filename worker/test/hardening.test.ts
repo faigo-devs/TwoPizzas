@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { config } from '../../core/index.ts';
+import { CloseCodes, config } from '../../core/index.ts';
 import type { LeaderboardResponse } from '../../core/index.ts';
 import { BoardCache } from '../src/cache.ts';
 import type { EdgeStore, Stamped } from '../src/cache.ts';
@@ -25,7 +25,7 @@ test('D-036, D-037: a room gets a 256-bit secret and an independent name seed, a
   assert.notEqual(other.state().secret, state.secret);
 });
 
-test('a socket without hello is closed after ten seconds and the alarm is set for it', async () => {
+test('D-039: a socket without hello is closed after the hello timeout and the alarm is set for it', async () => {
   const h = new Harness();
   await h.create();
   const idle = await h.connect();
@@ -216,6 +216,32 @@ test('messages over the per-socket limit are dropped with rate_limited and the s
   }
   assert.ok(player.errors().filter((code) => code === 'rate_limited').length >= 5);
   assert.equal(player.closed, null);
+});
+
+test('D-123: a socket over the message limit in three consecutive windows is closed, a pause in between forgives it', async () => {
+  const h = new Harness();
+  await h.create();
+  const player = await h.join('Ana');
+  const { messagesPerWindow, messageWindowMs, messageStrikesMax } = config.room;
+  const flood = async (): Promise<void> => {
+    for (let index = 0; index <= messagesPerWindow; index += 1) {
+      await h.act(player, { type: 'lobby.volunteer', volunteer: index % 2 === 0 });
+    }
+  };
+  for (let window = 1; window < messageStrikesMax; window += 1) {
+    await flood();
+    assert.equal(player.closed, null);
+    h.clock += messageWindowMs;
+  }
+  h.clock += messageWindowMs;
+  await flood();
+  assert.equal(player.closed, null);
+  for (let window = 1; window < messageStrikesMax; window += 1) {
+    h.clock += messageWindowMs;
+    await flood();
+  }
+  assert.deepEqual(player.closed, { code: CloseCodes.policy, reason: 'rate_limited' });
+  assert.ok(h.logs.some((entry) => entry.event === 'socket_rate_closed'));
 });
 
 test('D-043: a seat whose socket has been silent for ninety seconds is marked away and the socket is closed', async () => {

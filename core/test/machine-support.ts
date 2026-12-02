@@ -86,11 +86,38 @@ function jsonOf(value: unknown): string {
 
 export function assertNoLeak(state: RoomState, view: PlayerView): void {
   const text = jsonOf(view);
-  assert.ok(!/"(answer|puzzle|seed|secret|nameSeed|rng|size|fullPart|dependencyPart|parts|token)"/u.test(text), 'forbidden key in view');
+  assert.ok(!/"(answer|puzzle|seed|secret|nameSeed|rng|size|fullPart|dependencyPart|parts|token|defect)"/u.test(text), 'forbidden key in view');
   assert.ok(!new RegExp(`(?<![0-9])${state.nameSeed}(?![0-9])`, 'u').test(text), 'name seed in view');
   for (const value of [state.secret, ...state.items.map((item) => item.seed)]) assert.ok(!text.includes(value), 'secret in view');
+  const workspace = view.workspace;
+  if (workspace !== null && workspace.part !== null) {
+    const item = state.items.find((own) => own.id === workspace.itemId);
+    assert.ok(item !== undefined && item.puzzle !== null, 'workspace part without a puzzle');
+    if (workspace.mode === 'work') {
+      const index = item.workers.indexOf(view.selfId);
+      assert.ok(index >= 0, 'work part shown to a player who is not a worker');
+      assert.deepEqual(workspace.part, item.puzzle.parts[index] ?? item.puzzle.parts[0], 'work part is not the viewer own');
+    } else {
+      assert.equal(item.reviewer, view.selfId, 'review part shown to a player who is not the reviewer');
+      assert.deepEqual(workspace.part, item.puzzle.fullPart, 'review part is not the full part');
+    }
+  }
+  const revealed = new Set(state.iterations.flatMap((iteration) => iteration.verdicts.slice(0, iteration.verdictsRevealed).map((verdict) => verdict.itemId)));
+  for (const item of view.items) {
+    if (item.outcome !== null) assert.ok(revealed.has(item.id), `outcome of ${item.id} before its reveal`);
+  }
+  const inspect = view.inspect;
+  if (inspect !== null && state.phase.kind === 'inspect') {
+    const step = state.phase.step;
+    if (view.framework === 'scrum' && 'goalMet' in inspect && step !== 'result' && step !== 'feedback') {
+      assert.deepEqual([inspect.goalMet, inspect.valueDelivered, inspect.goalBonus, inspect.velocity], [null, null, null, null], 'Sprint result before its step');
+    }
+    if (view.framework === 'kanban' && 'flow' in inspect && step !== 'flow' && step !== 'comparison') {
+      assert.deepEqual([inspect.valueDelivered, inspect.flow], [null, null], 'flow metrics before their step');
+    }
+  }
   const allowed = new Set<string>();
-  if (view.workspace?.part) allowed.add(jsonOf(view.workspace.part));
+  if (workspace?.part) allowed.add(jsonOf(workspace.part));
   if (view.workspace?.submission) allowed.add(jsonOf(view.workspace.submission));
   for (const held of view.held) allowed.add(jsonOf(held.part));
   for (const item of state.items) {
@@ -101,10 +128,6 @@ export function assertNoLeak(state: RoomState, view: PlayerView): void {
       const json = jsonOf(secret);
       if (!allowed.has(json)) assert.ok(!text.includes(json), `view leaks a part of ${item.id}`);
     }
-  }
-  const revealedAny = state.iterations.some((iteration) => iteration.verdictsRevealed > 0);
-  if (!revealedAny) {
-    assert.ok(!/"outcome":"(accepted|escaped_defect)"/u.test(text), 'verdict before reveal');
   }
   for (const iteration of state.iterations) {
     for (const note of iteration.retro.notes) {

@@ -23,6 +23,7 @@ export const config = deepFreeze({
     messageBytesMax: 2048,
     messagesPerWindow: 20,
     messageWindowMs: 5000,
+    messageStrikesMax: 3,
     createPerMinute: 5,
     reconnectGraceMs: 60_000,
     helloTimeoutMs: 5000,

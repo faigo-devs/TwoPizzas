@@ -10,7 +10,7 @@ const WsPath = /^\/api\/room\/([^/]+)\/ws$/;
 function json(status: number, body: unknown, headers: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...headers },
+    headers: { 'content-type': 'application/json', 'x-content-type-options': 'nosniff', 'cache-control': 'no-store', ...headers },
   });
 }
 
@@ -43,8 +43,23 @@ export function generateCode(random: (bytes: number) => Uint8Array): string {
   return code;
 }
 
+/**
+ * The key the per-address limits count under: an IPv4 address as it is, an IPv6 address by its /64 prefix.
+ */
+export function limitKey(address: string): string {
+  if (!address.includes(':')) return address;
+  const [head = '', tail, extra] = address.toLowerCase().split('::');
+  if (extra !== undefined) return address;
+  const front = head === '' ? [] : head.split(':');
+  const back = tail === undefined || tail === '' ? [] : tail.split(':');
+  const groups = tail === undefined ? front : [...front, ...Array<string>(Math.max(0, 8 - front.length - back.length)).fill('0'), ...back];
+  const prefix = groups.slice(0, 4);
+  if (prefix.length < 4 || !prefix.every((group) => /^[0-9a-f]{1,4}$/.test(group))) return address;
+  return `${prefix.map((group) => Number.parseInt(group, 16).toString(16)).join(':')}::/64`;
+}
+
 function addressOf(request: Request): string {
-  return request.headers.get('cf-connecting-ip') ?? 'local';
+  return limitKey(request.headers.get('cf-connecting-ip') ?? 'local');
 }
 
 async function readCapped(request: Request, max: number): Promise<string | null> {

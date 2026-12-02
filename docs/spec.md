@@ -732,6 +732,18 @@ a decision that no longer holds is marked superseded with the id that replaces i
   inlines a `const` template of the same file, expands each placeholder over a named set of values and checks both
   dictionaries. A new placeholder fails the test until it gets its set of values there; the two templates it skips
   (script lines, tour titles) are named with the test that covers them.
+- **D-123.** The minors of the final security review (2 December 2026). The per-address limits count an IPv6 address
+  by its /64 prefix (`limitKey` in `worker/src/http.ts`), since one host holds a whole /64; IPv4 stays per address. A
+  socket over the message limit in three consecutive five-second windows is closed with the policy code; a window
+  without excess resets the count, and the client reconnects as usual. Every JSON answer of the room server carries
+  `X-Content-Type-Options: nosniff`. A work view shows nothing to a player who is not a worker of the open item. The
+  random-play leak check runs on every step and checks each item's outcome against the revealed set, the viewer's own
+  part, the pre-reveal results and the `defect` key; the value of `state.rng` is not checked, because it is a draw
+  counter, small and meaningless without the secret, and would match unrelated numbers. `verify.yml` checks out
+  without keeping the token, and `audit.yml` runs `npm audit` on both packages every Monday. The room server's dev
+  tool pinned a vulnerable `ws` (dev server only, never deployed), so `worker/package.json` overrides it to the fixed
+  8.23 line until the tool's own pin moves. Astro moved to 7.4.14 for two moderate advisories; it needs Node 22.23.4
+  or later.
 
 ## 11. Sources
 

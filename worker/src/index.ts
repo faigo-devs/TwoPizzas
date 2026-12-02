@@ -31,7 +31,7 @@ function edgeStore(request: Request): EdgeStore {
       return hit === undefined ? null : ((await hit.json()) as Stamped);
     },
     async write(value) {
-      const headers = { 'content-type': 'application/json', 'cache-control': `public, max-age=${config.leaderboard.cacheSeconds}` };
+      const headers = { 'content-type': 'application/json', 'x-content-type-options': 'nosniff', 'cache-control': `public, max-age=${config.leaderboard.cacheSeconds}` };
       await caches.default.put(key, new Response(JSON.stringify(value), { headers }));
     },
   };
@@ -84,7 +84,7 @@ export class Room extends DurableObject<Env> {
     if (!admission.ok) {
       return new Response(JSON.stringify({ code: admission.code }), {
         status: admission.status,
-        headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'retry-after': '5' },
+        headers: { 'content-type': 'application/json', 'x-content-type-options': 'nosniff', 'cache-control': 'no-store', 'retry-after': '5' },
       });
     }
     const pair = new WebSocketPair();

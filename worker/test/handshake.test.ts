@@ -81,7 +81,7 @@ test('D-062: at the backstop of 128 a stranger is refused before a socket exists
   const { playerId, token } = host.welcome();
   for (let index = 0; index < config.room.socketsBackstopMax; index += 1) {
     const socket = new FakeSocket();
-    socket.attachment = { conn: `c${index}`, playerId: null, windowStart: 0, count: 0, acceptedAt: 0, heardAt: 0, closing: true };
+    socket.attachment = { conn: `c${index}`, playerId: null, windowStart: 0, count: 0, strikes: 0, acceptedAt: 0, heardAt: 0, closing: true };
     socket.closed = { code: 4003, reason: 'x' };
     h.sockets.push(socket);
   }

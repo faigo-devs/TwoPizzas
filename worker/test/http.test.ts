@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { config } from '../../core/index.ts';
 import type { LeaderboardResponse } from '../../core/index.ts';
-import { generateCode, handleRequest, parseOrigins } from '../src/http.ts';
+import { generateCode, handleRequest, limitKey, parseOrigins } from '../src/http.ts';
 import type { HttpDeps } from '../src/ports.ts';
 import { seededRandom } from './support.ts';
 
@@ -134,6 +134,36 @@ test('D-039: five rooms per minute per address, the sixth is rate limited, anoth
   const other = await handleRequest(post({ framework: 'scrum' }, { origin: Origin, 'cf-connecting-ip': '203.0.113.10' }), s.deps);
   assert.equal(other.status, 200);
   assert.ok(!s.logs.join('').includes('203.0.113'));
+});
+
+test('D-123: an IPv6 address is limited by its /64 prefix, an IPv4 address by itself', async () => {
+  assert.equal(limitKey('2001:db8:1:2:aaaa::1'), '2001:db8:1:2::/64');
+  assert.equal(limitKey('2001:0DB8:0001:0002:ffff:ffff:ffff:ffff'), '2001:db8:1:2::/64');
+  assert.equal(limitKey('2001:db8:1::5'), '2001:db8:1:0::/64');
+  assert.equal(limitKey('::1'), '0:0:0:0::/64');
+  assert.notEqual(limitKey('2001:db8:1:3::1'), limitKey('2001:db8:1:2::1'));
+  for (const kept of ['203.0.113.9', 'local', '1::2::3', 'zz:1::']) assert.equal(limitKey(kept), kept);
+  const s = setup();
+  for (let index = 0; index < config.room.createPerMinute; index += 1) {
+    const ok = await handleRequest(post({ framework: 'scrum' }, { origin: Origin, 'cf-connecting-ip': `2001:db8:1:2::${index + 1}` }), s.deps);
+    assert.equal(ok.status, 200);
+  }
+  const rotated = await handleRequest(post({ framework: 'scrum' }, { origin: Origin, 'cf-connecting-ip': '2001:db8:1:2:ffff::9' }), s.deps);
+  assert.equal(rotated.status, 429);
+  const neighbour = await handleRequest(post({ framework: 'scrum' }, { origin: Origin, 'cf-connecting-ip': '2001:db8:1:3::1' }), s.deps);
+  assert.equal(neighbour.status, 200);
+});
+
+test('D-123: every JSON answer of the room server forbids content sniffing', async () => {
+  const s = setup();
+  const answers = [
+    await handleRequest(post({ framework: 'scrum' }), s.deps),
+    await handleRequest(post('nope'), s.deps),
+    await handleRequest(new Request('https://api.example/api/room/leaderboard'), s.deps),
+    await handleRequest(new Request('https://api.example/api/room/ABCDE/ws', { headers: { upgrade: 'websocket' } }), s.deps),
+    await handleRequest(new Request('https://api.example/elsewhere'), s.deps),
+  ];
+  for (const answer of answers) assert.equal(answer.headers.get('x-content-type-options'), 'nosniff');
 });
 
 test('a bad body is bad_request', async () => {

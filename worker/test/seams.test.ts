@@ -80,10 +80,11 @@ test('the socket policy counts messages per window and closes silent sockets', (
   const socket = new FakeSocket();
   sockets.push(socket);
   const attachment = policy.attach(socket, 'c1', 'p1', 0);
-  let limited = false;
-  for (let count = 0; count <= config.room.messagesPerWindow; count += 1) limited = policy.overLimit(socket, attachment, 10);
-  assert.equal(limited, true);
-  assert.equal(policy.overLimit(socket, attachment, 10 + config.room.messageWindowMs), false);
+  let pace = 'ok';
+  for (let count = 0; count <= config.room.messagesPerWindow; count += 1) pace = policy.overLimit(socket, attachment, 10);
+  assert.equal(pace, 'limited');
+  assert.equal(policy.overLimit(socket, attachment, 10 + config.room.messageWindowMs), 'ok');
+  assert.equal(attachment.strikes, 1);
   assert.deepEqual(policy.sweep(config.room.silenceMs + 20 + config.room.messageWindowMs), ['p1']);
   assert.equal(socket.closed?.code, 4002);
 });

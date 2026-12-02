@@ -386,10 +386,12 @@ Făcută de un evaluator independent pe toate textele și pe regulile jocului, f
    metricilor urmează definițiile ghidului.
 
 ## După versiunea 1 (minore notate de evaluatori, nereparate intenționat, decizia 27)
-- Securitate (`docs/reviews/security-2026-11-19-final.md`): limitele pe adresă cu cheie IPv6 /64; închiderea unui
-  socket după încălcări repetate ale ritmului; testul de scurgeri din joc aleator mai strict (rezultatul pe element,
-  metricile de dinainte de dezvăluire); `persist-credentials: false` și urmărirea dependențelor în CI;
-  `X-Content-Type-Options` pe răspunsurile JSON ale serverului.
+- Securitate (`docs/reviews/security-2026-11-19-final.md`): **minorele m1–m5 închise pe 2 decembrie** (D-123): IPv6
+  numărat pe /64, socket închis după trei ferestre la rând peste limită, testul de scurgeri la fiecare pas și mai
+  strict, `workspaceView` fără piesă pentru cine nu lucrează la element, `persist-credentials: false` în `verify.yml`,
+  auditul săptămânal `audit.yml`, `nosniff` pe JSON. Dependențe: astro 7.4.14 (cere Node ≥22.23.4), wrangler 4.170,
+  `ws` forțat la 8.23. m6 e rezolvat de decizia 21, m7 e acceptat (D-048). Pe lista proprietarului: alertele
+  Dependabot pornite din setările repo-ului (opțional, pe lângă audit).
 - Design (`docs/reviews/design-usability-2026-11-19-fifth.md`): Pauza și Ieșirea pe desktop arată ca text simplu;
   „Ia” e scurt în română; spațiere sub „Greșeala tipică” la retrospectivă.
 - Utilizatori (`docs/reviews/user-triage-2026-11-19.md`): „Înainte” apare doar în bara de jos după sarcină; backlogul

@@ -159,7 +159,13 @@ export class RoomHandler {
       this.policy.send(socket, PongText);
       return;
     }
-    if (this.policy.overLimit(socket, attachment, now)) {
+    const pace = this.policy.overLimit(socket, attachment, now);
+    if (pace === 'abusive') {
+      this.deps.log('socket_rate_closed');
+      this.policy.close(socket, CloseCodes.policy, 'rate_limited');
+      return;
+    }
+    if (pace === 'limited') {
       this.deps.log('message_limited');
       this.policy.send(socket, { t: 'error', code: 'rate_limited' });
       return;
