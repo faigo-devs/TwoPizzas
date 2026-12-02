@@ -515,7 +515,7 @@ export function Gallery() {
         </Cell>
         <Cell label="info you hold">
           <InfoHeld
-            title="Info you hold"
+            title="Information you hold"
             hint="Only you can see this."
             itemLabel="For item"
             items={[

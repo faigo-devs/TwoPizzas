@@ -384,7 +384,7 @@ export function BoardScreen() {
           </ItemWorkspace>
           <div class="lg-stack">
             <InfoHeld
-              title="Info you hold"
+              title="Information you hold"
               hint="Only you can see this. Pass it to the team when they need it."
               itemLabel="For item"
               items={[

@@ -13,7 +13,7 @@ test('D-114: the delivery review says both that real open items keep ageing and 
 
 test('D-114: the work item age says it counts all the time, meetings included', () => {
   assert.ok(/all the time, meetings included/.test(createT('en')('kanban.metric.age.text')));
-  assert.ok(/ședințele incluse/.test(createT('ro')('kanban.metric.age.text')));
+  assert.ok(/întâlnirile incluse/.test(createT('ro')('kanban.metric.age.text')));
 });
 
 test('D-113: ending the retrospective without an action has its own confirmation in both languages', () => {

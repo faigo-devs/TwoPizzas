@@ -407,9 +407,8 @@ Făcută de un evaluator independent pe toate textele și pe regulile jocului, f
   testelor. m-7 (256 față de 128 în D-061) era deja reparat.
 - Verificatorul anti-slop (2 decembrie, cererea proprietarului; D-124): `app/i18n/test/slop.test.ts` pentru textele
   jocului și `scripts/code-rules.mjs` (`npm run rules`) pentru cod, amândouă în `npm run test:all` și în CI.
-- Limbă (`docs/reviews/language-2026-11-19-final.md`, cu textul exact): formele cu „-ul” în câteva chei, „ședințele” în
-  `kanban.metric.age.text`, `tour.limit.title`, `tour.showTask`, `lobby.agenda.note` în română, „datelor date de tine” în
-  `privacy.p7`, două formulări redundante în engleză.
+- Limbă (`docs/reviews/language-2026-11-19-final.md`): **toate cele 19 minore aplicate pe 2 decembrie**, cu textul
+  evaluatorului (în `privacy.p7` doar formularea „datelor pe care ni le-ai furnizat”, sensul neschimbat).
 
 ## Rămase pe lista proprietarului
 - Redenumirea folderului local, doar între sesiuni (pe GitHub repo-ul este deja `faigo-devs/TwoPizzas`).

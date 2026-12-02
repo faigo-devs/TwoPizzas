@@ -50,6 +50,6 @@ test('items without an estimate count 0: the planning, review and summary lines 
 });
 
 test('D-097: the Kanban wait line says more requests are coming and when the finish appears', () => {
-  assert.ok(/still coming/.test(en['work.next.waitArrivals']) && /\{label\}/.test(en['work.next.waitArrivals']));
+  assert.ok(/more requests? will arrive/.test(en['work.next.waitArrivals']) && /\{label\}/.test(en['work.next.waitArrivals']));
   assert.ok(/mai vin/.test(ro['work.next.waitArrivals']) && /\{label\}/.test(ro['work.next.waitArrivals']));
 });
