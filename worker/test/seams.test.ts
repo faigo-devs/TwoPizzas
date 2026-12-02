@@ -7,7 +7,7 @@ import { SeatRegistry } from '../src/seats.ts';
 import { SocketPolicy } from '../src/sockets.ts';
 import { FakeLeaderboard, FakeSocket, entry, seededRandom } from './support.ts';
 
-test('a seat is proven only by the token whose hash was bound', () => {
+test('D-059: a seat is proven only by the token whose hash was bound', () => {
   const seats = new SeatRegistry();
   const { playerId, token } = seats.issue(seededRandom(1));
   assert.equal(seats.verify(playerId, token), false);

@@ -12,7 +12,7 @@ test('the pause copy exists in both languages and quotes the time', () => {
   }
 });
 
-test('the privacy text on deletion names the provider recovery copies and the 30 days in both languages', () => {
+test('D-081: the privacy text on deletion names the provider recovery copies and the 30 days in both languages', () => {
   assert.ok(createT('en')('privacy.p3', privacyParams).includes('recovery copies may keep deleted data for up to 30 days'));
   assert.ok(createT('ro')('privacy.p3', privacyParams).includes('până la 30 de zile'));
 });

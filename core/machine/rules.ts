@@ -14,7 +14,16 @@ import type {
 import { cleanAgreement } from './agreements.ts';
 import { generateBacklog } from './backlog.ts';
 import { kanbanCandidates, scrumCandidates, type Candidate } from './candidates.ts';
-import { flowCycleTime, flowIterationStart, flowOpenAge, flowWorkBegin, flowWorkTick } from './flow.ts';
+import {
+  flowCycleTime,
+  flowIterationStart,
+  flowOpenAge,
+  flowWorkBegin,
+  flowWorkTick,
+  pendingArrival,
+  startBlocked,
+  submitBlocked,
+} from './flow.ts';
 import { inspectAdvance, inspectBegin, inspectReveal } from './inspect.ts';
 import {
   kanbanCleanAgreement,
@@ -49,6 +58,9 @@ export interface FrameworkRules {
   onWorkBegin(s: RoomState, half: 1 | 2): void;
   onWorkTick(s: RoomState, cutoff: number): void;
   wipCount(doing: number, reviewing: number): number;
+  startBlocked(s: RoomState): boolean;
+  submitBlocked(s: RoomState): boolean;
+  pendingArrival(s: RoomState): number | null;
   cycleTime(state: IterationState, from: number, to: number): number;
   openAge(s: RoomState, state: IterationState, startedAt: number | null): number;
   observationCandidates(s: RoomState, group: ObservationGroup): Candidate[];
@@ -88,6 +100,9 @@ const scrum: FrameworkRules = {
   onWorkBegin: () => undefined,
   onWorkTick: () => undefined,
   wipCount: (doing) => doing,
+  startBlocked: () => false,
+  submitBlocked: () => false,
+  pendingArrival: () => null,
   cycleTime: (_state, from, to) => to - from,
   openAge: (s, _state, startedAt) => s.now - (startedAt ?? s.now),
   observationCandidates: scrumCandidates,
@@ -112,6 +127,9 @@ const kanban: FrameworkRules = {
   onWorkBegin: flowWorkBegin,
   onWorkTick: flowWorkTick,
   wipCount: (doing, reviewing) => doing + reviewing,
+  startBlocked,
+  submitBlocked,
+  pendingArrival,
   cycleTime: flowCycleTime,
   openAge: flowOpenAge,
   observationCandidates: kanbanCandidates,

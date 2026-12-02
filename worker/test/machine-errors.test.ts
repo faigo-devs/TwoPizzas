@@ -17,7 +17,7 @@ async function corrupted(): Promise<{ h: Harness; players: FakeSocket[]; ids: st
   return { h, players, ids, before };
 }
 
-test('a machine exception answers the player bad_request, logs machine_error and keeps the stored state', async () => {
+test('D-090: a machine exception answers the player bad_request, logs machine_error and keeps the stored state', async () => {
   const { h, players, ids, before } = await corrupted();
   const first = players[0] as FakeSocket;
   const stored = h.storage.state() as RoomState;
@@ -32,7 +32,7 @@ test('a machine exception answers the player bad_request, logs machine_error and
   assert.equal(first.closed, null);
 });
 
-test('an alarm over a corrupt state does not throw, and backs off to the next time that needs no machine', async () => {
+test('D-090: an alarm over a corrupt state does not throw, and backs off to the next time that needs no machine', async () => {
   const { h } = await corrupted();
   const stored = h.storage.state() as RoomState;
   h.clock = (stored.phase as { timebox: { deadline: number } }).timebox.deadline + 1000;
@@ -47,7 +47,7 @@ test('an alarm over a corrupt state does not throw, and backs off to the next ti
   assert.equal(h.logs.filter((entry) => entry.event === 'machine_error').length >= 4, true);
 });
 
-test('a corrupt room still ends by its lifetime', async () => {
+test('D-090: a corrupt room still ends by its lifetime', async () => {
   const { h, players } = await corrupted();
   const state = h.storage.state() as RoomState;
   h.clock = state.createdAt + config.room.lifetimeMs;
@@ -88,7 +88,7 @@ test('D-089: a state without a numeric version is treated as outdated', async ()
   assert.deepEqual(second.errors(), ['room_not_found']);
 });
 
-test('a state of the current version is kept', async () => {
+test('D-089: a state of the current version is kept', async () => {
   const h = new Harness();
   await h.create();
   h.hibernate();

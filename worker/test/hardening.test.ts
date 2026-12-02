@@ -10,7 +10,7 @@ import { FakeSocket, Harness, seededRandom } from './support.ts';
 
 const Origin = 'https://game.example';
 
-test('a room gets a 256-bit secret and an independent name seed, and neither reaches a socket', async () => {
+test('D-036, D-037: a room gets a 256-bit secret and an independent name seed, and neither reaches a socket', async () => {
   const h = new Harness();
   await h.create();
   const state = h.state();
@@ -46,7 +46,7 @@ test('a socket that says hello in time is kept', async () => {
   assert.equal(player.closed, null);
 });
 
-test('idle sockets do not use up seats, and a full cap closes the oldest instead of refusing', async () => {
+test('D-039: idle sockets do not use up seats, and a full cap closes the oldest instead of refusing', async () => {
   const h = new Harness();
   await h.create();
   const idles: FakeSocket[] = [];
@@ -72,7 +72,7 @@ test('idle sockets do not use up seats, and a full cap closes the oldest instead
   assert.deepEqual(seventh.errors(), ['room_full']);
 });
 
-test('six players with idle sockets around them still all get a seat', async () => {
+test('D-039: six players with idle sockets around them still all get a seat', async () => {
   const h = new Harness();
   await h.create();
   for (let index = 0; index < 4; index += 1) await h.connect();
@@ -80,7 +80,7 @@ test('six players with idle sockets around them still all get a seat', async () 
   assert.equal(h.state().players.length, config.players.max);
 });
 
-test('the host removes a player: the seat is gone, the socket gets removed and a close code, the token stops working', async () => {
+test('D-041: the host removes a player: the seat is gone, the socket gets removed and a close code, the token stops working', async () => {
   const h = new Harness();
   await h.create();
   const host = await h.join('Ana');
@@ -103,7 +103,7 @@ test('the host removes a player: the seat is gone, the socket gets removed and a
   assert.deepEqual(again.errors(), ['not_allowed']);
 });
 
-test('only the host can remove, never oneself, and a refused removal writes nothing', async () => {
+test('D-041: only the host can remove, never oneself, and a refused removal writes nothing', async () => {
   const h = new Harness();
   await h.create();
   const host = await h.join('Ana');
@@ -119,7 +119,7 @@ test('only the host can remove, never oneself, and a refused removal writes noth
   assert.equal(h.state().players.length, 2);
 });
 
-test('after the start nobody is removed and nobody new joins', async () => {
+test('D-041: after the start nobody is removed and nobody new joins', async () => {
   const h = new Harness();
   await h.create();
   const players = [await h.join('Ana'), await h.join('Bob'), await h.join('Cleo')];
@@ -134,7 +134,7 @@ test('after the start nobody is removed and nobody new joins', async () => {
   assert.equal(h.state().players.length, 3);
 });
 
-test('a refused message writes nothing, moves no alarm and sends nothing to others', async () => {
+test('D-044: a refused message writes nothing, moves no alarm and sends nothing to others', async () => {
   const h = new Harness();
   await h.create();
   const host = await h.join('Ana');
@@ -149,7 +149,7 @@ test('a refused message writes nothing, moves no alarm and sends nothing to othe
   assert.equal(bob.errors().filter((code) => code === 'not_allowed').length, 5);
 });
 
-test('a no-op message writes nothing and broadcasts nothing', async () => {
+test('D-044: a no-op message writes nothing and broadcasts nothing', async () => {
   const h = new Harness();
   await h.create();
   const host = await h.join('Ana');
@@ -167,7 +167,7 @@ test('a no-op message writes nothing and broadcasts nothing', async () => {
   assert.equal(bob.sent.length, 0);
 });
 
-test('a change is one multi-key put holding only what changed', async () => {
+test('D-044: a change is one multi-key put holding only what changed', async () => {
   const h = new Harness();
   await h.create();
   assert.deepEqual(h.storage.puts, [['state', 'tokenHashes', 'meta']]);
@@ -180,7 +180,7 @@ test('a change is one multi-key put holding only what changed', async () => {
   assert.deepEqual(h.storage.puts.at(-1), ['state']);
 });
 
-test('the alarm is written only when its time changes', async () => {
+test('D-044: the alarm is written only when its time changes', async () => {
   const h = new Harness();
   await h.create();
   const host = await h.join('Ana');
@@ -191,7 +191,7 @@ test('the alarm is written only when its time changes', async () => {
   assert.equal(h.storage.alarmWrites, before);
 });
 
-test('ping is answered, never counted against the message limit, and writes nothing', async () => {
+test('D-043: ping is answered, never counted against the message limit, and writes nothing', async () => {
   const h = new Harness();
   await h.create();
   const player = await h.join('Ana');
@@ -218,7 +218,7 @@ test('messages over the per-socket limit are dropped with rate_limited and the s
   assert.equal(player.closed, null);
 });
 
-test('a seat whose socket has been silent for ninety seconds is marked away and the socket is closed', async () => {
+test('D-043: a seat whose socket has been silent for ninety seconds is marked away and the socket is closed', async () => {
   const h = new Harness();
   await h.create();
   const quiet = await h.join('Ana');
@@ -235,7 +235,7 @@ test('a seat whose socket has been silent for ninety seconds is marked away and 
   assert.equal(alive.views().at(-1)?.players.find((own) => own.id === quietId)?.connected, false);
 });
 
-test('a seat that keeps answering the automatic ping stays connected across alarms', async () => {
+test('D-043: a seat that keeps answering the automatic ping stays connected across alarms', async () => {
   const h = new Harness();
   await h.create();
   const player = await h.join('Ana');
@@ -267,7 +267,7 @@ function board(label: string): LeaderboardResponse {
   return { month: { scrum: [], kanban: [] }, allTime: { scrum: [{ framework: 'scrum', teamName: label, players: 3, score: 1, escapedDefects: 0, averageCycleMs: null, date: '2026-11-15' }], kanban: [] } };
 }
 
-test('the leaderboard is loaded once a minute, concurrent misses share one load, and a failure is not cached', async () => {
+test('D-045: the leaderboard is loaded once a minute, concurrent misses share one load, and a failure is not cached', async () => {
   let clock = 1000;
   let loads = 0;
   const cache = new BoardCache(60_000, () => clock);
@@ -361,7 +361,7 @@ function upgrade(code: string, address = '203.0.113.9'): Request {
   });
 }
 
-test('WebSocket upgrades are rate-limited per address after the code check, and a malformed code costs nothing', async () => {
+test('D-039: WebSocket upgrades are rate-limited per address after the code check, and a malformed code costs nothing', async () => {
   const setup = deps(3);
   for (let index = 0; index < 3; index += 1) assert.equal((await handleRequest(upgrade('BCDFG'), setup.deps)).status, 200);
   const limited = await handleRequest(upgrade('BCDFG'), setup.deps);
@@ -412,7 +412,7 @@ test('a room creation with a declared or streamed body over the limit is refused
   assert.equal((await handleRequest(fine, setup.deps)).status, 200);
 });
 
-test('an empty list of allowed origins lets no browser origin through', async () => {
+test('D-047: an empty list of allowed origins lets no browser origin through', async () => {
   const setup = deps();
   setup.deps.allowedOrigins = parseOrigins('');
   assert.deepEqual(setup.deps.allowedOrigins, []);

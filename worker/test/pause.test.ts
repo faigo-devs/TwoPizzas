@@ -27,7 +27,7 @@ test('D-077: a paused player whose socket falls silent keeps the item and the se
   assert.equal(players[0]?.views().at(-1)?.players[1]?.pausedUntil, until);
 });
 
-test('a reconnect with the seat ends the pause and tells the others', async () => {
+test('D-079: a reconnect with the seat ends the pause and tells the others', async () => {
   const h = new Harness();
   const players = await toSprint(h);
   const worker = players[1];

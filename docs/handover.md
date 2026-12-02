@@ -398,10 +398,11 @@ Făcută de un evaluator independent pe toate textele și pe regulile jocului, f
 - Fidelitate (`docs/reviews/fidelity-2026-11-19-final.md`, cu text EN și RO): nota din agenda lobby-ului pentru Kanban;
   regula verificării în turul Scrum; glosele Sprint Backlog și Increment; „oricine poate selecta”; cine alege Sprint
   Goal pe cardul de planificare; „ar trebui” la practicile Kanban; exemplul de acțiune din turul Scrum.
-- Cod (`docs/reviews/code-architecture-2026-11-19-final.md`): `key()` fără verificare pentru 82 de chei dinamice; un
-  error boundary în client și `try/catch` în transporturile locale; `RoomHandler.load` marchează încărcat înainte de
-  citire; `plan.pull`/`plan.unpull` scrise de două ori; bugetele de timp din benchmark; ciornele șterse și la
-  înlocuirea transportului; D-id-uri în mai multe teste.
+- Cod (`docs/reviews/code-architecture-2026-11-19-final.md`): **toate minorele închise pe 2 decembrie** (D-119–D-122):
+  testul pentru cheile de text dinamice, `Guard` și `try/catch` în transporturile locale, citirea camerei reluată după
+  o eroare, `shiftItem` comun pentru `plan.pull`/`plan.unpull`, limitele Kanban în `FrameworkRules`, bugetul de timp
+  doar sub `cd worker && npm run bench`, ciornele șterse la orice schimbare de transport, D-id-uri în titlurile
+  testelor. m-7 (256 față de 128 în D-061) era deja reparat.
 - Limbă (`docs/reviews/language-2026-11-19-final.md`, cu textul exact): formele cu „-ul” în câteva chei, „ședințele” în
   `kanban.metric.age.text`, `tour.limit.title`, `tour.showTask`, `lobby.agenda.note` în română, „datelor date de tine” în
   `privacy.p7`, două formulări redundante în engleză.

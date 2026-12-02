@@ -5,7 +5,7 @@ import { leaveInspect } from './inspect.ts';
 import { observe } from './observations.ts';
 import { computeMetrics } from './scoring.ts';
 import { enterWorkCard, recordEvent } from './transitions.ts';
-import { currentIteration, findItem, type Refusal } from './util.ts';
+import { currentIteration, shiftItem, type Refusal } from './util.ts';
 
 function planStep(s: RoomState): string | null {
   return s.phase.kind === 'plan' ? s.phase.step : null;
@@ -39,25 +39,17 @@ export function kanbanPlanAction(s: RoomState, action: StampedClientAction, p: P
   const state = currentIteration(s);
   const step = planStep(s);
   switch (action.type) {
-    case 'plan.pull': {
+    case 'plan.pull':
       if (step !== 'replenish') return 'not_allowed';
-      const item = findItem(s, action.itemId);
-      if (item === undefined) return 'bad_request';
-      if (item.status !== 'backlog' || readyCount(s) >= config.kanban.readyMax) return 'not_allowed';
-      item.status = 'todo';
-      item.iteration = state.iteration;
-      item.times.readyAt = s.now;
-      return null;
-    }
-    case 'plan.unpull': {
+      return shiftItem(s, action.itemId, 'backlog', readyCount(s) < config.kanban.readyMax, (item) => {
+        item.iteration = state.iteration;
+        item.times.readyAt = s.now;
+      });
+    case 'plan.unpull':
       if (step !== 'replenish') return 'not_allowed';
-      const item = findItem(s, action.itemId);
-      if (item === undefined) return 'bad_request';
-      if (item.status !== 'todo') return 'not_allowed';
-      item.status = 'backlog';
-      item.times.readyAt = null;
-      return null;
-    }
+      return shiftItem(s, action.itemId, 'todo', true, (item) => {
+        item.times.readyAt = null;
+      });
     case 'plan.set_limits': {
       if (step !== 'limits' || p.id !== s.facilitatorId) return 'not_allowed';
       if (!validLimit(action.inProgress) || !validLimit(action.review)) return 'bad_request';

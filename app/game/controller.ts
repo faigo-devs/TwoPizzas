@@ -66,15 +66,19 @@ function handlers(): TransportHandlers {
   };
 }
 
-function teardown(): void {
+function release(): void {
   clearDrafts();
   if (transport !== null) transport.close();
   transport = null;
+}
+
+function teardown(): void {
+  release();
   store.set({ mode: null, status: 'idle', view: null, clock: null, toast: null, connectionNote: null, scriptStep: 0, copied: false, tourStep: 0, tourSays: null, tourBaseline: null, learn: {}, said: null });
 }
 
 function connect(seat: Seat): void {
-  if (transport !== null) transport.close();
+  release();
   store.set({ mode: 'remote', status: 'connecting', view: null, clock: null, startError: null, toast: null, scriptStep: 0 });
   transport = createRemoteTransport(seat, handlers());
   transport.start();
@@ -157,7 +161,7 @@ export function takeSeatHere(): void {
 }
 
 export function startLocal(framework: Framework = 'scrum'): void {
-  if (transport !== null) transport.close();
+  release();
   store.set({ mode: 'local', status: 'connecting', view: null, clock: null, startError: null, toast: null, scriptStep: 0, busy: null });
   transport = createLocalTransport(framework, handlers(), () => {
     const t = translator(store.get().lang);
@@ -169,7 +173,7 @@ export function startLocal(framework: Framework = 'scrum'): void {
 let tourFramework: Framework = 'scrum';
 
 export function startTour(framework: Framework = 'scrum'): void {
-  if (transport !== null) transport.close();
+  release();
   tourFramework = framework;
   store.set({ mode: 'tour', status: 'connecting', view: null, clock: null, startError: null, toast: null, scriptStep: 0, busy: null, tourStep: 0, tourSays: null });
   transport = createTourTransport(framework, handlers(), () => {
@@ -200,6 +204,14 @@ export function tourRefresh(): void {
 export function tourFinish(): void {
   leave();
   store.set({ startFocus: true });
+}
+
+/**
+ * Closes a game whose page or engine failed and returns to the start screen with the error; the seat stays kept, so the same code takes it back.
+ */
+export function crashed(): void {
+  teardown();
+  store.set({ startError: 'bad_request', busy: null });
 }
 
 export function leave(): void {

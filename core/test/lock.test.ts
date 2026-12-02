@@ -5,7 +5,7 @@ import { sanitize } from '../machine/util.ts';
 import { parseClientMessage } from '../wire.ts';
 import { act, newRoom, server, tryAct } from './machine-support.ts';
 
-test('only the host locks and unlocks the lobby, and a newcomer is refused while it is locked', () => {
+test('D-041: only the host locks and unlocks the lobby, and a newcomer is refused while it is locked', () => {
   const room = newRoom({ players: 3 });
   assert.equal(tryAct(room, 'p2', { type: 'lobby.lock', locked: true }).ok, false);
   assert.equal(room.state.locked, false);
@@ -21,7 +21,7 @@ test('only the host locks and unlocks the lobby, and a newcomer is refused while
   assert.equal(server(room, { type: 'server.join', playerId: 'p9', name: null, now: room.now }).ok, true);
 });
 
-test('the lock is a lobby action only and the wire checks its shape', () => {
+test('D-041: the lock is a lobby action only and the wire checks its shape', () => {
   const room = newRoom({ players: 3 });
   act(room, 'p1', { type: 'lobby.start' });
   assert.equal(tryAct(room, 'p1', { type: 'lobby.lock', locked: true }).ok, false);

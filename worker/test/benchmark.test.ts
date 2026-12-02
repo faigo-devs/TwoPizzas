@@ -9,6 +9,7 @@ import { FakeSocket, Harness } from './support.ts';
 const Players = 6;
 const MeanBudgetMs = 25;
 const MaxBudgetMs = 250;
+const Budgeted = process.env.npm_lifecycle_event === 'bench';
 
 interface Timings {
   actions: number;
@@ -97,7 +98,7 @@ async function replay(framework: Framework): Promise<Timings> {
 }
 
 for (const framework of ['scrum', 'kanban'] as const) {
-  test(`a full six-player ${framework} game through the room handler stays within the cost budget`, async (t) => {
+  test(`D-091: a full six-player ${framework} game through the room handler stays within the cost budget when run with npm run bench`, async (t) => {
     const timings = await replay(framework);
     t.diagnostic(`${framework}: ${timings.actions} actions, ${timings.refused} refused`);
     t.diagnostic(line('handler per action', timings.totalMs));
@@ -105,6 +106,7 @@ for (const framework of ['scrum', 'kanban'] as const) {
     t.diagnostic(line('fingerprint (two per action)', timings.fingerprintMs));
     t.diagnostic(line('views and their keys (six per action)', timings.viewsMs));
     assert.ok(timings.actions > 100);
+    if (!Budgeted) return;
     assert.ok(stats(timings.totalMs).mean < MeanBudgetMs, 'mean cost per action is over the budget');
     assert.ok(stats(timings.totalMs).max < MaxBudgetMs, 'slowest action is over the budget');
   });

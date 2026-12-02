@@ -9,6 +9,7 @@ import {
   findItem,
   isCard,
   median,
+  shiftItem,
   type Refusal,
 } from './util.ts';
 
@@ -149,23 +150,14 @@ export function planAction(s: RoomState, action: StampedClientAction, p: Player)
       setStep(s, 'commit');
       return null;
     }
-    case 'plan.pull': {
+    case 'plan.pull':
       if (step !== 'commit') return 'not_allowed';
-      const item = findItem(s, action.itemId);
-      if (item === undefined) return 'bad_request';
-      if (item.status !== 'backlog') return 'not_allowed';
-      item.status = 'todo';
-      item.iteration = state.iteration;
-      return null;
-    }
-    case 'plan.unpull': {
+      return shiftItem(s, action.itemId, 'backlog', true, (item) => {
+        item.iteration = state.iteration;
+      });
+    case 'plan.unpull':
       if (step !== 'commit') return 'not_allowed';
-      const item = findItem(s, action.itemId);
-      if (item === undefined) return 'bad_request';
-      if (item.status !== 'todo') return 'not_allowed';
-      item.status = 'backlog';
-      return null;
-    }
+      return shiftItem(s, action.itemId, 'todo', true, () => undefined);
     default:
       return 'not_allowed';
   }

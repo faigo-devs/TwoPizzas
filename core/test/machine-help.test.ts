@@ -216,7 +216,7 @@ test('the missing information proposals follow blocked items or the answer', () 
   }
 });
 
-test('no proposal states a count or a wait of zero, whatever the answers say', () => {
+test('D-107: no proposal states a count or a wait of zero, whatever the answers say', () => {
   const answers = { wait: 'info', unfinished: 'other', defects: 'rushed' };
   const zeroes = ['slowed.info', 'slowed.unfinished', 'slowed.defects', 'slowed.review', 'slowed.pair'];
   for (const framework of Both) {
@@ -338,7 +338,7 @@ test('nothing offered in a Kanban room mentions goals, estimates or velocity', (
   }
 });
 
-test('no observation of a played game states a count of zero', () => {
+test('D-107: no observation of a played game states a count of zero', () => {
   for (const framework of Both) {
     const state = JSON.parse(finished(framework)) as RoomState;
     assert.ok(state.observations.length > 0);

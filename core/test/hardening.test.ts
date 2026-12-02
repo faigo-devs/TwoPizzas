@@ -15,7 +15,7 @@ function itemKeys(room: ReturnType<typeof newRoom>): unknown[] {
   return room.state.items.map((own) => [own.kind, own.size, own.value, own.subject, own.seed]);
 }
 
-test('two secrets with one name seed give the same team names but different items and answers', () => {
+test('D-036, D-037: two secrets with one name seed give the same team names but different items and answers', () => {
   const a = createRoom({ code: 'BCDFG', framework: 'scrum', secret: testSecret('a'), nameSeed: 4242, now: 1000 });
   const b = createRoom({ code: 'BCDFG', framework: 'scrum', secret: testSecret('b'), nameSeed: 4242, now: 1000 });
   assert.equal(a.teamName, b.teamName);
@@ -37,7 +37,7 @@ test('the same secret always gives the same game', () => {
   assert.deepEqual(run(), run());
 });
 
-test('no view of a started room holds the secret, the name seed or an item key, and the name seed does not reproduce the game', () => {
+test('D-036, D-037: no view of a started room holds the secret, the name seed or an item key, and the name seed does not reproduce the game', () => {
   const room = startedRoom(4, 31337, true);
   const joined = room.state.players.map((own) => JSON.stringify(viewFor(room.state, own.id, room.now))).join('\n');
   assert.ok(!joined.includes(room.state.secret));
@@ -50,7 +50,7 @@ test('no view of a started room holds the secret, the name seed or an item key, 
   assert.ok(replica.state.items.every((own) => !mine.has(own.seed)));
 });
 
-test('an item shows no workers needed before it is started and the number afterwards', () => {
+test('D-038: an item shows no workers needed before it is started and the number afterwards', () => {
   const room = startedRoom(4, 515151, true);
   assert.ok(room.state.items.length > 0);
   for (const player of room.state.players) {
@@ -69,7 +69,7 @@ test('an item shows no workers needed before it is started and the number afterw
   assert.equal(seen?.workersNeeded, target.workersNeeded);
 });
 
-test('the host removes a player in the lobby; nobody else can, not oneself, not an unknown id', () => {
+test('D-041: the host removes a player in the lobby; nobody else can, not oneself, not an unknown id', () => {
   const room = newRoom({ players: 4 });
   assert.equal(code(tryAct(room, 'p2', { type: 'lobby.kick', targetId: 'p3' })), 'not_allowed');
   assert.equal(code(tryAct(room, 'p1', { type: 'lobby.kick', targetId: 'p1' })), 'not_allowed');
@@ -85,7 +85,7 @@ test('the host removes a player in the lobby; nobody else can, not oneself, not 
   assert.ok(!viewFor(room.state, 'p2', room.now).controls.includes('kick_player'));
 });
 
-test('a removed seat can be filled again and the facilitator role follows the remaining players', () => {
+test('D-041: a removed seat can be filled again and the facilitator role follows the remaining players', () => {
   const room = newRoom({ players: 3 });
   act(room, 'p2', { type: 'lobby.volunteer', volunteer: true });
   assert.equal(room.state.facilitatorId, 'p2');
@@ -95,14 +95,14 @@ test('a removed seat can be filled again and the facilitator role follows the re
   assert.equal(joined.ok, true);
 });
 
-test('nobody is removed once the game has started', () => {
+test('D-041: nobody is removed once the game has started', () => {
   const room = newRoom({ players: 3 });
   act(room, 'p1', { type: 'lobby.start' });
   assert.equal(code(tryAct(room, 'p1', { type: 'lobby.kick', targetId: 'p2' })), 'not_allowed');
   assert.equal(room.state.players.length, 3);
 });
 
-test('the wire accepts a well-formed kick only', () => {
+test('D-041: the wire accepts a well-formed kick only', () => {
   assert.deepEqual(parseClientMessage('{"t":"do","action":{"type":"lobby.kick","targetId":"abc_1-2"}}'), {
     t: 'do',
     action: { type: 'lobby.kick', targetId: 'abc_1-2' },

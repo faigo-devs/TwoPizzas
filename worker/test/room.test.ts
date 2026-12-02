@@ -13,6 +13,21 @@ test('create makes a lobby room once', async () => {
   assert.equal(state.players.length, 0);
 });
 
+test('D-119: a failed storage read is retried and never lets create overwrite the stored room', async () => {
+  const h = new Harness();
+  assert.equal(await h.create('kanban'), true);
+  const before = JSON.stringify(h.storage.data.get('state'));
+  h.hibernate();
+  const read = h.storage.get.bind(h.storage);
+  h.storage.get = async () => {
+    throw new Error('storage down');
+  };
+  await assert.rejects(h.create('scrum'));
+  h.storage.get = read;
+  assert.equal(await h.create('scrum'), false);
+  assert.equal(JSON.stringify(h.storage.data.get('state')), before);
+});
+
 test('an unknown room refuses a socket with room_not_found', async () => {
   const h = new Harness();
   const socket = await h.connect();

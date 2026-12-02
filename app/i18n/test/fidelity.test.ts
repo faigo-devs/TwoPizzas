@@ -20,7 +20,7 @@ test('the visible Kanban plan note says the Guide defines no roles', () => {
   assert.ok(/nu definește roluri/.test(ro['phase.kanban.plan.practice']));
 });
 
-test('the real duration of every Scrum event is a line of its own and the timebox gloss exists', () => {
+test('D-086: the real duration of every Scrum event is a line of its own and the timebox gloss exists', () => {
   for (const event of ['plan', 'work', 'daily', 'inspect', 'retro']) {
     assert.ok(`phase.scrum.${event}.real` in en && `phase.scrum.${event}.real` in ro);
   }
@@ -49,7 +49,7 @@ test('items without an estimate count 0: the planning, review and summary lines 
   assert.ok(/fără estimare contează 0/.test(ro['commit.unestimated']) && /fără estimare contează 0/.test(ro['summary.velocityNote']) && /fără estimare contează 0/.test(ro['inspect.velocityNote']));
 });
 
-test('the Kanban wait line says more requests are coming and when the finish appears', () => {
+test('D-097: the Kanban wait line says more requests are coming and when the finish appears', () => {
   assert.ok(/still coming/.test(en['work.next.waitArrivals']) && /\{label\}/.test(en['work.next.waitArrivals']));
   assert.ok(/mai vin/.test(ro['work.next.waitArrivals']) && /\{label\}/.test(ro['work.next.waitArrivals']));
 });

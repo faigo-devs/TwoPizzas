@@ -1,5 +1,4 @@
 import type { ItemAction, Player, RoomState, WorkItem, WorkMode } from '../types.ts';
-import { startBlocked } from './flow.ts';
 import { rulesFor } from './rules.ts';
 import { isBlocked, isRunning, isWalk, waitsForPair } from './util.ts';
 
@@ -13,7 +12,7 @@ function onBoard(s: RoomState): boolean {
 export function canTake(s: RoomState, p: Player, item: WorkItem): boolean {
   if (!onBoard(s) || item.workers.includes(p.id)) return false;
   if (item.status === 'backlog') return rulesFor(s).backlogPull && isRunning(s);
-  if (item.status === 'todo') return isRunning(s) && !startBlocked(s);
+  if (item.status === 'todo') return isRunning(s) && !rulesFor(s).startBlocked(s);
   return item.status === 'doing' && waitsForPair(item);
 }
 

@@ -134,7 +134,7 @@ test('goal votes pick the Sprint Goal and the facilitator confirms it', () => {
   assert.equal(room.state.phase.kind === 'plan' ? room.state.phase.step : '', 'estimate');
 });
 
-test('the goal step gives the client every item of each offered theme, in backlog order', () => {
+test('D-111: the goal step gives the client every item of each offered theme, in backlog order', () => {
   const room = startedRoom(4, 6060606);
   begin(room);
   const view = scrumViewOf(room.state, 'p1', room.state.now);
@@ -334,7 +334,7 @@ test('controls tell each player what they may do right now', () => {
   assert.equal(viewFor(room.state, 'p2', room.now).script, null);
 });
 
-test('the planning view carries the capacity: present Developers and the minutes of work in the Sprint', () => {
+test('D-102: the planning view carries the capacity: present Developers and the minutes of work in the Sprint', () => {
   const room = startedRoom(4, 4242424);
   begin(room);
   const expectedMinutes = (2 * config.timeboxMs.workHalf) / 60_000;

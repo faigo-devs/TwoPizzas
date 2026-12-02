@@ -203,7 +203,7 @@ function play(framework: Framework, players: number, seed: number): PlayResult {
 
 for (const framework of ['scrum', 'kanban'] as const) {
   for (const players of [3, 4, 5, 6]) {
-    test(`random legal play keeps the invariants, ${framework}, ${players} players`, (t) => {
+    test(`D-093: random legal play keeps the invariants, ${framework}, ${players} players`, (t) => {
       const result = play(framework, players, 9000 + players);
       t.diagnostic(
         `phases ${[...result.phases].join(',')}; accepted ${result.accepted}; refused ${result.refusals}; deadlines ${result.deadlines}; finished ${result.finished}`,

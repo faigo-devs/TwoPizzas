@@ -16,7 +16,6 @@ import type {
   WorkspaceView,
 } from '../types.ts';
 import { controlsFor } from './controls.ts';
-import { submitBlocked } from './flow.ts';
 import { latestObservations, observationHistory } from './observations.ts';
 import { itemActions } from './rights.ts';
 import { rulesFor } from './rules.ts';
@@ -80,7 +79,7 @@ function workspaceView(s: RoomState, p: Player, now: number): WorkspaceView | nu
   if (item === undefined || item.puzzle === null) return null;
   const ready = now >= p.open.readyAt;
   if (p.open.mode === 'work') {
-    const blocked = submitBlocked(s);
+    const blocked = rulesFor(s).submitBlocked(s);
     const index = Math.max(0, item.workers.indexOf(p.id));
     const part = item.puzzle.parts[index] ?? item.puzzle.parts[0] ?? null;
     return {

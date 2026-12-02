@@ -26,12 +26,12 @@ test('the privacy text states the room delay and lifetime from the configuration
   assert.ok(romanian.includes(`${minutes} `) && romanian.includes(`${hours} `), romanian);
 });
 
-test('the privacy text states how long the public list keeps a result', () => {
+test('D-082: the privacy text states how long the public list keeps a result', () => {
   assert.ok(createT('en')('privacy.p4', privacyParams).includes(`top ${config.leaderboard.top} `));
   assert.ok(createT('ro')('privacy.p4', privacyParams).includes(`primele ${config.leaderboard.top} `));
 });
 
-test('the device storage the page uses is the storage the privacy text names', () => {
+test('D-082: the device storage the page uses is the storage the privacy text names', () => {
   const source = readFileSync(join(import.meta.dirname, '..', '..', 'game', 'session.ts'), 'utf8');
   const keys = [...source.matchAll(/const (\w+) = '(lg-[a-z]+)';/g)].map((match) => match[2]).sort();
   assert.deepEqual(keys, ['lg-lang', 'lg-seat', 'lg-theme']);
@@ -66,7 +66,7 @@ test('the firm and its contact address appear in the privacy text and nowhere el
   assert.deepEqual(offenders, []);
 });
 
-test('the privacy text names the rights, the contact, the room code and the authority in both languages', () => {
+test('D-082: the privacy text names the rights, the contact, the room code and the authority in both languages', () => {
   assert.ok(privacyKeys.includes('privacy.p7'));
   assert.ok(/access/.test(en['privacy.p7']) && /erasure/.test(en['privacy.p7']) && /ANSPDCP/.test(en['privacy.p7']) && /room code/.test(en['privacy.p7']));
   assert.ok(/acces/.test(ro['privacy.p7']) && /ștergere/.test(ro['privacy.p7']) && /ANSPDCP/.test(ro['privacy.p7']) && /codul camerei/.test(ro['privacy.p7']));

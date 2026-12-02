@@ -61,7 +61,7 @@ export class RoomHandler {
   private readonly outbox: Outbox;
   private readonly policy: SocketPolicy;
   private state: RoomState | null = null;
-  private loaded = false;
+  private loading: Promise<void> | null = null;
   private persistedKey = '';
   private armed: number | null = null;
   private faulted = false;
@@ -231,9 +231,17 @@ export class RoomHandler {
     await this.commit();
   }
 
-  private async load(): Promise<void> {
-    if (this.loaded) return;
-    this.loaded = true;
+  private load(): Promise<void> {
+    if (this.loading === null) {
+      this.loading = this.read().catch((error: unknown) => {
+        this.loading = null;
+        throw error;
+      });
+    }
+    return this.loading;
+  }
+
+  private async read(): Promise<void> {
     const { storage } = this.deps;
     const stored = (await storage.get<RoomState>('state')) ?? null;
     this.seats.load(await storage.get<TokenHashes>('tokenHashes'));

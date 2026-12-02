@@ -25,6 +25,14 @@ export function createLocalTransport(framework: Framework, handlers: TransportHa
   let ticker: ReturnType<typeof setInterval> | null = null;
   let deadline: ReturnType<typeof setTimeout> | null = null;
 
+  function guard(run: () => void): void {
+    try {
+      run();
+    } catch {
+      handlers.onError('bad_request', true);
+    }
+  }
+
   function publish(): void {
     if (state !== null) handlers.onView(viewOf(state, clock));
   }
@@ -36,53 +44,62 @@ export function createLocalTransport(framework: Framework, handlers: TransportHa
     const due = machine.nextDeadline(state);
     if (due === null) return;
     deadline = setTimeout(
-      () => {
-        deadline = null;
-        if (state === null) return;
-        const result = applyServer(state, { type: 'server.deadline', now: clock.now() });
-        if (result.ok) state = result.state;
-        publish();
-        arm();
-      },
+      () =>
+        guard(() => {
+          deadline = null;
+          if (state === null) return;
+          const result = applyServer(state, { type: 'server.deadline', now: clock.now() });
+          if (result.ok) state = result.state;
+          publish();
+          arm();
+        }),
       Math.max(0, due - clock.now()) + 20,
     );
   }
 
   function tick(): void {
-    if (state === null) return;
-    const move = teammates.next(state, clock.now(), note(), clock);
-    if (move === null) return;
-    const result = applyAction(state, move.id, move.action, clock.now());
-    if (!result.ok) return;
-    state = result.state;
-    publish();
-    arm();
+    guard(() => {
+      if (state === null) return;
+      const move = teammates.next(state, clock.now(), note(), clock);
+      if (move === null) return;
+      const result = applyAction(state, move.id, move.action, clock.now());
+      if (!result.ok) return;
+      state = result.state;
+      publish();
+      arm();
+    });
   }
 
   return {
     kind: 'local',
     start() {
-      state = newLocalRoom(framework, clock);
-      handlers.onStatus('open');
-      publish();
-      ticker = setInterval(tick, TickMs);
+      guard(() => {
+        state = newLocalRoom(framework, clock);
+        handlers.onStatus('open');
+        publish();
+        ticker = setInterval(tick, TickMs);
+      });
     },
     send(action: ClientAction) {
-      if (state === null) return;
-      const result = applyAction(state, HumanId, action, clock.now());
-      if (!result.ok) {
-        handlers.onError(result.code, false);
-        return;
-      }
-      state = result.state;
-      publish();
-      arm();
+      guard(() => {
+        if (state === null) return;
+        const result = applyAction(state, HumanId, action, clock.now());
+        if (!result.ok) {
+          handlers.onError(result.code, false);
+          return;
+        }
+        state = result.state;
+        publish();
+        arm();
+      });
     },
     skip() {
-      if (state === null) return;
-      state = skipEvent(state, clock, note());
-      publish();
-      arm();
+      guard(() => {
+        if (state === null) return;
+        state = skipEvent(state, clock, note());
+        publish();
+        arm();
+      });
     },
     close() {
       if (ticker !== null) clearInterval(ticker);

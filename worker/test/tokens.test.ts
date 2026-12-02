@@ -4,7 +4,7 @@ import { config, machine } from '../../core/index.ts';
 import { sha256Hex } from '../../core/sha256.ts';
 import { Harness, toSprint } from './support.ts';
 
-test('the stored state holds only token hashes, never a token', async () => {
+test('D-059: the stored state holds only token hashes, never a token', async () => {
   const h = new Harness();
   await h.create();
   const first = await h.join('Ana');
@@ -19,7 +19,7 @@ test('the stored state holds only token hashes, never a token', async () => {
   assert.equal(h.storage.data.has('tokens'), false);
 });
 
-test('a returning seat is welcomed without the token being sent again, a wrong token is refused', async () => {
+test('D-059: a returning seat is welcomed without the token being sent again, a wrong token is refused', async () => {
   const h = new Harness();
   await h.create();
   const first = await h.join('Ana');
@@ -39,7 +39,7 @@ test('a returning seat is welcomed without the token being sent again, a wrong t
   assert.deepEqual(empty.errors(), ['not_allowed']);
 });
 
-test('a kicked seat has no token hash left and the old token is useless', async () => {
+test('D-059: a kicked seat has no token hash left and the old token is useless', async () => {
   const h = new Harness();
   await h.create();
   const host = await h.join('Ana');
@@ -53,7 +53,7 @@ test('a kicked seat has no token hash left and the old token is useless', async 
   assert.deepEqual(again.errors(), ['not_allowed']);
 });
 
-test('a message on a closing socket returns before the rate limiter and any write', async () => {
+test('D-040: a message on a closing socket returns before the rate limiter and any write', async () => {
   const h = new Harness();
   await h.create();
   const first = await h.join('Ana');
@@ -73,7 +73,7 @@ test('a message on a closing socket returns before the rate limiter and any writ
   assert.equal(second.sent.length, 0);
 });
 
-test('the one-second alarm floor leaves a farther alarm exact and never skips a deadline', async () => {
+test('D-040: the one-second alarm floor leaves a farther alarm exact and never skips a deadline', async () => {
   const h = new Harness();
   const players = await toSprint(h);
   const deadline = machine.nextDeadline(h.state()) ?? 0;

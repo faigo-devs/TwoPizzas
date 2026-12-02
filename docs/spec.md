@@ -601,7 +601,10 @@ a decision that no longer holds is marked superseded with the id that replaces i
 - **D-091.** The serialised state of a finished six-player game is about 30 KB in Scrum and 38 KB in Kanban (three seeds each),
   under 30 % of 128 KiB, the stricter per-value storage limit; `core/test/state-size.test.ts` pins it. One room action
   on a full game costs about 1.2 ms (Scrum) and 1.6 ms (Kanban) on average, 10 ms at most
-  (`worker/test/benchmark.test.ts`); the JSON clone stays because `structuredClone` measured twice as slow.
+  (`worker/test/benchmark.test.ts`); the JSON clone stays because `structuredClone` measured twice as slow. The
+  wall-clock budget (25 ms mean, 250 ms slowest action) is asserted only under `cd worker && npm run bench`, which the
+  test recognises by the npm script name; `npm test` replays the same game without timing asserts, so a loaded machine
+  or CI runner cannot fail it.
 - **D-092.** Module layout after the code review of 19 November 2026: `core/types.ts` re-exports `state.ts`, `views.ts`,
   `actions.ts` (actions, messages, the machine contract) and `errors.ts` (error codes, close codes). The action list
   is checked at compile time: `parseAction` is a table keyed by every action type, and `dispatchServer` and
@@ -714,6 +717,21 @@ a decision that no longer holds is marked superseded with the id that replaces i
   commit. The reviewers' reports live in `docs/reviews/`, one Markdown file per pass, local paths removed; their
   screenshots and the run logs stay in `.qa/`, which is not in the repository, so a path to `.qa/` in a report names
   evidence kept on the build machine.
+- **D-119.** `RoomHandler` keeps the promise of its first storage read and drops it when the read fails, so the next
+  call reads again. A failed read never leaves the room looking empty, which would let `create` overwrite the stored
+  room (`worker/test/room.test.ts`).
+- **D-120.** The client recovers from its own errors. A thrown error in the in-browser engine (practice game, tour)
+  closes that transport with a fatal `bad_request`. A render error below `Guard` (`app/game/Guard.tsx`) closes a
+  running game through `crashed()`, which keeps the seat, so typing the same code takes it back; an error on the start
+  screen shows `error.bad_request` and a reload button (`shell.retry`). No new copy.
+- **D-121.** What only Kanban does on the board (the In Progress and Review limits, the next arrival) sits behind
+  `FrameworkRules`; Scrum answers false or null, so the shared machine no longer checks the framework. `plan.pull` and
+  `plan.unpull` share `shiftItem` (`core/machine/util.ts`); each framework keeps its own guard (Kanban: the Ready cap)
+  and its own stamp (Kanban: `readyAt`). Replacing the client transport always drops the unsent drafts.
+- **D-122.** `app/i18n/test/dynamic-keys.test.ts` finds every copy key built at run time (`key(\`…\`)` in `app/`),
+  inlines a `const` template of the same file, expands each placeholder over a named set of values and checks both
+  dictionaries. A new placeholder fails the test until it gets its set of values there; the two templates it skips
+  (script lines, tour titles) are named with the test that covers them.
 
 ## 11. Sources
 

@@ -24,6 +24,18 @@ export function findItem(s: RoomState, id: ItemId): WorkItem | undefined {
   return s.items.find((item) => item.id === id);
 }
 
+/**
+ * Moves an item from the Product Backlog into To Do or back, then lets the framework stamp it; `open` is the framework's own guard.
+ */
+export function shiftItem(s: RoomState, id: ItemId, from: 'backlog' | 'todo', open: boolean, stamp: (item: WorkItem) => void): Refusal {
+  const item = findItem(s, id);
+  if (item === undefined) return 'bad_request';
+  if (item.status !== from || !open) return 'not_allowed';
+  item.status = from === 'backlog' ? 'todo' : 'backlog';
+  stamp(item);
+  return null;
+}
+
 export function revealedVerdicts(state: IterationState): VerdictView[] {
   return state.verdicts.slice(0, state.verdictsRevealed).map((verdict) => ({ ...verdict }));
 }

@@ -121,7 +121,7 @@ test('a foreign or missing origin is refused before anything is spent', async ()
   assert.equal(s.created.length, 0);
 });
 
-test('five rooms per minute per address, the sixth is rate limited, another address is not', async () => {
+test('D-039: five rooms per minute per address, the sixth is rate limited, another address is not', async () => {
   const s = setup();
   const headers = { origin: Origin, 'cf-connecting-ip': '203.0.113.9' };
   for (let index = 0; index < config.room.createPerMinute; index += 1) {
@@ -167,7 +167,7 @@ test('the socket route forwards a valid code and refuses the rest', async () => 
   assert.equal(s.forwarded.length, 1);
 });
 
-test('the leaderboard answers both lists and may be cached for sixty seconds', async () => {
+test('D-045: the leaderboard answers both lists and may be cached for sixty seconds', async () => {
   const s = setup();
   const response = await handleRequest(new Request('https://api.example/api/room/leaderboard'), s.deps);
   assert.equal(response.status, 200);

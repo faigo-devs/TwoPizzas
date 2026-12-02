@@ -111,7 +111,7 @@ function clone(state: RoomState): RoomState {
   return JSON.parse(JSON.stringify(state)) as RoomState;
 }
 
-test('Replenishment in round 1: the team pulls from the pool up to the Ready maximum, no limits, no goal, no estimates', () => {
+test('D-027, D-100: Replenishment in round 1: the team pulls from the pool up to the Ready maximum, no limits, no goal, no estimates', () => {
   const room = startedRoom(4, 1234501, true, 'kanban');
   assert.equal(room.state.phase.kind, 'plan');
   assert.equal(stepOf(room), 'card');
@@ -341,7 +341,7 @@ test('a null limit leaves its column open and a pair joining a waiting item is n
   assert.equal(kanbanViewOf(room.state, 'p3', room.now).kanban?.submitBlockedByLimit, false);
 });
 
-test('round 2 starts from an empty board with a comparable pool; round 1 leftovers stay in round 1 numbers', () => {
+test('D-114: round 2 starts from an empty board with a comparable pool; round 1 leftovers stay in round 1 numbers', () => {
   const room = firstRound(4, 1234507, solos(2));
   const [a, b] = room.state.items.filter((own) => own.status === 'todo').map((own) => own.id);
   assert.ok(a !== undefined && b !== undefined);
@@ -470,7 +470,7 @@ test('highest WIP counts In Progress and Review together; an unfinished item in 
   assert.equal(metrics.averageCycleMs, null);
 });
 
-test('the comparison appears only in round 2 and sets the two rounds side by side', () => {
+test('D-031, D-100: the comparison appears only in round 2 and sets the two rounds side by side', () => {
   const room = startedRoom(4, 1234510, false, 'kanban');
   playIteration(room, kanbanStyle);
   playPlanning(room, { ...kanbanStyle, limits: { inProgress: 2, review: 3 } });

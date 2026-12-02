@@ -20,7 +20,7 @@ function listed(h: Harness): number {
   return h.sockets.filter((own) => !own.finished).length;
 }
 
-test('the offered protocols are the fixed name and, with a seat, one entry in token characters', () => {
+test('D-060: the offered protocols are the fixed name and, with a seat, one entry in token characters', () => {
   assert.deepEqual(offeredProtocols(null), ['lgtm.v1']);
   const offered = offeredProtocols({ playerId: 'aB3_-xyz', token: 'T0ken_-9' });
   assert.deepEqual(offered, ['lgtm.v1', 'seat.aB3_-xyz.T0ken_-9']);
@@ -32,7 +32,7 @@ test('the offered protocols are the fixed name and, with a seat, one entry in to
   assert.equal(parseProtocols('seat.a b.c').seat, null);
 });
 
-test('a seat proven at the upgrade is bound and welcomed at once, with only the fixed protocol selected', async () => {
+test('D-060: a seat proven at the upgrade is bound and welcomed at once, with only the fixed protocol selected', async () => {
   const h = new Harness();
   await h.create();
   const first = await h.join('Ana');
@@ -99,7 +99,7 @@ test('D-062: at the backstop of 128 a stranger is refused before a socket exists
   assert.ok(h.logs.some((log) => log.event === 'upgrade_refused'));
 });
 
-test('a wrong or unknown seat entry gets no exemption and no different answer, and hello with it is refused as before', async () => {
+test('D-060: a wrong or unknown seat entry gets no exemption and no different answer, and hello with it is refused as before', async () => {
   const h = new Harness();
   await h.create();
   const host = await h.join('Ana');
@@ -119,7 +119,7 @@ test('a wrong or unknown seat entry gets no exemption and no different answer, a
   assert.deepEqual((unknownId.socket as FakeSocket).errors(), ['not_allowed']);
 });
 
-test('a protocol list without the game name is refused, no list at all is a plain stranger, and nothing is logged from the header', async () => {
+test('D-060: a protocol list without the game name is refused, no list at all is a plain stranger, and nothing is logged from the header', async () => {
   const h = new Harness();
   await h.create();
   const host = await h.join('Ana');
@@ -137,7 +137,7 @@ test('a protocol list without the game name is refused, no list at all is a plai
   assert.ok(!text.includes('seat.'));
 });
 
-test('a seat bound at the upgrade does not count against the joined cap and can come back while every other seat is full', async () => {
+test('D-060, D-061: a seat bound at the upgrade does not count against the joined cap and can come back while every other seat is full', async () => {
   const h = new Harness();
   await h.create();
   const players: FakeSocket[] = [];

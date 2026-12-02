@@ -26,11 +26,11 @@ function pauseView(room: Room, viewer: string, target: string): number | null | 
   return viewFor(room.state, viewer, room.now).players.find((own) => own.id === target)?.pausedUntil;
 }
 
-test('the pause values are in the config', () => {
+test('D-078: the pause values are in the config', () => {
   assert.deepEqual(config.pause, { minMinutes: 1, maxMinutes: 15, defaultMinutes: 5 });
 });
 
-test('the wire accepts integer minutes from 1 to 15 only', () => {
+test('D-079: the wire accepts integer minutes from 1 to 15 only', () => {
   const parse = (text: string) => parseClientMessage(text);
   assert.deepEqual(parse('{"t":"do","action":{"type":"player.pause","minutes":5}}'), { t: 'do', action: { type: 'player.pause', minutes: 5 } });
   assert.deepEqual(parse('{"t":"do","action":{"type":"player.pause","minutes":15}}'), { t: 'do', action: { type: 'player.pause', minutes: 15 } });
@@ -43,7 +43,7 @@ test('the wire accepts integer minutes from 1 to 15 only', () => {
   assert.equal(parse('{"t":"do","action":{"type":"player.resume","minutes":5}}'), null);
 });
 
-test('a pause is refused in the lobby and in the summary, and out-of-range minutes are refused by the reducer', () => {
+test('D-079: a pause is refused in the lobby and in the summary, and out-of-range minutes are refused by the reducer', () => {
   const lobby = newRoom({ players: 3 });
   const refused = tryAct(lobby, 'p2', { type: 'player.pause', minutes: 5 });
   assert.equal(refused.ok ? 'ok' : refused.code, 'not_allowed');
@@ -59,7 +59,7 @@ test('a pause is refused in the lobby and in the summary, and out-of-range minut
   assert.equal(late.ok ? 'ok' : late.code, 'not_allowed');
 });
 
-test('a pause shows to everyone as paused-until, with the pause and resume controls', () => {
+test('D-079: a pause shows to everyone as paused-until, with the pause and resume controls', () => {
   const room = soloSprint();
   assert.ok(viewFor(room.state, 'p2', room.now).controls.includes('pause'));
   assert.equal(pauseView(room, 'p1', 'p2'), null);
@@ -99,7 +99,7 @@ test('D-077: a paused worker keeps the item past the 60-second grace and loses i
   assert.equal(room.state.facilitatorId, 'p2');
 });
 
-test('a paused facilitator keeps the role while gone, and the role passes after the pause plus the grace', () => {
+test('D-078: a paused facilitator keeps the role while gone, and the role passes after the pause plus the grace', () => {
   const room = soloSprint();
   assert.equal(room.state.facilitatorId, 'p1');
   act(room, 'p1', { type: 'player.pause', minutes: 10 });
@@ -113,7 +113,7 @@ test('a paused facilitator keeps the role while gone, and the role passes after 
   assert.notEqual(room.state.facilitatorId, 'p1');
 });
 
-test('a paused worker on a pair item keeps the pair reserved', () => {
+test('D-078: a paused worker on a pair item keeps the pair reserved', () => {
   const room = pairSprint();
   const target = room.state.items.find((item) => item.status === 'todo' && item.workersNeeded === 2);
   assert.ok(target !== undefined);
@@ -127,7 +127,7 @@ test('a paused worker on a pair item keeps the pair reserved', () => {
   assert.equal(room.state.items.find((item) => item.id === target.id)?.status, 'doing');
 });
 
-test('a pause that runs out while the player is still gone starts the usual grace from that moment', () => {
+test('D-079: a pause that runs out while the player is still gone starts the usual grace from that moment', () => {
   const room = soloSprint();
   const mine = room.state.items.find((item) => item.status === 'todo');
   assert.ok(mine !== undefined);
@@ -144,7 +144,7 @@ test('a pause that runs out while the player is still gone starts the usual grac
   assert.equal(room.state.items.find((item) => item.id === mine.id)?.status, 'todo');
 });
 
-test('a connected player whose pause runs out is simply back, with the others told', () => {
+test('D-079: a connected player whose pause runs out is simply back, with the others told', () => {
   const room = soloSprint();
   act(room, 'p2', { type: 'player.pause', minutes: 2 });
   advanceTo(room, room.now + 2 * Minute);
@@ -152,7 +152,7 @@ test('a connected player whose pause runs out is simply back, with the others to
   assert.equal(room.state.players[1]?.connected, true);
 });
 
-test('coming back ends the pause: a reconnect, any action, or resume', () => {
+test('D-079: coming back ends the pause: a reconnect, any action, or resume', () => {
   const room = soloSprint();
   act(room, 'p2', { type: 'player.pause', minutes: 5 });
   server(room, { type: 'server.disconnected', playerId: 'p2', now: room.now });
@@ -168,7 +168,7 @@ test('coming back ends the pause: a reconnect, any action, or resume', () => {
   assert.equal(room.state.players[3]?.pausedUntil, null);
 });
 
-test('pausing again replaces the time, and a refused action does not end a pause', () => {
+test('D-079: pausing again replaces the time, and a refused action does not end a pause', () => {
   const room = soloSprint();
   act(room, 'p2', { type: 'player.pause', minutes: 5 });
   wait(room, Minute);

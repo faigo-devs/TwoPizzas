@@ -69,7 +69,7 @@ test('a context switch hides the item for the configured delay and the server is
   assert.equal(code(tryAct(room, 'p1', { type: 'item.open', itemId: target.id, mode: 'work' })), 'not_allowed');
 });
 
-test('submitting never says whether the answer is right', () => {
+test('D-068: submitting never says whether the answer is right', () => {
   const room = sprintRunning(4, 1020202, solos(2));
   const target = room.state.items.find((own) => own.status === 'todo');
   assert.ok(target !== undefined);
@@ -128,7 +128,7 @@ test('Request changes sends the item back to its workers; LGTM completes it', ()
   assert.ok(done.times.doneAt !== null);
 });
 
-test('an escaped defect gets no value, returns to the top of the backlog and is observed', () => {
+test('D-068, D-073: an escaped defect gets no value, returns to the top of the backlog and is observed', () => {
   const room = sprintRunning(4, 1050505, solos(2));
   const [first, second] = room.state.items.filter((own) => own.status === 'todo');
   assert.ok(first !== undefined && second !== undefined);
@@ -171,7 +171,7 @@ test('an escaped defect gets no value, returns to the top of the backlog and is 
   assert.equal(phaseOf(room).kind, 'retro');
 });
 
-test('feedback shifts the priority of one theme and adds three new items', () => {
+test('D-024: feedback shifts the priority of one theme and adds three new items', () => {
   const room = sprintRunning(4, 1060606, solos(1));
   finishSprint(room);
   revealAll(room);
@@ -299,7 +299,7 @@ test('leaving a pair item sends it back to waiting; the first worker leaving emp
   assert.equal(code(tryAct(room, 'p1', { type: 'item.leave', itemId: target.id })), 'not_allowed');
 });
 
-test('the Daily Scrum allows re-planning, any player ends it and the Sprint clock is stopped', () => {
+test('D-074: the Daily Scrum allows re-planning, any player ends it and the Sprint clock is stopped', () => {
   const room = sprintRunning(4, 1120303, (backlog) => backlog.filter((own) => own.dependency && own.workersNeeded === 2).slice(0, 1).concat(backlog.filter((own) => own.workersNeeded === 1).slice(0, 1)).map((own) => own.id));
   const pair = room.state.items.find((own) => own.workersNeeded === 2 && own.status === 'todo');
   const solo = room.state.items.find((own) => own.workersNeeded === 1 && own.status === 'todo');

@@ -194,15 +194,15 @@ function forbid(patterns: RegExp[], except: readonly string[] = []): void {
   }
 }
 
-test('no timebox is called soft or flexible: in Scrum an event ends within its timebox', () => {
+test('D-033: no timebox is called soft or flexible: in Scrum an event ends within its timebox', () => {
   forbid([/soft timebox/i, /timebox flexibil/i]);
 });
 
-test('the Product Owner does not accept or reject work: the Guide has no acceptance step', () => {
+test('D-033: the Product Owner does not accept or reject work: the Guide has no acceptance step', () => {
   forbid([/\breject(ed|s|ion)?\b/i, /\baccept(ed|s)?\b/i, /acceptă/i, /acceptat/i, /respins/i, /respinge/i]);
 });
 
-test('the three Scrum accountabilities are not called roles in running text', () => {
+test('D-033: the three Scrum accountabilities are not called roles in running text', () => {
   forbid([/three roles/i, /trei roluri/i]);
 });
 
@@ -218,18 +218,18 @@ test('demo is a nickname with a disclaimer, never the name of the Sprint Review'
   forbid([/\bdemo\b/i], ['phase.scrum.inspect.aka']);
 });
 
-test('items are selected for the Sprint Backlog, not pulled into it', () => {
+test('D-033: items are selected for the Sprint Backlog, not pulled into it', () => {
   forbid([/\bpull(ed)? (into|items)/i, /\bpull\b.*Sprint/i, /(^|\s)Trageți/, /trase\b/i]);
 });
 
-test('the Sprint does not start when Planning ends: Planning is inside the Sprint', () => {
+test('D-033: the Sprint does not start when Planning ends: Planning is inside the Sprint', () => {
   forbid(
     [/\b(start|starts|begin)\s+the\s+Sprint\b(?!\s+(Review|Retrospective|Planning|Goal|Backlog))/i, /\b(porni|pornește|începe|începeți|porniți)\s+Sprint-ul/i],
     ['phase.scrum.plan.purpose'],
   );
 });
 
-test('every Scrum card carries its practice note naming the Scrum Guide', () => {
+test('D-034: every Scrum card carries its practice note naming the Scrum Guide', () => {
   for (const phase of ['plan', 'work', 'daily', 'inspect', 'retro']) {
     for (const lang of ['en', 'ro'] as const) {
       const text = dictionaries[lang][`phase.scrum.${phase}.practice` as Key];
@@ -247,7 +247,7 @@ test('every Kanban card names the Kanban Guide in its practice or real-life line
   }
 });
 
-test('planning poker and velocity lines say they are not in the Scrum Guide', () => {
+test('D-034: planning poker and velocity lines say they are not in the Scrum Guide', () => {
   for (const lang of ['en', 'ro'] as const) {
     for (const id of ['poker.note', 'poker.velocity', 'inspect.velocityNote', 'script.scrum.plan.commit.2', 'observation.plan.overcommitted.text', 'observation.plan.fitsVelocity.text'] as const) {
       assert.ok(dictionaries[lang][id].includes('Scrum Guide'), `${lang} ${id} carries no disclosure`);
@@ -256,17 +256,17 @@ test('planning poker and velocity lines say they are not in the Scrum Guide', ()
   assert.ok(/weak forecast/.test(en['commit.hint']) && /prognoză slabă/.test(ro['commit.hint']));
 });
 
-test('a WIP limit in Scrum is marked as coming from Kanban', () => {
+test('D-034: a WIP limit in Scrum is marked as coming from Kanban', () => {
   assert.ok(en['agreement.wip_limit.scrumNote'].includes('Kanban'));
   assert.ok(ro['agreement.wip_limit.scrumNote'].includes('Kanban'));
 });
 
-test('the soft-timebox sentence says what Scrum and Kanban say', () => {
+test('D-033: the soft-timebox sentence says what Scrum and Kanban say', () => {
   assert.ok(en['phase.ends.soft'].includes('Scrum') && ro['phase.ends.soft'].includes('Scrum'));
   assert.ok(en['phase.ends.soft.kanban'].includes('Kanban Guide') && ro['phase.ends.soft.kanban'].includes('Kanban Guide'));
 });
 
-test('the Sprint Goal copy says every theme item must be selected and finished', () => {
+test('D-018: the Sprint Goal copy says every theme item must be selected and finished', () => {
   assert.ok(/every item of the theme/.test(en['goal.note']) && /select and finish/.test(en['goal.hint']));
   assert.ok(/selectează și termină/.test(ro['goal.hint']));
 });
@@ -381,7 +381,7 @@ test('promise and withdraw help are imperative buttons', () => {
   assert.equal(ro['item.withdrawHelp'], 'Retrage ajutorul');
 });
 
-test('the privacy text names the IP address, what the team asks for and the tab', () => {
+test('D-082: the privacy text names the IP address, what the team asks for and the tab', () => {
   assert.ok(en['privacy.p2'].includes('IP address') && ro['privacy.p2'].includes('Adresa ta IP'));
   assert.ok(en['privacy.p4'].includes('publish its result') && ro['privacy.p4'].includes('să publice rezultatul'));
   assert.ok(en['privacy.p4'].includes('no other personal data') && ro['privacy.p4'].includes('nici alte date personale'));
@@ -410,12 +410,12 @@ test('the verdict status matches the verdict label in both languages', () => {
   assert.equal(ro['item.status.rejected'], ro['inspect.verdict.rejected']);
 });
 
-test('the pause copy says the game keeps running', () => {
+test('D-078: the pause copy says the game keeps running', () => {
   assert.ok(/keeps running/.test(en['pause.legend']) && /continuă/.test(ro['pause.legend']));
   assert.ok(/keeps running/.test(en['pause.away']) && /continuă/.test(ro['pause.away']));
 });
 
-test('stakeholders are defined once on the Sprint Review card', () => {
+test('D-065: stakeholders are defined once on the Sprint Review card', () => {
   assert.ok(en['phase.scrum.inspect.role.productOwner'].includes('who use or pay for the product'));
   assert.ok(ro['phase.scrum.inspect.role.productOwner'].includes('folosesc sau plătesc produsul'));
 });

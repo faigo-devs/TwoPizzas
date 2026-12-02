@@ -11,7 +11,7 @@ function depSpecs(kind: 'order' | 'incident' | 'merge' | 'review') {
   return specs(kind, Seeds).filter((spec) => spec.dependency);
 }
 
-test('an order outside clue is never repeated in the pair and the pair alone cannot fix the order', () => {
+test('D-115: an order outside clue is never repeated in the pair and the pair alone cannot fix the order', () => {
   for (const spec of depSpecs('order')) {
     const puzzle = generatePuzzle(spec) as OrderPuzzle;
     const held = puzzle.dependencyPart?.clues ?? [];
@@ -34,7 +34,7 @@ function firstFit(rules: IncidentRule[], readings: IncidentReading[]): string | 
   return rules.find((rule) => rule.conditions.every((condition) => levelOf(condition.indicator) === condition.level))?.action;
 }
 
-test('an incident outside reading is never among the pair readings and changes the action', () => {
+test('D-115: an incident outside reading is never among the pair readings and changes the action', () => {
   for (const spec of depSpecs('incident')) {
     const puzzle = generatePuzzle(spec) as IncidentPuzzle;
     const held = puzzle.dependencyPart?.readings ?? [];
@@ -50,7 +50,7 @@ test('an incident outside reading is never among the pair readings and changes t
   }
 });
 
-test('an outside merge rule is hidden from the pair and changes the merged file', () => {
+test('D-115: an outside merge rule is hidden from the pair and changes the merged file', () => {
   for (const spec of depSpecs('merge')) {
     const puzzle = generatePuzzle(spec) as MergePuzzle;
     assert.ok(puzzle.dependencyPart !== null);
@@ -66,7 +66,7 @@ test('an outside merge rule is hidden from the pair and changes the merged file'
   }
 });
 
-test('a review outside ignore list is never empty and names only keys that really differ', () => {
+test('D-115: a review outside ignore list is never empty and names only keys that really differ', () => {
   for (const spec of depSpecs('review')) {
     const puzzle = generatePuzzle(spec) as ReviewPuzzle;
     const ignore = puzzle.dependencyPart?.ignore ?? [];

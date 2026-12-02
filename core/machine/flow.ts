@@ -8,19 +8,19 @@ function count(s: RoomState, status: 'todo' | 'doing' | 'review' | 'done'): numb
 }
 
 /**
- * True when starting a new item is refused because In Progress is at its limit.
+ * True when starting a new Kanban item is refused because In Progress is at its limit.
  */
 export function startBlocked(s: RoomState): boolean {
-  if (s.framework !== 'kanban' || s.iterations.length === 0) return false;
+  if (s.iterations.length === 0) return false;
   const limit = currentIteration(s).wipLimits.inProgress;
   return limit !== null && count(s, 'doing') >= limit;
 }
 
 /**
- * True when submitting an item to Review is refused because Review is at its limit.
+ * True when submitting a Kanban item to Review is refused because Review is at its limit.
  */
 export function submitBlocked(s: RoomState): boolean {
-  if (s.framework !== 'kanban' || s.iterations.length === 0) return false;
+  if (s.iterations.length === 0) return false;
   const limit = currentIteration(s).wipLimits.review;
   return limit !== null && count(s, 'review') >= limit;
 }
@@ -72,10 +72,10 @@ export function arrivalsDue(s: RoomState, cutoff: number): void {
 }
 
 /**
- * The scheduled time of the next arrival while the Flow clock runs, otherwise null.
+ * The scheduled time of the next Kanban arrival while the Flow clock runs, otherwise null.
  */
 export function pendingArrival(s: RoomState): number | null {
-  if (s.framework !== 'kanban' || s.iterations.length === 0) return null;
+  if (s.iterations.length === 0) return null;
   if (s.phase.kind !== 'work' || s.phase.step !== 'running') return null;
   const state = currentIteration(s);
   return state.arrivalsLeft > 0 ? state.nextArrivalAt : null;

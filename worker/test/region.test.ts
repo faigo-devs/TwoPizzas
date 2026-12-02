@@ -18,19 +18,19 @@ function fake(calls: string[]): Namespace {
   };
 }
 
-test('every value but "local", a missing one included, reaches objects only through the EU-restricted namespace', () => {
+test('D-080: every value but "local", a missing one included, reaches objects only through the EU-restricted namespace', () => {
   const calls: string[] = [];
   for (const value of ['eu', undefined, '', 'EU', 'us', 'Local']) assert.equal(inRegion(fake(calls), value).name, 'eu');
   assert.deepEqual(calls, ['eu', 'eu', 'eu', 'eu', 'eu', 'eu']);
 });
 
-test('only the exact value "local", set for local development, leaves the namespace unrestricted', () => {
+test('D-080: only the exact value "local", set for local development, leaves the namespace unrestricted', () => {
   const calls: string[] = [];
   assert.equal(inRegion(fake(calls), 'local').name, 'open');
   assert.deepEqual(calls, []);
 });
 
-test('the deployed configuration names the EU jurisdiction', () => {
+test('D-080: the deployed configuration names the EU jurisdiction', () => {
   const toml = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
   assert.match(toml, /^DO_JURISDICTION = "eu"$/m);
 });

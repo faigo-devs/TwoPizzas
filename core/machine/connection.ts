@@ -1,6 +1,5 @@
 import { config } from '../config.ts';
 import type { Player, PlayerId, RoomState, ServerAction, StampedClientAction } from '../types.ts';
-import { pendingArrival } from './flow.ts';
 import { rulesFor } from './rules.ts';
 import { dropFromLobby } from './lobby.ts';
 import { endWorkHalf } from './transitions.ts';
@@ -101,7 +100,7 @@ export function nextDeadline(s: RoomState): number | null {
   if (phase.kind === 'work' && phase.step === 'running' && phase.timebox.hard && phase.timebox.deadline !== null) {
     times.push(phase.timebox.deadline);
   }
-  const arrival = pendingArrival(s);
+  const arrival = rulesFor(s).pendingArrival(s);
   if (arrival !== null) times.push(arrival);
   for (const player of s.players) {
     if (player.open !== null) times.push(player.open.readyAt);

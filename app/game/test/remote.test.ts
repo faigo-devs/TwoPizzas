@@ -67,7 +67,7 @@ describe('remote transport', () => {
     assert.equal(transport.kind, 'remote');
   });
 
-  it('offers the protocol alone without a seat and with the seat when one is held', () => {
+  it('D-060: offers the protocol alone without a seat and with the seat when one is held', () => {
     const bare = harness();
     createRemoteTransport(NoSeat, bare.handlers, bare.env).start();
     assert.deepEqual(bare.sockets[0]!.protocols, [config.room.protocol]);
@@ -78,7 +78,7 @@ describe('remote transport', () => {
     assert.deepEqual(JSON.parse(kept.sockets[0]!.sent[0]!), { t: 'hello', playerId: 'p1', token: 'tok' });
   });
 
-  it('keeps the old token when a welcome carries none', () => {
+  it('D-059: keeps the old token when a welcome carries none', () => {
     const h = harness();
     createRemoteTransport(Held, h.handlers, h.env).start();
     h.sockets[0]!.open();
@@ -97,7 +97,7 @@ describe('remote transport', () => {
     assert.deepEqual(JSON.parse(h.sockets[0]!.sent[1]!), { t: 'do', action: { type: 'lobby.start' } });
   });
 
-  it('pings on its interval and stops pinging once closed', () => {
+  it('D-043: pings on its interval and stops pinging once closed', () => {
     const h = harness();
     const transport = createRemoteTransport(NoSeat, h.handlers, h.env);
     transport.start();
@@ -144,7 +144,7 @@ describe('remote transport', () => {
     assert.equal(last, 10_000);
   });
 
-  it('gives up with a fatal network error when never welcomed', () => {
+  it('D-109: gives up with a fatal network error when never welcomed', () => {
     const h = harness();
     createRemoteTransport(NoSeat, h.handlers, h.env).start();
     h.sockets[0]!.drop(1006);
@@ -158,7 +158,7 @@ describe('remote transport', () => {
     assert.equal(h.cleared, 0);
   });
 
-  it('counts a socket that never opens as a failed attempt and gives up after three', () => {
+  it('D-109: counts a socket that never opens as a failed attempt and gives up after three', () => {
     const h = harness();
     createRemoteTransport(NoSeat, h.handlers, h.env).start();
     assert.equal(h.fireTimeout(), config.room.connectTimeoutMs);
@@ -174,7 +174,7 @@ describe('remote transport', () => {
     assert.equal(h.timers.size, 0);
   });
 
-  it('counts a socket that opens but never welcomes as a failed attempt', () => {
+  it('D-109: counts a socket that opens but never welcomes as a failed attempt', () => {
     const h = harness();
     createRemoteTransport(NoSeat, h.handlers, h.env).start();
     h.sockets[0]!.open();
@@ -190,7 +190,7 @@ describe('remote transport', () => {
     assert.deepEqual(h.errors, [{ code: 'network', fatal: true }]);
   });
 
-  it('does not time out an attempt that was answered', () => {
+  it('D-109: does not time out an attempt that was answered', () => {
     const h = harness();
     createRemoteTransport(NoSeat, h.handlers, h.env).start();
     h.sockets[0]!.open();
@@ -199,7 +199,7 @@ describe('remote transport', () => {
     assert.equal(h.errors.length, 0);
   });
 
-  it('retries a stalled reconnect without a fatal error after a welcome', () => {
+  it('D-109: retries a stalled reconnect without a fatal error after a welcome', () => {
     const h = harness();
     createRemoteTransport(Held, h.handlers, h.env).start();
     h.sockets[0]!.open();
@@ -214,7 +214,7 @@ describe('remote transport', () => {
     assert.equal(h.statuses.at(-1), 'reconnecting');
   });
 
-  it('treats a throwing socket constructor as a failed attempt', () => {
+  it('D-109: treats a throwing socket constructor as a failed attempt', () => {
     const h = harness();
     h.env.openSocket = () => {
       throw new Error('blocked');
@@ -225,7 +225,7 @@ describe('remote transport', () => {
     assert.deepEqual(h.errors, [{ code: 'network', fatal: true }]);
   });
 
-  it('stops without reconnecting when the seat is taken elsewhere', () => {
+  it('D-042: stops without reconnecting when the seat is taken elsewhere', () => {
     const h = harness();
     createRemoteTransport(Held, h.handlers, h.env).start();
     h.sockets[0]!.open();
@@ -238,7 +238,7 @@ describe('remote transport', () => {
     assert.equal(h.errors.length, 0);
   });
 
-  it('fails fatally, clears the seat and never reconnects when removed', () => {
+  it('D-042: fails fatally, clears the seat and never reconnects when removed', () => {
     const h = harness();
     createRemoteTransport(Held, h.handlers, h.env).start();
     h.sockets[0]!.open();

@@ -74,7 +74,7 @@ const nonTextPairs: [string, string][] = [
   ...statuses.map((s): [string, string] => [s, 'surface']),
 ];
 
-test('body text pairs reach WCAG 4.5:1', () => {
+test('D-104: body text pairs reach WCAG 4.5:1', () => {
   const failures: string[] = [];
   for (const [fg, bg] of textPairs) {
     const back = parse(bg);
@@ -84,7 +84,7 @@ test('body text pairs reach WCAG 4.5:1', () => {
   assert.deepEqual(failures, []);
 });
 
-test('status text on its tinted background reaches 4.5:1', () => {
+test('D-104: status text on its tinted background reaches 4.5:1', () => {
   const failures: string[] = [];
   for (const s of statuses) {
     for (const base of ['surface', 'raised']) {
@@ -97,7 +97,7 @@ test('status text on its tinted background reaches 4.5:1', () => {
   assert.deepEqual(failures, []);
 });
 
-test('borders and focus rings reach WCAG 3:1 against what they sit on', () => {
+test('D-104: borders and focus rings reach WCAG 3:1 against what they sit on', () => {
   const failures: string[] = [];
   for (const [fg, bg] of nonTextPairs) {
     const back = parse(bg);

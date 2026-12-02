@@ -12,6 +12,7 @@ import { dismissToast, init, leave, setLanguage, setScriptStep, takeSeatHere, tr
 import { successorOf, trailOf, type FocusTrail } from './focus.ts';
 import { formatClock, key, phaseName, screenKey } from './format.ts';
 import { PausedBanner, PauseControl } from './PauseControl.tsx';
+import { Guard } from './Guard.tsx';
 import { Screen } from './Screen.tsx';
 import { Start } from './screens/Start.tsx';
 import { Tour } from './tour/Tour.tsx';
@@ -232,7 +233,9 @@ export function App() {
       <Notices state={state} t={t} />
       <main id="main" class="lg-page lg-main" tabIndex={-1}>
         {view !== null && !touring ? <PausedBanner view={view} t={t} /> : null}
-        {state.status === 'elsewhere' ? <Elsewhere t={t} /> : view !== null ? touring ? <Tour view={view} state={state} t={t} /> : <Screen view={view} state={state} t={t} /> : inGame ? <Connecting state={state} t={t} /> : <Start state={state} t={t} />}
+        <Guard inGame={inGame} t={t}>
+          {state.status === 'elsewhere' ? <Elsewhere t={t} /> : view !== null ? touring ? <Tour view={view} state={state} t={t} /> : <Screen view={view} state={state} t={t} /> : inGame ? <Connecting state={state} t={t} /> : <Start state={state} t={t} />}
+        </Guard>
       </main>
       <Footer
         labels={{

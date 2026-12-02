@@ -2,7 +2,6 @@ import { config } from '../config.ts';
 import { generatePuzzle, parseResponse } from '../tasks/index.ts';
 import type { Player, PlayerId, RoomState, StampedClientAction, WorkItem } from '../types.ts';
 import { onItemStarted, onReviewWaited } from './agreements.ts';
-import { pendingArrival, submitBlocked } from './flow.ts';
 import { rulesFor } from './rules.ts';
 import { endWorkHalf } from './transitions.ts';
 import { canLeave, canOpen, canPromiseHelp, canTake, canTakeReview, canWithdrawHelp } from './rights.ts';
@@ -106,7 +105,7 @@ export function releaseAll(s: RoomState, id: PlayerId): void {
  * Whether the running half may end early: nothing is left To do, In progress or In review, and no Kanban request is still to arrive.
  */
 export function canEndHalf(s: RoomState): boolean {
-  if (!isRunning(s) || pendingArrival(s) !== null) return false;
+  if (!isRunning(s) || rulesFor(s).pendingArrival(s) !== null) return false;
   return !s.items.some((item) => item.status === 'todo' || item.status === 'doing' || item.status === 'review');
 }
 
@@ -178,7 +177,7 @@ export function workAction(s: RoomState, action: StampedClientAction, p: Player)
       const open = p.open;
       if (item.status !== 'doing' || !item.workers.includes(p.id) || item.puzzle === null) return 'not_allowed';
       if (open === null || open.itemId !== item.id || open.mode !== 'work' || s.now < open.readyAt) return 'not_allowed';
-      if (submitBlocked(s)) return 'not_allowed';
+      if (rulesFor(s).submitBlocked(s)) return 'not_allowed';
       const response = parseResponse(item.kind, action.response);
       if (response === null) return 'bad_request';
       item.submission = response;

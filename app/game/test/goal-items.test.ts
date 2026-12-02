@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { itemsOfTheme } from '../format.ts';
 
-test('the goal vote lists the items of one theme as id and name, in backlog order', () => {
+test('D-111: the goal vote lists the items of one theme as id and name, in backlog order', () => {
   const view = {
     items: [
       { id: 'A1', theme: 'payments', subject: 'checkout-service' },

@@ -64,7 +64,7 @@ describe('the tour script', () => {
     describe(framework, () => {
       const steps = stepsFor(framework);
 
-      it('lists unique steps in order, with the limit step only in Kanban', () => {
+      it('D-052: lists unique steps in order, with the limit step only in Kanban', () => {
         const ids = steps.map((step) => step.id);
         assert.equal(new Set(ids).size, ids.length);
         assert.equal(ids[0], 'idea');
@@ -132,7 +132,7 @@ describe('the tour script', () => {
         assert.ok(scene.says !== null && scene.says.clues.length > 0);
       });
 
-      it('carries the learner own retro note into the vote scene', () => {
+      it('D-088: carries the learner own retro note into the vote scene', () => {
         const scene = buildScene(framework, 'vote', note, { column: 'went_well', text: 'my own note' });
         const view = machine.viewFor(scene.state, TourYou, scene.at);
         const mine = view.retro?.notes.filter((entry) => entry.mine) ?? [];
@@ -160,7 +160,7 @@ describe('the tour scenes agree with what the player just did', () => {
       const solved = openItem(sceneState(framework, 'solo'));
       const paired = heldBy(sceneState(framework, 'pair'), TourYou);
 
-      it('gives the player an item in the solo step and none of the review items', () => {
+      it('D-106: gives the player an item in the solo step and none of the review items', () => {
         assert.ok(solved !== null);
         assert.equal(paired.length, 1);
         for (const id of ['right', 'wrong'] as const) {
@@ -174,7 +174,7 @@ describe('the tour scenes agree with what the player just did', () => {
         }
       });
 
-      it('asks to verify two different items, one right and one wrong', () => {
+      it('D-106: asks to verify two different items, one right and one wrong', () => {
         const right = sceneState(framework, 'right').items.find((own) => own.reviewer === TourYou);
         const wrong = sceneState(framework, 'wrong').items.find((own) => own.reviewer === TourYou);
         assert.ok(right !== undefined && wrong !== undefined);
@@ -183,7 +183,7 @@ describe('the tour scenes agree with what the player just did', () => {
         assert.ok(wrong.puzzle !== null && wrong.submission !== null);
       });
 
-      it('puts the player on two items at the switch, one open and the one from the solo step', () => {
+      it('D-106: puts the player on two items at the switch, one open and the one from the solo step', () => {
         const state = sceneState(framework, 'switch');
         const mine = heldBy(state, TourYou);
         assert.equal(mine.length, 2);
@@ -192,7 +192,7 @@ describe('the tour scenes agree with what the player just did', () => {
         assert.ok(view.workspace !== null && view.workspace.itemId === solved);
       });
 
-      it('shows the help promised in the held step at the Daily', () => {
+      it('D-106: shows the help promised in the held step at the Daily', () => {
         const held = sceneState(framework, 'held');
         const blocked = held.items.find((own) => own.dependency && own.status === 'doing' && own.dependencyHolder === TourYou);
         assert.ok(blocked !== undefined);
@@ -204,7 +204,7 @@ describe('the tour scenes agree with what the player just did', () => {
         assert.ok(view.items.every((own) => !(own.blocked && own.status === 'doing' && own.helpPromisedBy === null)));
       });
 
-      it('reveals a wrong item that a teammate worked and the player’s own right one', () => {
+      it('D-106: reveals a wrong item that a teammate worked and the player’s own right one', () => {
         const state = sceneState(framework, 'review');
         const verdicts = state.iterations[state.iterations.length - 1]?.verdicts ?? [];
         const wrongItem = sceneState(framework, 'wrong').items.find((own) => own.reviewer === TourYou);
@@ -219,7 +219,7 @@ describe('the tour scenes agree with what the player just did', () => {
         assert.equal(state.items.find((own) => own.id === right[0]?.itemId)?.submittedBy, TourYou);
       });
 
-      it('shows no sample note twice on the vote screen, with or without the player’s own', () => {
+      it('D-107: shows no sample note twice on the vote screen, with or without the player’s own', () => {
         for (const own of [null, { column: 'slowed_us' as const, text: 'mine' }]) {
           const scene = buildScene(framework, 'vote', note, own);
           const texts = machine.viewFor(scene.state, TourYou, scene.at).retro?.notes.map((entry) => entry.text) ?? [];

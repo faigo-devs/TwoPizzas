@@ -35,7 +35,7 @@ function solos(count: number): (backlog: WorkItem[]) => string[] {
 }
 
 for (const framework of ['scrum', 'kanban'] as Framework[]) {
-  test(`${framework}: the summary carries the whole observation history, and only the summary`, () => {
+  test(`D-019, D-058: ${framework}: the summary carries the whole observation history, and only the summary`, () => {
     const room = playGame({ players: 4, seed: 2020202, framework });
     const fac = facilitator(room);
     const view = viewFor(room.state, fac, room.now);
@@ -63,7 +63,7 @@ for (const framework of ['scrum', 'kanban'] as Framework[]) {
     assert.ok(latest.length < room.state.observations.length);
   });
 
-  test(`${framework}: the new team name control lives on the summary until publication`, () => {
+  test(`D-021: ${framework}: the new team name control lives on the summary until publication`, () => {
     const room = playGame({ players: 4, seed: 3003003, framework });
     const fac = facilitator(room);
     const other = room.state.players.find((own) => own.id !== fac)?.id ?? 'p2';
@@ -81,7 +81,7 @@ for (const framework of ['scrum', 'kanban'] as Framework[]) {
   });
 }
 
-test('the new team name control ends with the attempts, and never shows before the summary', () => {
+test('D-021: the new team name control ends with the attempts, and never shows before the summary', () => {
   const room = playGame({ players: 3, seed: 1100011, checks: false });
   const fac = facilitator(room);
   let guard = 0;
@@ -99,7 +99,7 @@ test('the new team name control ends with the attempts, and never shows before t
   }
 });
 
-test('a broken tracked agreement reports how many times it was broken', () => {
+test('D-020: a broken tracked agreement reports how many times it was broken', () => {
   const room = secondSprint({ type: 'wip_limit', max: 1 }, solos(2));
   const [first, second] = room.state.items.filter((own) => own.status === 'todo');
   assert.ok(first !== undefined && second !== undefined);
@@ -117,7 +117,7 @@ test('a broken tracked agreement reports how many times it was broken', () => {
   assert.equal(room.state.iterations[1]?.metrics?.agreement?.violations, 1);
 });
 
-test('kept agreements report zero violations, untracked ones none', () => {
+test('D-020: kept agreements report zero violations, untracked ones none', () => {
   const kept = secondSprint({ type: 'wip_limit', max: 1 }, solos(2));
   const [one] = kept.state.items.filter((own) => own.status === 'todo');
   assert.ok(one !== undefined);
@@ -131,7 +131,7 @@ test('kept agreements report zero violations, untracked ones none', () => {
   assert.equal(free.state.iterations[1]?.metrics?.agreement?.violations, null);
 });
 
-test('a player sees only their own helper answers', () => {
+test('D-022: a player sees only their own helper answers', () => {
   const room = startedRoom(4, 4242424, false);
   playPlanning(room, defaultStyle);
   playWork(room, defaultStyle);
@@ -152,7 +152,7 @@ test('a player sees only their own helper answers', () => {
   assert.deepEqual(viewFor(room.state, 'p1', room.now).retro?.help?.answers, { [question.id]: choice });
 });
 
-test('the customers feedback creates exactly the configured three items, in iteration 2', () => {
+test('D-024: the customers feedback creates exactly the configured three items, in iteration 2', () => {
   assert.equal(config.feedback.newItems, 3);
   const room = sprintRunning(4, 1060606, solos(1));
   finishSprint(room);
@@ -170,14 +170,14 @@ test('the customers feedback creates exactly the configured three items, in iter
   }
 });
 
-test('every item action listed is accepted and every other is refused, through a whole Scrum game and a whole Kanban game', () => {
+test('D-017: every item action listed is accepted and every other is refused, through a whole Scrum game and a whole Kanban game', () => {
   const scrum = playGame({ players: 3, seed: 5050505, rightsEvery: true });
   const kanban = playGame({ players: 3, seed: 6060606, framework: 'kanban', rightsEvery: true, style: { wrongMod: 3 } });
   assert.equal(scrum.state.phase.kind, 'summary');
   assert.equal(kanban.state.phase.kind, 'summary');
 });
 
-test('item actions cover take, join, open, review, leave and help on a running Sprint', () => {
+test('D-017: item actions cover take, join, open, review, leave and help on a running Sprint', () => {
   const room = sprintRunning(4, 1060606, (backlog) => {
     const solo = backlog.filter((own) => own.workersNeeded === 1).slice(0, 2);
     const pair = backlog.filter((own) => own.workersNeeded === 2).slice(0, 2);
@@ -228,7 +228,7 @@ test('item actions cover take, join, open, review, leave and help on a running S
   }
 });
 
-test('the facilitator script also covers the running Sprint, and only for the facilitator', () => {
+test('D-023: the facilitator script also covers the running Sprint, and only for the facilitator', () => {
   for (const framework of ['scrum', 'kanban'] as Framework[]) {
     const room = startedRoom(4, 123, false, framework);
     playPlanning(room, framework === 'kanban' ? kanbanStyle : defaultStyle);
@@ -240,7 +240,7 @@ test('the facilitator script also covers the running Sprint, and only for the fa
   }
 });
 
-test('the Sprint Goal and the iteration of each item are in the view from confirmation to the end', () => {
+test('D-018: the Sprint Goal and the iteration of each item are in the view from confirmation to the end', () => {
   const room = playGame({ players: 4, seed: 1100011 });
   const view = scrumViewOf(room.state, 'p1', room.now);
   assert.equal(view.goal, null);

@@ -38,6 +38,7 @@ npm test            # engine and copy tests (node --test, type stripping)
 npm run test:all    # root, room server and output-check tests together
 npm run typecheck
 cd worker && npm test && npm run check   # room server tests and dry-run bundle
+cd worker && npm run bench                # room cost per action, with the time budget asserted
 node scripts/e2e/run.mjs scrum|kanban|tour   # whole game on three pages, real browsers, local room server
 node scripts/staging-check.mjs https://<staging host>   # room server limits on a real staging deploy, about 6.5 min
 ```

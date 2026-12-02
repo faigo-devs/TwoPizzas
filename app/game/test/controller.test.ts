@@ -19,6 +19,7 @@ import {
   takeSeatHere,
   tourGo,
 } from '../controller.ts';
+import { loadDraft, saveDraft } from '../drafts.ts';
 import { store } from '../store.ts';
 import { fakeView, stubGlobals } from './support.ts';
 import type { GlobalStubs } from './support.ts';
@@ -68,6 +69,13 @@ describe('room code and failure parsing', () => {
 });
 
 describe('joining a room', () => {
+  it('D-121: drops the drafts of the previous game when a new transport replaces it', () => {
+    joinRoom(Code);
+    saveDraft('item-1', { kind: 'review', marked: ['a'] });
+    joinRoom(Code);
+    assert.equal(loadDraft('item-1', 'review'), null);
+  });
+
   it('shows codeShape for a malformed code and opens no socket', () => {
     joinRoom('nope');
     assert.equal(store.get().startError, 'codeShape');
@@ -132,7 +140,7 @@ describe('joining a room', () => {
     assert.equal(store.get().connectionNote, null);
   });
 
-  it('shows elsewhere when the seat is taken in another tab', () => {
+  it('D-042: shows elsewhere when the seat is taken in another tab', () => {
     joinRoom(Code);
     const socket = stubs.sockets[0]!;
     socket.open();
@@ -175,7 +183,7 @@ describe('creating a room', () => {
     assert.ok(stubs.sockets[0]!.url.includes(Code));
   });
 
-  it('maps a refusal, a malformed code and a network failure to start errors', async () => {
+  it('D-108: maps a refusal, a malformed code and a network failure to start errors', async () => {
     respond({ error: 'rate_limited' }, false);
     await createRoom('scrum');
     assert.equal(store.get().startError, 'rate_limited');

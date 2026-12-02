@@ -11,7 +11,7 @@ function text(lang: 'en' | 'ro', id: string): string {
   return dictionaries[lang][id as Key];
 }
 
-test('every event has one objective sentence in both languages', () => {
+test('D-053: every event has one objective sentence in both languages', () => {
   for (const framework of frameworks) {
     for (const event of events) {
       const id = `learn.${framework}.${event}.goal`;
@@ -26,7 +26,7 @@ test('every event has one objective sentence in both languages', () => {
   }
 });
 
-test('every event has at least two complete questions with three distinct choices in both languages', () => {
+test('D-053: every event has at least two complete questions with three distinct choices in both languages', () => {
   for (const framework of frameworks) {
     for (const event of events) {
       for (const variant of [1, 2]) {
@@ -43,7 +43,7 @@ test('every event has at least two complete questions with three distinct choice
   }
 });
 
-test('a built question has exactly one right choice, the same for the whole room, in both languages', () => {
+test('D-054: a built question has exactly one right choice, the same for the whole room, in both languages', () => {
   for (const lang of ['en', 'ro'] as const) {
     const t = createT(lang);
     for (const framework of frameworks) {
@@ -63,7 +63,7 @@ test('a built question has exactly one right choice, the same for the whole room
   }
 });
 
-test('the two iterations of one event ask different variants', () => {
+test('D-054: the two iterations of one event ask different variants', () => {
   const t = createT('en');
   for (const framework of frameworks) {
     for (const event of events) {
@@ -75,7 +75,7 @@ test('the two iterations of one event ask different variants', () => {
 });
 
 
-test('the Kanban limit question is asked only in round 2 and every Scrum event has one duration question', () => {
+test('D-087: the Kanban limit question is asked only in round 2 and every Scrum event has one duration question', () => {
   const t = createT('en');
   for (const code of ['ABCD', 'WXYZ', 'K7M2', 'Q3R8']) {
     assert.ok(!buildQuestion(code, 'kanban', { event: 'work', iteration: 1 }, t)?.question.includes('limit'));

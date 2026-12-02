@@ -7,7 +7,7 @@ function sweepLogs(h: Harness): number {
   return h.logs.filter((log) => log.event === 'sockets_swept').length;
 }
 
-test('a timed-out socket that stays listed does not re-arm the alarm in a loop', async () => {
+test('D-040: a timed-out socket that stays listed does not re-arm the alarm in a loop', async () => {
   const h = new Harness();
   await h.create();
   const idle = await h.connect();
@@ -24,7 +24,7 @@ test('a timed-out socket that stays listed does not re-arm the alarm in a loop',
   assert.equal(keeper.closed, null);
 });
 
-test('a silent seat whose socket stays listed after close is swept once and does not loop', async () => {
+test('D-040: a silent seat whose socket stays listed after close is swept once and does not loop', async () => {
   const h = new Harness();
   await h.create();
   const quiet = await h.join('Ana');
@@ -40,7 +40,7 @@ test('a silent seat whose socket stays listed after close is swept once and does
   assert.equal(h.state().players.length, 1);
 });
 
-test('the alarm is never armed less than a second ahead', async () => {
+test('D-040: the alarm is never armed less than a second ahead', async () => {
   const h = new Harness();
   await h.create();
   await h.connect();
@@ -50,7 +50,7 @@ test('the alarm is never armed less than a second ahead', async () => {
   assert.ok((h.storage.alarm ?? 0) >= h.clock + 1000);
 });
 
-test('a socket that reports not open is ignored for the alarm and the capacity', async () => {
+test('D-040: a socket that reports not open is ignored for the alarm and the capacity', async () => {
   const h = new Harness();
   await h.create();
   const stale = await h.connect();
@@ -62,7 +62,7 @@ test('a socket that reports not open is ignored for the alarm and the capacity',
   assert.ok(before !== null);
 });
 
-test('a closing socket gets no broadcast and its messages are ignored', async () => {
+test('D-040: a closing socket gets no broadcast and its messages are ignored', async () => {
   const h = new Harness();
   await h.create();
   const first = await h.join('Ana');
@@ -80,7 +80,7 @@ test('a closing socket gets no broadcast and its messages are ignored', async ()
   h.complete(first);
 });
 
-test('an attacker holding the idle cap cannot keep a new player or a returning player out', async () => {
+test('D-039, D-061: an attacker holding the idle cap cannot keep a new player or a returning player out', async () => {
   const h = new Harness();
   await h.create();
   const host = await h.join('Ana');
@@ -107,7 +107,7 @@ test('an attacker holding the idle cap cannot keep a new player or a returning p
   assert.ok(attack.filter((own) => own.closed !== null).length > 0);
 });
 
-test('the host locks the room: a newcomer is refused with room_locked, seats still reconnect, unlocking lets joins through', async () => {
+test('D-041: the host locks the room: a newcomer is refused with room_locked, seats still reconnect, unlocking lets joins through', async () => {
   const h = new Harness();
   await h.create();
   const host = await h.join('Ana');
@@ -133,7 +133,7 @@ test('the host locks the room: a newcomer is refused with room_locked, seats sti
   assert.equal(h.state().players.length, 3);
 });
 
-test('a kick is a removal, not a ban, and a locked room refuses the removed player coming back as new', async () => {
+test('D-041: a kick is a removal, not a ban, and a locked room refuses the removed player coming back as new', async () => {
   const h = new Harness();
   await h.create();
   const host = await h.join('Ana');
