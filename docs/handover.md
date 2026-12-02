@@ -392,8 +392,11 @@ Făcută de un evaluator independent pe toate textele și pe regulile jocului, f
   auditul săptămânal `audit.yml`, `nosniff` pe JSON. Dependențe: astro 7.4.14 (cere Node ≥22.23.4), wrangler 4.170,
   `ws` forțat la 8.23. m6 e rezolvat de decizia 21, m7 e acceptat (D-048). Pe lista proprietarului: alertele
   Dependabot pornite din setările repo-ului (opțional, pe lângă audit).
-- Design (`docs/reviews/design-usability-2026-11-19-fifth.md`): Pauza și Ieșirea pe desktop arată ca text simplu;
-  „Ia” e scurt în română; spațiere sub „Greșeala tipică” la retrospectivă.
+- Design (`docs/reviews/design-usability-2026-11-19-fifth.md`): **cele trei minore închise pe 2 decembrie**: Pauza și
+  Ieșirea au chenar și pe desktop, butonul românesc e „Ia elementul”, 8 px sub „Greșeala tipică” (văzute în browser la
+  1280 și 390 px, capturi în `.qa/design-fix2`). Rămase din ultima trecere (`design-usability-2026-11-19-final.md`,
+  „nice to have”): notele colegilor simulați în engleză în jocul local românesc, bara Submit lipită peste rânduri pe
+  telefon, legenda „Value / Est.” mică și „+5 value” neexplicat, votul fără note fără rândul „nicio notă de votat”.
 - Utilizatori (`docs/reviews/user-triage-2026-11-19.md`): „Înainte” apare doar în bara de jos după sarcină; backlogul
   grupat pe teme; link de cameră pe lângă cod; durata rundelor Kanban, de urmărit în sesiunea cu oameni.
 - Mărimea paginii: JS 451 kB față de bugetul de 455 kB (D-116); împărțirea pachetului JS.

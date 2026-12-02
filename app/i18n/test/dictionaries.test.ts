@@ -312,7 +312,7 @@ test('Romanian buttons for one player are imperative singular', () => {
     'poker.record': 'Înregistrează estimarea',
     'commit.pull': 'Selectează pentru Sprint',
     'commit.start': 'Începe lucrul',
-    'item.take': 'Ia',
+    'item.take': 'Ia elementul',
     'item.open': 'Deschide',
     'item.review': 'Verifică',
     'item.submit': 'Trimite răspunsul',

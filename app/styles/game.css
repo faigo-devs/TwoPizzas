@@ -132,6 +132,7 @@
 }
 
 .lg-obs__mistake {
+  margin-top: var(--lg-s-2);
   font-size: var(--lg-t-sm);
 }
 

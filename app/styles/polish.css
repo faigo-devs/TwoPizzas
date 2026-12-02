@@ -537,6 +537,12 @@ main summary {
   padding: var(--lg-s-2) 0;
 }
 
+.lg-top__tools .lg-btn--quiet,
+.lg-top__tools .lg-btn--quiet:hover:not(:disabled) {
+  --lg-btn-fg: var(--lg-text);
+  --lg-btn-bd: var(--lg-line-strong);
+}
+
 @media (max-width: 40rem) {
   .lg-top--menu .lg-top__inner {
     flex-wrap: nowrap;
