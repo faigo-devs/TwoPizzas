@@ -386,8 +386,8 @@ export function Gallery() {
         </Cell>
         <Cell label="Sprint Goal options" wide>
           <div class="lg-stack">
-            <GoalOption name="g-goal" value="a" title="Finish every item of the Payments theme" description="One theme, every item done." bonus="+5 value" checked />
-            <GoalOption name="g-goal" value="b" title="Finish every item of the Search theme" description="The other offer." bonus="+5 value" checked={false} />
+            <GoalOption name="g-goal" value="a" title="Finish every item of the Payments theme" description="One theme, every item done." bonus="+5 value if met" checked />
+            <GoalOption name="g-goal" value="b" title="Finish every item of the Search theme" description="The other offer." bonus="+5 value if met" checked={false} />
           </div>
         </Cell>
       </Spec>

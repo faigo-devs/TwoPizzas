@@ -241,10 +241,6 @@
   .lg-tour .lg-actionbar {
     bottom: 4.75rem;
   }
-
-  .lg-tour .lg-ws__foot {
-    position: static;
-  }
 }
 
 .lg-obs--fold > summary {

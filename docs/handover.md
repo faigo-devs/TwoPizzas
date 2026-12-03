@@ -394,12 +394,16 @@ Făcută de un evaluator independent pe toate textele și pe regulile jocului, f
   Dependabot pornite din setările repo-ului (opțional, pe lângă audit).
 - Design (`docs/reviews/design-usability-2026-11-19-fifth.md`): **cele trei minore închise pe 2 decembrie**: Pauza și
   Ieșirea au chenar și pe desktop, butonul românesc e „Ia elementul”, 8 px sub „Greșeala tipică” (văzute în browser la
-  1280 și 390 px, capturi în `.qa/design-fix2`). Rămase din ultima trecere (`design-usability-2026-11-19-final.md`,
-  „nice to have”): notele colegilor simulați în engleză în jocul local românesc, bara Submit lipită peste rânduri pe
-  telefon, legenda „Value / Est.” mică și „+5 value” neexplicat, votul fără note fără rândul „nicio notă de votat”.
+  1280 și 390 px, capturi în `.qa/design-fix2`). **„Nice to have” din ultima trecere
+  (`design-usability-2026-11-19-final.md`) închise pe 3 decembrie** (D-126): pe telefon bara Submit stă în pagină în
+  orice joc, nu doar în tur (pe laptop rămâne lipită); legenda „Value / Est.” e text normal, 16 px, în culoarea
+  textului; insigna obiectivului spune „+5 value if met” / „+5 valoare dacă e atins”; votul fără note spune „Nicio notă
+  de votat.” (văzute în browser la 390 și 1280 px, capturi în `.qa/design-126`; votul fără note doar în test, jocul
+  local are mereu note). Notele colegilor simulați „în engleză” nu sunt un defect: se scriu în limba aleasă atunci (un
+  joc local întreg în română dă 16 note în română) și rămân text, ca notele unui om, dacă limba se schimbă după aceea.
 - Utilizatori (`docs/reviews/user-triage-2026-11-19.md`): „Înainte” apare doar în bara de jos după sarcină; backlogul
   grupat pe teme; link de cameră pe lângă cod; durata rundelor Kanban, de urmărit în sesiunea cu oameni.
-- Mărimea paginii: JS 451 kB față de bugetul de 455 kB (D-116); împărțirea pachetului JS.
+- Mărimea paginii: JS 453 kB față de bugetul de 455 kB (D-116); împărțirea pachetului JS.
 - Fidelitate (`docs/reviews/fidelity-2026-11-19-final.md`): **toate cele 7 minore aplicate pe 2 decembrie** (D-125),
   inclusiv cele două opționale (WIP limit „practică uzuală” în turul Kanban, exemplul de acțiune din turul Scrum).
 - Cod (`docs/reviews/code-architecture-2026-11-19-final.md`): **toate minorele închise pe 2 decembrie** (D-119–D-122):

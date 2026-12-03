@@ -172,6 +172,10 @@
   .lg-coach__moves {
     flex-wrap: wrap;
   }
+
+  .lg-ws__foot {
+    position: static;
+  }
 }
 
 .lg-work-top:has(~ .lg-work-space) {
@@ -489,7 +493,8 @@
 
 .lg-legend {
   margin: 0 0 var(--lg-s-3);
-  font-size: var(--lg-t-sm);
+  color: var(--lg-text);
+  font-size: var(--lg-t-base);
 }
 
 .lg-link {

@@ -186,6 +186,7 @@ function NotesStep({ view, t }: { view: PlayerView; t: Translate }) {
 function VoteBoard({ view, t, readOnly }: { view: PlayerView; t: Translate; readOnly?: boolean }) {
   const retro = view.retro;
   if (retro === null) return null;
+  if (retro.notes.length === 0) return <p class="lg-muted">{t('retro.noNotes')}</p>;
   return (
     <Board view={view} t={t}>
       {(_column, kind, notes) =>
@@ -230,9 +231,11 @@ function VoteStep({ view, t }: { view: PlayerView; t: Translate }) {
   if (retro === null) return null;
   return (
     <div class="lg-stack lg-stack--lg">
-      <p class="lg-counter" role="status">
-        {t('retro.votesLeft', { count: retro.votesLeft })}
-      </p>
+      {retro.notes.length > 0 ? (
+        <p class="lg-counter" role="status">
+          {t('retro.votesLeft', { count: retro.votesLeft })}
+        </p>
+      ) : null}
       <VoteBoard view={view} t={t} />
       <StepMove view={view} t={t} />
     </div>

@@ -201,7 +201,7 @@ export function Replenish({ view, phase, t, scriptStep }: ReplenishProps) {
         </div>
         {steps.length > 1 && position > 0 ? <span class="lg-muted">{t('phase.stepOf', { n: position, total: steps.length })}</span> : null}
       </div>
-      {phase.step === 'replenish' ? <p class="lg-muted lg-legend">{t('item.legend.kanban')}</p> : null}
+      {phase.step === 'replenish' ? <p class="lg-legend">{t('item.legend.kanban')}</p> : null}
       <div class="lg-plan">
         <div class="lg-stack lg-stack--lg">
           {phase.step === 'replenish' ? <PullStep view={view} phase={phase} t={t} /> : null}

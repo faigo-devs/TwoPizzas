@@ -194,8 +194,8 @@ export function PlanningScreen() {
         <div class="lg-plan">
           <div class="lg-stack lg-stack--lg">
             <Panel title="Sprint Goal" icon="flag">
-              <GoalOption name="s3-goal" value="a" title="Finish every item of the Payments theme" description="The Product Owner's offer, one theme, all items done." bonus="+5 value" checked />
-              <GoalOption name="s3-goal" value="b" title="Finish every item of the Search theme" description="The Product Owner's other offer." bonus="+5 value" checked={false} />
+              <GoalOption name="s3-goal" value="a" title="Finish every item of the Payments theme" description="The Product Owner's offer, one theme, all items done." bonus="+5 value if met" checked />
+              <GoalOption name="s3-goal" value="b" title="Finish every item of the Search theme" description="The Product Owner's other offer." bonus="+5 value if met" checked={false} />
             </Panel>
             <Panel title="Planning poker" icon="vote">
               <div class="lg-plan__current">

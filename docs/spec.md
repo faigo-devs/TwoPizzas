@@ -761,6 +761,12 @@ a decision that no longer holds is marked superseded with the id that replaces i
   board, any Developer selects in talk with the Product Owner, the Developers vote on the goal the game offers,
   "usually" instead of "should" for the Kanban retrospective, WIP limit marked as a common practice in the Kanban
   tour, and the Scrum tour's example action no longer a WIP limit.
+- **D-126.** The design review's nice-to-haves (3 December 2026). On a phone the puzzle's footer sits in the page flow in
+  every game, as it already did in the tour, because a sticky footer covered the lower rows while scrolling; on a laptop
+  it stays sticky (the 18 November note above). The Value / Est. legend is body text in the full text colour, not small
+  grey text. The goal chip reads "+5 value if met", so the bonus explains itself where it is shown. A retrospective vote
+  with no notes says "No notes to vote on." in place of the votes counter and three empty columns; the action step
+  shows the same line under its panel.
 
 ## 11. Sources
 

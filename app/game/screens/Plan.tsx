@@ -266,7 +266,7 @@ export function Plan({ view, phase, t, scriptStep }: PlanProps) {
         </div>
         {position > 0 ? <span class="lg-muted">{t('phase.stepOf', { n: position, total: steps.length })}</span> : null}
       </div>
-      <p class="lg-muted lg-legend">{t('item.legend')}</p>
+      <p class="lg-legend">{t('item.legend')}</p>
       {goal !== null ? (
         <p class="lg-goalline">
           <strong>{t('goal.confirmed')}:</strong> {lowerFirst(t('goal.option', { theme: goal }))}
