@@ -24,7 +24,7 @@ type Domain = readonly string[] | ((bound: Bound) => readonly string[]);
 
 const app = fileURLToPath(new URL('../../', import.meta.url));
 const frameworks = ['scrum', 'kanban'];
-const themes = ['payments', 'accounts', 'platform'];
+const themes = ['payments', 'accounts', 'notifications'];
 const kinds = Object.keys(puzzleKinds);
 const events = Object.keys(eventKinds);
 const todoKinds: Record<Todo['kind'], true> = {

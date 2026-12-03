@@ -1,7 +1,7 @@
 /**
  * The shape of the stored state; a room saved under another number is ended, never read.
  */
-export const StateVersion = 2;
+export const StateVersion = 3;
 
 export type PlayerId = string;
 export type ItemId = string;
@@ -12,7 +12,7 @@ export type Framework = 'scrum' | 'kanban';
 export type IterationNumber = 1 | 2;
 export type PuzzleKind = 'review' | 'order' | 'incident' | 'merge';
 export type ItemSize = 'S' | 'M' | 'L';
-export type Theme = 'payments' | 'accounts' | 'platform';
+export type Theme = 'payments' | 'accounts' | 'notifications';
 export type ItemStatus = 'backlog' | 'todo' | 'doing' | 'review' | 'done';
 export type PlayerRole = 'facilitator' | 'developer';
 export type MergeRule = 'max' | 'min' | 'side_a' | 'side_b';

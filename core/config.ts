@@ -65,7 +65,7 @@ export const config = deepFreeze({
     workersNeeded: { S: 1, M: 2, L: 2 },
     valueMin: 1,
     valueMax: 8,
-    themes: ['payments', 'accounts', 'platform'],
+    themes: ['payments', 'accounts', 'notifications'],
     subjects: [
       'payments-api',
       'checkout-service',

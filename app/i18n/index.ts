@@ -175,7 +175,7 @@ function render(lang: Lang, nodes: Node[], params: Params, hash: number | null):
   return out;
 }
 
-const themeIds = ['payments', 'accounts', 'platform'] as const;
+const themeIds = ['payments', 'accounts', 'notifications'] as const;
 const agreementIds = ['wip_limit', 'review_wait', 'no_new_while_blocked', 'pair_first', 'wip_limits_set', 'free'] as const;
 
 function resolve(lang: Lang, name: string, value: Param): Param {

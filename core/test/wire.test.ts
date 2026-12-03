@@ -65,7 +65,7 @@ test('every action shape is checked exactly', () => {
     { type: 'lobby.start' },
     { type: 'phase.begin' },
     { type: 'phase.advance' },
-    { type: 'plan.goal_vote', theme: 'platform' },
+    { type: 'plan.goal_vote', theme: 'notifications' },
     { type: 'plan.goal_confirm' },
     { type: 'plan.poker_vote', card: 13 },
     { type: 'plan.poker_reveal' },

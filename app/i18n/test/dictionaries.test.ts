@@ -112,7 +112,7 @@ test('every error code, observation, agreement, status, puzzle kind and column h
     has(`puzzle.${kind}.task.pair`);
   }
   for (const column of Object.keys(retroColumns)) has(`retro.column.${column}`);
-  for (const theme of ['payments', 'accounts', 'platform']) has(`item.theme.${theme}`);
+  for (const theme of ['payments', 'accounts', 'notifications']) has(`item.theme.${theme}`);
 });
 
 test('every token of the puzzles has copy', () => {
@@ -180,7 +180,7 @@ test('button labels stay short', () => {
 });
 
 test('theme and agreement ids are replaced by their labels', () => {
-  assert.equal(createT('ro')('observation.inspect.goalMissed.text', { theme: 'payments' }), 'Nu toate elementele din tema Plăți au fost terminate cu răspuns corect.');
+  assert.equal(createT('ro')('observation.inspect.goalMissed.text', { theme: 'payments' }), 'Nu toate elementele din funcționalitatea Plăți au fost terminate cu răspuns corect.');
   assert.equal(createT('en')('observation.retro.actionChosen.text', { type: 'wip_limit' }), 'The team chose an action: WIP limit.');
 });
 
@@ -267,8 +267,17 @@ test('D-033: the soft-timebox sentence says what Scrum and Kanban say', () => {
 });
 
 test('D-018: the Sprint Goal copy says every theme item must be selected and finished', () => {
-  assert.ok(/every item of the theme/.test(en['goal.note']) && /select and finish/.test(en['goal.hint']));
+  assert.ok(/every item of the feature/.test(en['goal.note']) && /select and finish/.test(en['goal.hint']));
   assert.ok(/selectează și termină/.test(ro['goal.hint']));
+});
+
+test('D-138: players see a feature, never a theme, and the third feature is Notifications', () => {
+  for (const value of Object.values(en)) assert.equal(/\btheme\b/i.test(value.replaceAll('{theme}', '')), false, value);
+  for (const value of Object.values(ro)) assert.equal(/(?<!\p{L})tem(a|ă|e|ei|ele)(?!\p{L})/iu.test(value), false, value);
+  assert.equal(en['goal.option'], 'Make the {theme} feature work end to end');
+  assert.equal(ro['goal.option'], 'Funcționalitatea {theme} merge cap-coadă');
+  assert.equal(createT('ro')('goal.option', { theme: 'notifications' }), 'Funcționalitatea Notificări merge cap‑coadă');
+  assert.equal(createT('en')('goal.option', { theme: 'notifications' }), 'Make the Notifications feature work end to end');
 });
 
 test('no phase-card row is longer than two sentences', () => {

@@ -52,8 +52,9 @@ is the only authority: a browser never receives an answer, another player's priv
 
 ### 3.3 Work items
 An item has: an id (`#1`…), a kind (`review` = code review, `order` = deploy order, `incident`, `merge`), a size
-(`S`, `M`, `L`; never shown to players), a business value (1–8), a theme (one of three), a subject (an English technical
-name such as `payments-api`), an estimate (story points, from planning poker, optional) and a status:
+(`S`, `M`, `L`; never shown to players), a business value (1–8), a theme (one of three: `payments`, `accounts`,
+`notifications`; players see it as a feature, D-138), a subject (an English technical name such as `payments-api`), an
+estimate (story points, from planning poker, optional) and a status:
 `backlog → todo → doing → review → done`.
 
 - People per item: `S` one worker; `M` and `L` two workers (a pair). Every `L` and some `M` also have a **dependency**:
@@ -591,7 +592,7 @@ a decision that no longer holds is marked superseded with the id that replaces i
 - **D-088.** On the phone the tour's coach is followed by a sticky bar at the bottom (step, one-line task, Back and Next); the
   partner's scripted line sits in the item card next to the puzzle. A note written in the tour is carried into the
   vote scene instead of being replaced by a sample note.
-- **D-089.** Stored state carries `StateVersion` (2 since 19 November 2026). On load, a state of another version, or one without
+- **D-089.** Stored state carries `StateVersion` (3 since 3 December 2026, D-138). On load, a state of another version, or one without
   a numeric version, ends the room exactly as an expired room ends: log `state_outdated`, close every socket with
   1001 `room_closed`, delete the storage and the alarm, drop a pending leaderboard entry. A returning client then
   gets `room_not_found` and clears its seat, so no new copy is needed. A change to the stored shape bumps the version;
@@ -861,6 +862,13 @@ a decision that no longer holds is marked superseded with the id that replaces i
   real game, and the tour check asserted focus, not what was visible. `node scripts/e2e/run.mjs tour` now checks on
   every step, on 1280×800, 1024×768, 768×1024 and 390×844, that the coach heading has focus and is uncovered, that the
   coach is neither sticky nor fixed, and that the screen starts below it.
+- **D-138.** Players see an item's theme as a feature: the Sprint Goal reads "Make the Payments feature work end to
+  end" / "Funcționalitatea Plăți merge cap-coadă" (owner's question of 3 December: "Tema Plăți funcționează complet"
+  names a topic, while what has to work end to end is a feature). "Theme" is a product-management word, not a Scrum
+  one, and in Romanian "temă" reads as a subject or homework; Romanian says "funcționalitate" as it says "element" for
+  item. The third theme, Platform, is a technical area rather than a feature, so it becomes Notifications / Notificări
+  (id `notifications`); the id is part of the stored state, so `StateVersion` goes to 3 (D-089). In code the field
+  stays `theme`. An item's subject is still drawn apart from its theme, so `login-flow` can belong to Payments.
 
 ## 11. Sources
 

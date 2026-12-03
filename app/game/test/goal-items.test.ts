@@ -16,7 +16,7 @@ test('D-111: the goal vote lists the items of one theme as id and name, in backl
     { id: 'A1', subject: 'checkout-service' },
     { id: 'A3', subject: 'invoice-export' },
   ]);
-  assert.deepEqual(itemsOfTheme(view, 'platform'), []);
+  assert.deepEqual(itemsOfTheme(view, 'notifications'), []);
 });
 
 test('D-129: the Product Backlog counts the goal theme items left and selected, without reordering', () => {
@@ -29,9 +29,9 @@ test('D-129: the Product Backlog counts the goal theme items left and selected, 
     ],
   } as unknown as Parameters<typeof themeCount>[0];
   assert.deepEqual(themeCount(view, 'payments'), { left: 2, selected: 1 });
-  assert.deepEqual(themeCount(view, 'platform'), { left: 0, selected: 0 });
-  assert.equal(createT('en')('commit.goalCount', { theme: 'payments', left: 2, selected: 1 }), 'Sprint Goal theme, Payments: 2 items left in the Product Backlog, 1 selected.');
-  assert.equal(createT('ro')('commit.goalCount', { theme: 'payments', left: 1, selected: 2 }), 'Tema Sprint Goal‑ului, Plăți: 1 element rămas în Product Backlog, 2 selectate.');
+  assert.deepEqual(themeCount(view, 'notifications'), { left: 0, selected: 0 });
+  assert.equal(createT('en')('commit.goalCount', { theme: 'payments', left: 2, selected: 1 }), 'Sprint Goal feature, Payments: 2 items left in the Product Backlog, 1 selected.');
+  assert.equal(createT('ro')('commit.goalCount', { theme: 'payments', left: 1, selected: 2 }), 'Funcționalitatea Sprint Goal‑ului, Plăți: 1 element rămas în Product Backlog, 2 selectate.');
 });
 
 test('D-129: in Sprint Planning the goal theme cards carry a full frame, and the list keeps the backlog order', () => {
