@@ -2,7 +2,7 @@ import type { PlayerView, TimedPhase } from '../../../core/index.ts';
 import { dictionaries, type Translate } from '../../i18n/index.ts';
 import { PhaseCard } from '../../ui/Phase.tsx';
 import { act } from '../controller.ts';
-import { facilitatorRoleDef, framed, key, lowerFirst, minutes } from '../format.ts';
+import { facilitatorRoleDef, framed, key, lowerFirst, minutes, roleHandover } from '../format.ts';
 import { profileOf } from '../framework.ts';
 import { goalKey } from '../learn.ts';
 import { store } from '../store.ts';
@@ -27,9 +27,11 @@ export function Card({ view, phase, t, scriptStep }: CardProps) {
   const aka = akaKey in dictionaries.en ? `${t('phase.akaLabel')}: ${t(key(akaKey))}` : undefined;
   const scale = [t(framed('phase.scale', view.framework), { minutes: Math.round(phase.timebox.durationMs / 60_000) })];
   if (phase.kind === 'daily') scale.push(t(key(`phase.resume.${view.framework}`)));
+  const handover = roleHandover(view, phase, t);
   return (
     <div class="lg-card-layout">
       <div class="lg-stack lg-stack--lg">
+        {handover === null ? null : <p class="lg-notice lg-notice--info">{handover}</p>}
         <PhaseCard
           eyebrow={`${t(key(`iteration.${view.framework}`), { n: phase.iteration })} · ${t(key(`${prefix}.name`))}`}
           title={t(key(`${prefix}.name`))}

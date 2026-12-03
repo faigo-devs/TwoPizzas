@@ -43,7 +43,7 @@ export const config = deepFreeze({
   iterations: 2,
   timeboxMs: {
     plan: [6 * 60_000, 4 * 60_000],
-    workHalf: 4 * 60_000,
+    workHalf: 5 * 60_000,
     daily: 2 * 60_000,
     inspect: [4 * 60_000, 3 * 60_000],
     retro: [5 * 60_000, 3 * 60_000],

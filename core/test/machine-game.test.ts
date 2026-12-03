@@ -41,5 +41,5 @@ for (const players of sizes) {
 test('timeboxes start at phase.begin and the Sprint ends hard', () => {
   const room = playGame({ players: 4, seed: 5, checks: false });
   assert.equal(room.state.phase.kind, 'summary');
-  assert.equal(config.timeboxMs.workHalf, 240_000);
+  assert.equal(config.timeboxMs.workHalf, 300_000);
 });

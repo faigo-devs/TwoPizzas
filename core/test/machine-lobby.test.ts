@@ -339,7 +339,7 @@ test('D-102: the planning view carries the capacity: present Developers and the 
   begin(room);
   const expectedMinutes = (2 * config.timeboxMs.workHalf) / 60_000;
   assert.deepEqual(scrumViewOf(room.state, 'p1', room.now).planning?.capacity, { developers: 4, workMinutes: expectedMinutes });
-  assert.equal(expectedMinutes, 8);
+  assert.equal(expectedMinutes, 10);
   server(room, { type: 'server.disconnected', playerId: 'p4', now: room.now });
   assert.deepEqual(scrumViewOf(room.state, 'p1', room.now).planning?.capacity, { developers: 3, workMinutes: expectedMinutes });
 });

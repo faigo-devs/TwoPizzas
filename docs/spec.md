@@ -42,9 +42,9 @@ is the only authority: a browser never receives an answer, another player's priv
 - 3 to 6 players. The first to join is the host (chooses the framework when creating the room, starts the game).
 - Names are optional (max 20 characters); the default is "Player N".
 - Facilitator: in Scrum the **Scrum Master**, in Kanban the **facilitator**. A player may volunteer in the lobby;
-  otherwise the host. In iteration 2 the role passes to the next connected player in join order. The facilitator also
-  works on items like everyone else. The facilitator's screen carries the script of the current event and the controls
-  that move it forward.
+  otherwise the host. In iteration 2 the role passes to the next connected player in join order, and that iteration's
+  planning card says who has it (D-140). The facilitator also works on items like everyone else. The facilitator's
+  screen carries the script of the current event and the controls that move it forward.
 - The game itself is the **Product Owner** (Scrum) or the customer (Kanban): it owns the backlog order, accepts or
   rejects work and brings feedback.
 - In the Daily Scrum the Developers run the event: any player may end it; the Scrum Master only sees that it happens and
@@ -93,9 +93,9 @@ Two iterations (a Sprint in Scrum, a round in Kanban). One machine, five phase k
 | Phase | Scrum | Kanban | Timebox (it. 1 / it. 2) | Ends |
 |---|---|---|---|---|
 | `plan` | Sprint Planning | Replenishment | 6 / 4 min | soft |
-| `work` (first half) | Sprint | Flow | 4 min | hard |
+| `work` (first half) | Sprint | Flow | 5 min | hard |
 | `daily` | Daily Scrum | Daily at the board | 2 min | soft |
-| `work` (second half) | Sprint | Flow | 4 min | hard |
+| `work` (second half) | Sprint | Flow | 5 min | hard |
 | `inspect` | Sprint Review | Delivery review | 4 / 3 min | soft |
 | `retro` | Sprint Retrospective | Retrospective | 5 / 3 min | soft |
 
@@ -691,7 +691,7 @@ a decision that no longer holds is marked superseded with the id that replaces i
   fatal network error keeps the seat, so a rejoin stays possible after a short outage.
 - **D-110.** The lobby has one closed fold, "How the session goes", built from `sessionAgenda()` (`core/agenda.ts`),
   which reads the timeboxes in the config so the two never drift: the events in order with the game minutes of each
-  iteration, the total (45 game minutes), the note that these are the game's minutes and not real timeboxes, and that
+  iteration, the total (49 game minutes since D-139), the note that these are the game's minutes and not real timeboxes, and that
   with talking a session takes about 45–60 minutes.
 - **D-111.** The Sprint Goal vote lists under each theme its Product Backlog items (id and name, in backlog order),
   from the items the view already carries, because a Sprint Goal is chosen from the Product Backlog.
@@ -869,6 +869,18 @@ a decision that no longer holds is marked superseded with the id that replaces i
   item. The third theme, Platform, is a technical area rather than a feature, so it becomes Notifications / Notificări
   (id `notifications`); the id is part of the stored state, so `StateVersion` goes to 3 (D-089). In code the field
   stays `theme`. An item's subject is still drawn apart from its theme, so `login-flow` can belong to Payments.
+- **D-139.** Each half of the work phase lasts 5 minutes, not 4 (owner's choice of 3 December, after playing the
+  published game: the times looked too short for real people to finish). The work halves are the only phases with a
+  hard end, so they are the only place where a player is cut off mid-task; the soft phases already let the clock run
+  and record the overrun. The game total goes from 45 to 49 minutes, still inside the 45–60 minute session of the
+  owner's decision 2, and the copy keeps saying 45–60. The other timeboxes wait for the pilot's measured durations.
+  Kanban rounds get the same 10 minutes of flow; the 8 arrivals at 45 seconds still fit inside them.
+- **D-140.** The planning card of iteration 2 opens with an info notice naming who facilitates now: "Sprint 2: Zeamă
+  e acum Scrum Master" for the others, and for that player "acum tu ești Scrum Master. Tu apeși Începe pe fiecare
+  card" (Kanban: "Runda 2: acum facilitează …"). The rotation (owner's decision 6) was said only in the lobby hint, and
+  in the owner's own game of 3 December the change at Sprint 2 came as a surprise. The notice sits on that one card
+  only, so it survives a reload and needs no toast; a facilitator without a name is called by seat. `roleHandover()`
+  in `app/game/format.ts` builds the text.
 
 ## 11. Sources
 

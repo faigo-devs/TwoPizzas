@@ -1,4 +1,4 @@
-import type { Framework, ItemView, Phase, PlayerView, PublicPlayer } from '../../core/index.ts';
+import type { Framework, ItemView, Phase, PlayerView, PublicPlayer, TimedPhase } from '../../core/index.ts';
 import { dictionaries, type Key, type Translate } from '../i18n/index.ts';
 import { goalThemeOf } from './framework.ts';
 import { store } from './store.ts';
@@ -37,6 +37,17 @@ export function facilitatorRole(view: PlayerView, t: Translate): string {
 
 export function facilitatorRoleDef(view: PlayerView, t: Translate): string {
   return t(key(`role.facilitator.${view.framework}.def`));
+}
+
+/**
+ * Who facilitates from the second iteration on, told on that iteration's planning card; null on every other card.
+ */
+export function roleHandover(view: PlayerView, phase: TimedPhase, t: Translate): string | null {
+  if (phase.kind !== 'plan' || phase.iteration < 2) return null;
+  const facilitator = view.players.find((player) => player.id === view.facilitatorId);
+  if (facilitator === undefined) return null;
+  if (facilitator.id === view.selfId) return t(framed('phase.handover.self', view.framework), { n: phase.iteration });
+  return t(framed('phase.handover.other', view.framework), { n: phase.iteration, name: playerName(facilitator, t) });
 }
 
 export function lowerFirst(text: string): string {

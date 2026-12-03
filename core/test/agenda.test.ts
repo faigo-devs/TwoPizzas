@@ -26,5 +26,5 @@ test('D-110: the total is the sum of every box of every iteration', () => {
   const sumOf = (list: readonly number[]) => list.reduce((a, b) => a + b, 0);
   const expected = (sumOf(t.plan) + sumOf(t.inspect) + sumOf(t.retro) + config.iterations * (2 * t.workHalf + t.daily)) / 60_000;
   assert.equal(sessionAgenda().totalMinutes, expected);
-  assert.equal(sessionAgenda().totalMinutes, 45);
+  assert.equal(sessionAgenda().totalMinutes, 49);
 });

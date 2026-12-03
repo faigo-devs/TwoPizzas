@@ -18,7 +18,7 @@ test('the numbers of the specification are in the config', () => {
   assert.deepEqual(config.timeboxMs.plan, [360_000, 240_000]);
   assert.deepEqual(config.timeboxMs.inspect, [240_000, 180_000]);
   assert.deepEqual(config.timeboxMs.retro, [300_000, 180_000]);
-  assert.equal(config.timeboxMs.workHalf, 240_000);
+  assert.equal(config.timeboxMs.workHalf, 300_000);
   assert.equal(config.timeboxMs.daily, 120_000);
   assert.equal(config.contextSwitchMs, 8000);
   assert.equal(config.players.min, 3);

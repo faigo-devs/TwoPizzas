@@ -212,24 +212,29 @@ test('requests arrive on the arrival interval, eight per round, in Ready, stampe
   assert.equal(seen.kanban?.arrivalsTotal, 8);
   assert.equal(seen.kanban?.nextArrivalAt, start + 2 * interval);
   assert.equal(nextDeadline(room.state), start + 2 * interval);
-  advanceTo(room, start + 5 * interval);
-  assert.deepEqual(arrivals(room).map((own) => own.times.arrivedAt), [1, 2, 3, 4, 5].map((n) => start + n * interval));
+  const firstHalf = Math.floor(config.timeboxMs.workHalf / interval);
+  const carry = (firstHalf + 1) * interval - config.timeboxMs.workHalf;
+  advanceTo(room, start + firstHalf * interval);
+  assert.deepEqual(
+    arrivals(room).map((own) => own.times.arrivedAt),
+    Array.from({ length: firstHalf }, (_, n) => start + (n + 1) * interval),
+  );
   advanceTo(room, start + config.timeboxMs.workHalf);
   assert.equal(room.state.phase.kind, 'daily');
-  assert.equal(arrivals(room).length, 5);
+  assert.equal(arrivals(room).length, firstHalf);
   assert.equal(kanbanViewOf(room.state, 'p2', room.now).kanban?.nextArrivalAt, null);
   assert.equal(nextDeadline(room.state), null);
   begin(room);
   wait(room, 70_000);
-  assert.equal(arrivals(room).length, 5);
+  assert.equal(arrivals(room).length, firstHalf);
   assert.equal(nextDeadline(room.state), null);
   act(room, 'p2', { type: 'daily.end' });
   const resumed = room.now;
-  assert.equal(room.state.iterations[0]?.nextArrivalAt, resumed + 30_000);
-  assert.equal(nextDeadline(room.state), resumed + 30_000);
-  advanceTo(room, resumed + 30_000);
-  assert.equal(arrivals(room)[5]?.times.arrivedAt, resumed + 30_000);
-  advanceTo(room, resumed + 30_000 + 2 * interval);
+  assert.equal(room.state.iterations[0]?.nextArrivalAt, resumed + carry);
+  assert.equal(nextDeadline(room.state), resumed + carry);
+  advanceTo(room, resumed + carry);
+  assert.equal(arrivals(room)[firstHalf]?.times.arrivedAt, resumed + carry);
+  advanceTo(room, resumed + carry + (8 - firstHalf - 1) * interval);
   assert.equal(arrivals(room).length, 8);
   assert.equal(room.state.iterations[0]?.nextArrivalAt, null);
   assert.equal(kanbanViewOf(room.state, 'p2', room.now).kanban?.nextArrivalAt, null);
