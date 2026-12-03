@@ -447,13 +447,18 @@ Făcută de un evaluator independent pe toate textele și pe regulile jocului, f
 
 ## Rămase pe lista proprietarului
 - Redenumirea folderului local, doar între sesiuni (pe GitHub repo-ul este deja `faigo-devs/TwoPizzas`).
-- Secretele și variabilele de publicare în repo, înainte de publicare. Secrete: `FTP_HOST`, `FTP_USER`,
-  `FTP_PASSWORD`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`. Variabile: `FTP_REMOTE_DIR`, `SITE_URL`,
-  `SITE_HOSTS`, iar la final `PUBLISH_ENABLED=true`. Mediul `production` se creează în setările repo-ului.
-- Publicarea discretă (decizia 29), în ordine: subdomeniul la gazdă, cu folderul lui (acela e `FTP_REMOTE_DIR`);
-  înregistrarea DNS a subdomeniului în Cloudflare, cu proxy pornit (ruta `/api/room*` a serverului de camere are
-  nevoie de ea); secretele, variabilele și mediul `production` de mai sus; `PUBLISH_ENABLED=true`; apoi
-  verificările la publicare D1–D4.
+- **Publicarea discretă (decizia 29) e făcută, 3 decembrie seara.** Subdomeniul la gazdă, cu un cont FTP propriu
+  limitat la folderul lui (deci `FTP_REMOTE_DIR` = `/`; contul site-ului firmei ar fi putut șterge site-ul la prima
+  publicare cu `clean_slate`); înregistrarea DNS cu proxy pornit; mediul `production` doar din `main`, cu aprobarea
+  proprietarului la fiecare publicare; secretele `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD`, `CLOUDFLARE_API_TOKEN`,
+  `CLOUDFLARE_ACCOUNT_ID` în mediu, variabilele `FTP_REMOTE_DIR`, `SITE_URL`, `SITE_HOSTS`, `PUBLISH_ENABLED` în repo.
+  Tokenul serverului e un token de cont, limitat la zona domeniului, valabil un an (de reînnoit înainte de
+  3 decembrie 2027). La prima publicare a serverului, pasul care oprește adresa de test a platformei a căzut cu codul
+  10007 („Worker does not exist”) la o secundă după încărcare; rerularea jobului a trecut. D4 verificat: crearea și
+  conectarea dintr-o altă origine și crearea fără origine dau 403, din pagina jocului 200 și 101. Pagina live creează o
+  cameră și intră în lobby, fără erori în consolă.
+- Rămase din verificările la publicare: D1 și D2 (`scripts/staging-check.mjs` pe un server de staging, circa 6,5
+  minute) și D3 (jurisdicția UE a obiectelor, citită în contul platformei).
 - Cine joacă sesiunea de probă (3–6 începători) și când.
 - Textul de confidențialitate, înainte de publicare (îl propune echipa, îl aprobă proprietarul).
 - O regulă în rețeaua din fața gazdei care scoate antetul de răspuns ce numește panoul gazdei (fișierul de

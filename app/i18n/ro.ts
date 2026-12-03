@@ -46,7 +46,7 @@ export const ro: Record<Key, string> = {
   'start.team.badge': 'Joacă cu echipa ta',
   'start.team.facts': '3–6 jucători · aproximativ 45–60 de minute · fiecare pe propriul dispozitiv, pe un apel separat',
   'start.tour.badge': 'Tur ghidat',
-  'start.tour.title': 'Nu ești încă cu echipa? Fă turul ghidat',
+  'start.tour.title': 'Nu ai încă o echipă? Fă turul ghidat',
   'start.tour.text': 'O tablă completă, colegi simulați, cam 10 minute: iei un element, rezolvi un puzzle, verifici, faci retrospectiva.',
   'start.tour.facts': 'Cam 10 minute · fără echipă · fără cont',
   'start.tour.route': 'Opririle turului',
