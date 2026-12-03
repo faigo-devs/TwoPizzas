@@ -159,6 +159,14 @@ au rămas local în `.qa/`, care nu intră în repo):
 | Calitatea codului / mentenanță / arhitectură | **9 / 9 / 9** (a doua și ultima trecere, după grilă) | singura majoră, arborele necommis, s-a închis cu commitul a97de29; minorele (chei de text dinamice fără verificare, fără error boundary, ordinea din `load()`, `plan.pull` dublat, D-id-uri citate doar în 7 teste) pe lista de după versiunea 1 |
 | Trei utilizatori (începător, facilitator, developer sceptic) | 6 / 6, 5 / 6, 6 / 8 | nu condiționează versiunea 1 (decizia 26); criticile reale reparate (D-106–D-116), triajul în `docs/reviews/user-triage-2026-11-19.md` |
 
+Trecerea din 3 decembrie, pe commitul cf8a085 (după minorele și lista „După versiunea 1”, D-119–D-130), rapoartele
+`docs/reviews/*-2026-12-03.md`: fidelitate 9; limbă 9 / 9; cod, mentenanță, arhitectură 9 / 9 / 9; securitate 9 pe
+cod, 9 per total provizoriu; GDPR 9 pe cod și text, 8 per total (tot O1, al proprietarului); design și utilizare
+9 / 9. Nicio blocare și nicio majoră în cod sau text. 30 de minore: limbă 12, design 6, cod 5, fidelitate 3,
+securitate 2, GDPR 2 (opționale). Două sunt văzute de doi evaluatori deodată: adresele IPv4 scrise ca IPv6
+(`::ffff:a.b.c.d`) cad toate în aceeași limită (`limitKey`), iar un link de cameră cu un cod inexistent șterge locul
+păstrat al vizitatorului (securitate m1).
+
 Stare (19 noiembrie, 23:55): **versiunea 1 e gata local** după decizia 27, împinsă pe GitHub (commitul 44007a7) și
 reclonată în `repos/TwoPizzas`. Fiecare evaluator dă cel puțin 9 după grilă, toate cerințele au dovezi (în afară de
 pașii proprietarului: verificările la publicare, contractele cu furnizorii, pilotul), probele jocului întreg trec toate
