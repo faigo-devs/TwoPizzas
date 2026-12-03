@@ -831,6 +831,10 @@ a decision that no longer holds is marked superseded with the id that replaces i
   M1). The other optional finding, M2, is closed the same day by the owner's choice: the contact address for data
   requests (`app/i18n/identity.ts`) is on the firm's own domain instead of a consumer mail provider, so a request sent
   by e-mail no longer passes through a provider the privacy text does not name.
+- **D-135.** Labels on the game's screens are whole words, never abbreviations: the work item card says "Estimare" /
+  "Estimate", not "Estim." / "Est." (owner's question of 3 December). The abbreviation saved two to four characters,
+  the card's meta row wraps anyway (on a narrow card the estimate moves under the value), and the legend had to spell
+  the abbreviation out.
 
 ## 11. Sources
 

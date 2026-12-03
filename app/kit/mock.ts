@@ -1,6 +1,6 @@
 import type { AvatarProps } from '../ui/Avatar.tsx';
 
-export const itemLabels = { value: 'Value', estimate: 'Est.', workers: 'Workers', reviewer: 'Reviewer', noEstimate: 'none' };
+export const itemLabels = { value: 'Value', estimate: 'Estimate', workers: 'Workers', reviewer: 'Reviewer', noEstimate: 'none' };
 
 export const roleLabels = { facilitator: 'Scrum Master', you: 'you', disconnected: 'disconnected' };
 
