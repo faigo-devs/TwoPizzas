@@ -594,3 +594,12 @@
 .lg-footer__privacy[open] summary::after {
   content: "−";
 }
+
+.lg-sum > span {
+  min-width: 0;
+}
+
+.lg-sum__count {
+  flex: none;
+  white-space: nowrap;
+}

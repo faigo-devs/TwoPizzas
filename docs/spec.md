@@ -814,6 +814,17 @@ a decision that no longer holds is marked superseded with the id that replaces i
   selection hint says that taking every item of the theme is this game's rule and that a real Sprint Goal is an
   objective, not a list. The twelve language minors are applied with the reviewer's wording, except that the
   Romanian selection hint addresses the team ("selectați"), as the rest of that hint does.
+- **D-133.** The design and code minors of 3 December. Design: the Ready counter keeps "0 / 4" on one line; on a phone
+  a merge row gives the base value the full width, so identifiers no longer break inside a word; the "Record n"
+  estimates are secondary buttons; the facilitator sees Reveal from the start of a poker round, disabled until a
+  vote is in, so the item card no longer jumps; on a phone every quiet button has a border, so "Put back" reads as a
+  control. Code: `overLimit` decides the window with one `if` per case and states that it updates the attachment it
+  is given, because the room hands that attachment on to `hello`; the engine loaders are a seam (`engines` in
+  `app/game/controller.ts`) and tests play a failed load and a second start that replaces a slow first one;
+  `core/test/purity.test.ts` refuses any top-level statement in `core/` that is not a declaration, because the build
+  treats the core as free of load-time effects (D-127) and would drop such a statement silently; the code rules scan
+  inline `<script>` bodies in `.astro`, refuse a doc comment on a symbol that is not exported (members of exported
+  classes and interfaces keep theirs), and tell regex from division after `if (…)` and in JSX text.
 
 ## 11. Sources
 

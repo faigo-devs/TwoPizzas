@@ -35,7 +35,6 @@ test('D-127: the controller loads the tour and the practice game on demand', () 
   const controller = readFileSync(join(app, 'game', 'controller.ts'), 'utf8');
   assert.ok(controller.includes("import('./local/transport.ts')"));
   assert.ok(controller.includes("import('./tour/transport.ts')"));
-  assert.ok(controller.includes("store.set({ startError: 'load', busy: null })"));
 });
 
 test('D-127: the build treats the pure core as free of load-time effects, so the engine leaves the first load', () => {

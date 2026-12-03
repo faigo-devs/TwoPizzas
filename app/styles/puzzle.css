@@ -506,8 +506,12 @@
 
   .lg-merge__table tr {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     border-bottom: 1px solid var(--lg-line);
+  }
+
+  .lg-merge__table td:first-of-type {
+    grid-column: 1 / -1;
   }
 
   .lg-merge__table tr > * {

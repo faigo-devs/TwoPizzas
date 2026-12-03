@@ -113,8 +113,8 @@ function EstimateStep({ view, t }: { view: ScrumPlayerView; t: Translate }) {
           <p class="lg-eyebrow lg-plan__next">{t('poker.itemNext')}</p>
           {itemCard(item, view, t)}
         </div>
-        {view.controls.includes('poker_reveal') ? (
-          <Button variant="secondary" size="sm" icon="eye" onClick={() => act({ type: 'plan.poker_reveal' })}>
+        {isFacilitator && !poker.revealed ? (
+          <Button variant="secondary" size="sm" icon="eye" disabled={!view.controls.includes('poker_reveal')} onClick={() => act({ type: 'plan.poker_reveal' })}>
             {t('poker.reveal')}
           </Button>
         ) : null}
@@ -177,7 +177,7 @@ function EstimateStep({ view, t }: { view: ScrumPlayerView; t: Translate }) {
               <p class="lg-muted">{t('poker.recordOther')}</p>
               <div class="lg-cluster">
                 {config.poker.cards.map((value) => (
-                  <Button key={value} variant="quiet" size="sm" onClick={() => act({ type: 'plan.poker_record', estimate: value as Card })}>
+                  <Button key={value} variant="secondary" size="sm" onClick={() => act({ type: 'plan.poker_record', estimate: value as Card })}>
                     {t('poker.recordCard', { value })}
                   </Button>
                 ))}

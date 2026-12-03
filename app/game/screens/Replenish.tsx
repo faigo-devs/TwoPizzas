@@ -51,7 +51,7 @@ function PullStep({ view, phase, t }: { view: KanbanPlayerView; phase: PlanPhase
         <p class="lg-muted">{t(second ? 'replenish.hintSecond' : 'limits.none')}</p>
         <div class="lg-sum" role="status">
           <span>{t('replenish.readyCount')}</span>
-          <strong>{`${replenish.ready} / ${replenish.readyMax}`}</strong>
+          <strong class="lg-sum__count">{`${replenish.ready} / ${replenish.readyMax}`}</strong>
         </div>
         {isFacilitator ? (
           <div class="lg-stack">

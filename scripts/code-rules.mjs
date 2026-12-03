@@ -4,35 +4,65 @@ import { fileURLToPath } from 'node:url';
 
 const RegexBefore = new Set([...'(,=:[!&|?{};+-*%<>~^']);
 const RegexKeywords = new Set(['return', 'typeof', 'case', 'do', 'else', 'in', 'of', 'new', 'delete', 'void', 'throw', 'yield', 'await', 'instanceof']);
+const ParenKeywords = new Set(['if', 'while', 'for', 'with']);
 const Directive = /^\s*(@ts-expect-error|@ts-ignore|@ts-nocheck|eslint-disable|eslint-enable|prettier-ignore|#region|#endregion|<reference )/;
 const Skipped = new Set(['node_modules', 'dist', '.astro', '.qa', '.wrangler', '.git', '.remember', '.claude']);
 const Scripted = new Set(['.ts', '.tsx', '.mjs', '.js', '.cjs']);
 
 /**
- * Splits script source into its comments, skipping strings, template literals and regular expressions.
+ * Splits script source into its comments, skipping strings, template literals, regular expressions and, with jsx set, JSX text.
  */
-export function scriptComments(source) {
+export function scriptComments(source, jsx = false) {
   const comments = [];
   const braces = [];
+  const parens = [];
   let i = 0;
   let last = '';
   let word = '';
   const line = (at) => source.slice(0, at).split('\n').length;
-  const regexAllowed = () => last === '' || RegexBefore.has(last) || (last === 'w' && RegexKeywords.has(word));
+  const regexAllowed = () => last === '' || last === 'k' || RegexBefore.has(last) || (last === 'w' && RegexKeywords.has(word));
   while (i < source.length) {
     const c = source[i];
     const next = source[i + 1];
+    const mode = braces.at(-1);
+    if (mode === 'jsxtext') {
+      if (c === '{') {
+        braces.push('code');
+        last = '{';
+      } else if (c === '<' && next === '/') {
+        const close = source.indexOf('>', i);
+        i = close === -1 ? source.length : close;
+        braces.pop();
+        last = 'v';
+      } else if (c === '<') {
+        braces.push('jsxtag');
+      }
+      i += 1;
+      continue;
+    }
+    if (mode === 'jsxtag' && c === '>') {
+      if (source[i - 1] === '/') braces.pop();
+      else braces[braces.length - 1] = 'jsxtext';
+      last = 'v';
+      i += 1;
+      continue;
+    }
+    if (jsx && c === '<' && regexAllowed() && /[A-Za-z>]/.test(next ?? '')) {
+      braces.push('jsxtag');
+      i += 1;
+      continue;
+    }
     if (c === '/' && next === '/') {
       const end = source.indexOf('\n', i);
       const stop = end === -1 ? source.length : end;
-      comments.push({ kind: 'line', text: source.slice(i + 2, stop), line: line(i), start: i });
+      comments.push({ kind: 'line', text: source.slice(i + 2, stop), line: line(i), start: i, end: stop });
       i = stop;
       continue;
     }
     if (c === '/' && next === '*') {
       const end = source.indexOf('*/', i + 2);
       const stop = end === -1 ? source.length : end + 2;
-      comments.push({ kind: source[i + 2] === '*' && source[i + 3] !== '/' ? 'doc' : 'block', text: source.slice(i, stop), line: line(i), start: i });
+      comments.push({ kind: source[i + 2] === '*' && source[i + 3] !== '/' ? 'doc' : 'block', text: source.slice(i, stop), line: line(i), start: i, end: stop });
       i = stop;
       continue;
     }
@@ -82,13 +112,33 @@ export function scriptComments(source) {
       i = j;
       continue;
     }
+    if (c === '(') parens.push(last === 'w' && ParenKeywords.has(word));
     if (!/\s/.test(c)) {
-      last = c === ')' || c === ']' ? 'v' : c;
+      last = c === ')' ? (parens.pop() ? 'k' : 'v') : c === ']' ? 'v' : c;
       word = '';
     }
     i += 1;
   }
   return comments;
+}
+
+function astroScripts(source) {
+  const front = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  const bodies = front ? [{ text: front[1], offset: 1 }] : [];
+  const pattern = /<script\b[^>]*>([\s\S]*?)<\/script>/g;
+  pattern.lastIndex = front ? front[0].length : 0;
+  for (let found = pattern.exec(source); found; found = pattern.exec(source)) {
+    const start = found.index + found[0].indexOf('>') + 1;
+    bodies.push({ text: found[1], offset: source.slice(0, start).split('\n').length - 1 });
+  }
+  return bodies;
+}
+
+function documentsExport(text, comment) {
+  if (/^\s*export\b/.test(text.slice(comment.end))) return true;
+  if (!/[ \t]/.test(text[comment.start - 1] ?? '')) return false;
+  const owner = [...text.slice(0, comment.start).matchAll(/^[A-Za-z@].*$/gm)].at(-1)?.[0] ?? '';
+  return /^export\s+(default\s+)?(abstract\s+)?(class|interface)\b/.test(owner);
 }
 
 function sentences(text) {
@@ -120,20 +170,23 @@ export function codeProblems(path, source) {
   const ext = extname(path);
   const unix = path.split(sep).join('/');
   if (Scripted.has(ext) || ext === '.astro') {
-    const script = ext === '.astro' ? (source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '') : source;
-    const offset = ext === '.astro' ? 1 : 0;
-    for (const raw of scriptComments(script)) {
-      const comment = { ...raw, line: raw.line + offset };
-      if (comment.kind === 'doc') {
-        for (const message of docProblems(comment)) at(comment.line, message);
-        continue;
+    const jsx = ext === '.tsx';
+    const bodies = ext === '.astro' ? astroScripts(source) : [{ text: source, offset: 0 }];
+    for (const body of bodies) {
+      for (const raw of scriptComments(body.text, jsx)) {
+        const comment = { ...raw, line: raw.line + body.offset };
+        if (comment.kind === 'doc') {
+          for (const message of docProblems(comment)) at(comment.line, message);
+          if (!documentsExport(body.text, comment)) at(comment.line, 'doc comment not on an exported symbol');
+          continue;
+        }
+        if (comment.kind === 'line' && (comment.text.startsWith('/') || Directive.test(comment.text))) {
+          if (/^\s*@ts-(ignore|nocheck)/.test(comment.text)) at(comment.line, 'ts-ignore or ts-nocheck');
+          continue;
+        }
+        if (comment.start === 0 && body.offset === 0 && comment.text.startsWith('!')) continue;
+        at(comment.line, `prose comment: ${comment.text.trim().slice(0, 60)}`);
       }
-      if (comment.kind === 'line' && (comment.text.startsWith('/') || Directive.test(comment.text))) {
-        if (/^\s*@ts-(ignore|nocheck)/.test(comment.text)) at(comment.line, 'ts-ignore or ts-nocheck');
-        continue;
-      }
-      if (comment.start === 0 && comment.text.startsWith('!')) continue;
-      at(comment.line, `prose comment: ${comment.text.trim().slice(0, 60)}`);
     }
     const lines = source.split('\n');
     lines.forEach((text, index) => {

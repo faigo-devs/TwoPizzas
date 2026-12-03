@@ -6,6 +6,7 @@ import {
   answerCheck,
   createRoom,
   dismissToast,
+  engines,
   entryFor,
   failureOf,
   joinRoom,
@@ -239,6 +240,40 @@ describe('local and tour modes', () => {
     await starting;
     assert.equal(store.get().mode, null);
     assert.equal(store.get().view, null);
+    assert.equal(store.get().startError, null);
+  });
+
+  it('D-133: a failed engine load returns to the start screen with the load error', async () => {
+    const original = engines.tour;
+    engines.tour = () => Promise.reject(new Error('chunk gone'));
+    try {
+      await startTour('scrum');
+    } finally {
+      engines.tour = original;
+    }
+    assert.equal(store.get().mode, null);
+    assert.equal(store.get().view, null);
+    assert.equal(store.get().startError, 'load');
+  });
+
+  it('D-133: a second start replaces a first one whose engine is still loading', async () => {
+    const original = engines.tour;
+    const real = await original();
+    let finish: (module: typeof real) => void = () => undefined;
+    engines.tour = () =>
+      new Promise((resolve) => {
+        finish = resolve;
+      });
+    try {
+      const first = startTour('scrum');
+      await startLocal('kanban');
+      finish(real);
+      await first;
+    } finally {
+      engines.tour = original;
+    }
+    assert.equal(store.get().mode, 'local');
+    assert.equal(store.get().view?.framework, 'kanban');
     assert.equal(store.get().startError, null);
   });
 

@@ -177,6 +177,11 @@
   .lg-actionbar--flow {
     position: static;
   }
+
+  .lg-btn--quiet {
+    --lg-btn-fg: var(--lg-text);
+    --lg-btn-bd: var(--lg-line-strong);
+  }
 }
 
 .lg-work-top:has(~ .lg-work-space) {

@@ -168,7 +168,8 @@ securitate 2, GDPR 2 (opționale). Două sunt văzute de doi evaluatori deodată
 păstrat al vizitatorului (securitate m1). **Lotul 1 închis pe 3 decembrie** (D-131): cele două de mai sus și bara de
 acțiune din retrospectivă pe telefon (design m1). **Lotul 2 închis tot atunci** (D-132): cele 12 minore de limbă și
 cele 3 de fidelitate (Kanban spune „ceasul jocului”, nu „timebox”; selecția fără „în ordinea backlogului”; Sprint Goal
-„obiectiv, nu listă” și la selecție). Rămase: design 5, cod 4, GDPR 2 (opționale).
+„obiectiv, nu listă” și la selecție). **Lotul 3 închis tot atunci** (D-133): cele 5 minore de design și cele 4 de cod.
+Rămân doar cele 2 minore GDPR, opționale (prefixul IPv6 în `privacy.p2`; furnizorul de e-mail al adresei de contact).
 
 Stare (19 noiembrie, 23:55): **versiunea 1 e gata local** după decizia 27, împinsă pe GitHub (commitul 44007a7) și
 reclonată în `repos/TwoPizzas`. Fiecare evaluator dă cel puțin 9 după grilă, toate cerințele au dovezi (în afară de

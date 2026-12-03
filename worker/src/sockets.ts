@@ -165,21 +165,20 @@ export class SocketPolicy {
   }
 
   /**
-   * Counts a message against the socket's window: within the limit, one too many, or one too many in the last of the consecutive windows a socket may go over.
+   * Counts a message against the socket's window, stores the new count on the socket and in the given attachment, and answers within the limit, one too many, or abusive.
    */
   overLimit(socket: SocketPort, attachment: SocketAttachment, now: number): 'ok' | 'limited' | 'abusive' {
     const { messageWindowMs, messagesPerWindow, messageStrikesMax } = config.room;
     const elapsed = now - attachment.windowStart;
-    const fresh = elapsed >= messageWindowMs || elapsed < 0;
-    const strikes = !fresh ? attachment.strikes : attachment.count > messagesPerWindow && elapsed < 2 * messageWindowMs ? attachment.strikes + 1 : 0;
-    const next: SocketAttachment = fresh
-      ? { ...attachment, windowStart: now, count: 1, strikes, heardAt: now }
-      : { ...attachment, count: attachment.count + 1, heardAt: now };
+    let next: SocketAttachment;
+    if (elapsed >= 0 && elapsed < messageWindowMs) {
+      next = { ...attachment, count: attachment.count + 1, heardAt: now };
+    } else {
+      const previousOver = attachment.count > messagesPerWindow && elapsed < 2 * messageWindowMs;
+      next = { ...attachment, windowStart: now, count: 1, strikes: previousOver ? attachment.strikes + 1 : 0, heardAt: now };
+    }
     socket.writeAttachment(next);
-    attachment.windowStart = next.windowStart;
-    attachment.count = next.count;
-    attachment.strikes = next.strikes;
-    attachment.heardAt = next.heardAt;
+    Object.assign(attachment, next);
     if (next.count <= messagesPerWindow) return 'ok';
     return next.strikes + 1 >= messageStrikesMax ? 'abusive' : 'limited';
   }

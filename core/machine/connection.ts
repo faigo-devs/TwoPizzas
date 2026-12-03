@@ -79,9 +79,6 @@ function roleHeld(s: RoomState, id: PlayerId): boolean {
   return s.hostId === id || (s.phase.kind !== 'lobby' && s.facilitatorId === id);
 }
 
-/**
- * The moment after which an away player's seat is given up, or null when nothing is left to release.
- */
 function leaveTime(s: RoomState, id: PlayerId): number | null {
   const player = findPlayer(s, id);
   if (player === undefined || player.connected) return null;

@@ -166,6 +166,14 @@ function voice(): (key: Key) => string {
   return (key) => t(key);
 }
 
+/**
+ * The loaders of the practice engine and of the tour, fetched on demand; a test replaces them to play a slow or failed load.
+ */
+export const engines: { local: () => Promise<typeof import('./local/transport.ts')>; tour: () => Promise<typeof import('./tour/transport.ts')> } = {
+  local: () => import('./local/transport.ts'),
+  tour: () => import('./tour/transport.ts'),
+};
+
 async function loaded<T>(load: () => Promise<T>): Promise<T | null> {
   const own = attempt;
   try {
@@ -183,7 +191,7 @@ async function loaded<T>(load: () => Promise<T>): Promise<T | null> {
 export async function startLocal(framework: Framework = 'scrum'): Promise<void> {
   release();
   store.set({ mode: 'local', status: 'connecting', view: null, clock: null, startError: null, toast: null, scriptStep: 0, busy: null });
-  const engine = await loaded(() => import('./local/transport.ts'));
+  const engine = await loaded(engines.local);
   if (engine === null) return;
   transport = engine.createLocalTransport(framework, handlers(), voice);
   transport.start();
@@ -195,7 +203,7 @@ export async function startTour(framework: Framework = 'scrum'): Promise<void> {
   release();
   tourFramework = framework;
   store.set({ mode: 'tour', status: 'connecting', view: null, clock: null, startError: null, toast: null, scriptStep: 0, busy: null, tourStep: 0, tourSays: null });
-  const engine = await loaded(() => import('./tour/transport.ts'));
+  const engine = await loaded(engines.tour);
   if (engine === null) return;
   transport = engine.createTourTransport(framework, handlers(), voice);
   transport.start();
