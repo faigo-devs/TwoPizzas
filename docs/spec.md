@@ -827,7 +827,9 @@ a decision that no longer holds is marked superseded with the id that replaces i
   classes and interfaces keep theirs), and tell regex from division after `if (…)` and in JSX text.
 - **D-134.** The privacy text says that the abuse limits count an IPv6 address by its network prefix (D-123), so a
   reader knows that one limit can cover a whole household or office network (data-protection review of 3 December,
-  M1). The other optional finding, M2, the contact address on a consumer mail provider, waits for the owner's choice.
+  M1). The other optional finding, M2, is closed the same day by the owner's choice: the contact address for data
+  requests (`app/i18n/identity.ts`) is on the firm's own domain instead of a consumer mail provider, so a request sent
+  by e-mail no longer passes through a provider the privacy text does not name.
 
 ## 11. Sources
 

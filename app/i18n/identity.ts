@@ -6,5 +6,5 @@ export const identity = {
   seat: 'Oradea, str. Henrik Ibsen 10 C',
   cif: 'RO49714681',
   regCom: 'J2024000697059',
-  email: 'contact.faigo@gmail.com',
+  email: 'privacy@faigo.ro',
 } as const;

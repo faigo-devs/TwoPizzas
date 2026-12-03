@@ -169,8 +169,9 @@ păstrat al vizitatorului (securitate m1). **Lotul 1 închis pe 3 decembrie** (D
 acțiune din retrospectivă pe telefon (design m1). **Lotul 2 închis tot atunci** (D-132): cele 12 minore de limbă și
 cele 3 de fidelitate (Kanban spune „ceasul jocului”, nu „timebox”; selecția fără „în ordinea backlogului”; Sprint Goal
 „obiectiv, nu listă” și la selecție). **Lotul 3 închis tot atunci** (D-133): cele 5 minore de design și cele 4 de cod.
-GDPR M1 (prefixul IPv6 în `privacy.p2`) aplicat (D-134). Rămâne doar GDPR M2, opțional și al proprietarului: adresa
-de contact e la un furnizor de e-mail pentru consumatori; fie o adresă pe domeniul firmei, fie furnizorul numit în text.
+GDPR M1 (prefixul IPv6 în `privacy.p2`) și M2 (adresa de contact mutată pe domeniul firmei, la alegerea
+proprietarului din 3 decembrie) aplicate (D-134). Pe lista proprietarului: căsuța pe domeniu să existe și să fie citită
+înainte de publicare, iar găzduirea ei să fie la un furnizor deja numit în textul de confidențialitate.
 
 Stare (19 noiembrie, 23:55): **versiunea 1 e gata local** după decizia 27, împinsă pe GitHub (commitul 44007a7) și
 reclonată în `repos/TwoPizzas`. Fiecare evaluator dă cel puțin 9 după grilă, toate cerințele au dovezi (în afară de
