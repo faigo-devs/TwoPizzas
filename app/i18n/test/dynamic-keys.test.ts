@@ -73,7 +73,7 @@ const domains: Record<string, Domain> = {
   'item.theme': themes,
   'goal.theme': themes,
   'toast.code': [...Object.keys(errorCodes), 'network'],
-  failure: [...Object.keys(errorCodes), 'network', 'codeShape'],
+  failure: [...Object.keys(errorCodes), 'network', 'codeShape', 'load'],
   option: Object.keys(agreementTypes),
   'agreement.type': Object.keys(agreementTypes),
   'phase.half': ['1', '2'],

@@ -34,8 +34,15 @@ export function Start({ state, t }: StartProps) {
           <p>{generalError}</p>
           {failure === 'network' ? (
             <div class="lg-cluster">
-              <Button variant="tour" size="md" icon="play" onClick={() => startTour(framework)}>
+              <Button variant="tour" size="md" icon="play" onClick={() => void startTour(framework)}>
                 {t('start.solo')}
+              </Button>
+            </div>
+          ) : null}
+          {failure === 'load' ? (
+            <div class="lg-cluster">
+              <Button variant="primary" size="md" onClick={() => location.reload()}>
+                {t('shell.retry')}
               </Button>
             </div>
           ) : null}
@@ -78,7 +85,7 @@ export function Start({ state, t }: StartProps) {
           stops={stops}
           startLabel={t('start.solo')}
           busy={state.busy !== null}
-          onStart={() => startTour(framework)}
+          onStart={() => void startTour(framework)}
         />
       </div>
       <PublicBoard state={state} t={t} framework={framework} />

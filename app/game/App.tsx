@@ -140,7 +140,7 @@ export function App() {
   const [announce, setAnnounce] = useState('');
 
   useEffect(() => {
-    init();
+    void init();
   }, []);
 
   const lastFocus = useRef<Element | null>(null);

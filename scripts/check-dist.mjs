@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { extname, join, relative, resolve, sep } from 'node:path';
+import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collectHashes, directiveSources, readPolicy } from './csp-hashes.mjs';
 
@@ -11,7 +11,31 @@ const RequiredFiles = ['index.html', '404.html', 'web.config', '.htaccess', 'rob
 const SyncStateFile = '.ftp-deploy-sync-state.json';
 const NamespaceHosts = new Set(['www.w3.org']);
 
-export const budget = { js: 455_000, css: 150_000, fonts: 300_000 };
+export const budget = { firstLoad: 400_000, js: 500_000, css: 150_000, fonts: 300_000 };
+
+const EntryPattern = /<astro-island\b[^>]*>|<script\b[^>]*\btype="module"[^>]*>/g;
+const EntryUrlPattern = /\b(?:component-url|renderer-url|src)="([^"]+\.js)"/g;
+const StaticImportPattern = /(?:^|[;}\s])(?:import|export)\s*(?:[\w$*{}\s,]*?from\s*)?["']((?:\.{1,2})?\/[^"']+\.js)["']/g;
+
+function firstLoad(base, html) {
+  const seen = new Set();
+  const queue = [];
+  for (const tag of html.match(EntryPattern) ?? []) {
+    for (const match of tag.matchAll(EntryUrlPattern)) if (match[1].startsWith('/')) queue.push(join(base, match[1]));
+  }
+  let bytes = 0;
+  while (queue.length > 0) {
+    const file = queue.shift();
+    if (seen.has(file) || !existsSync(file)) continue;
+    seen.add(file);
+    const code = readFileSync(file, 'utf8');
+    bytes += Buffer.byteLength(code);
+    for (const match of code.matchAll(StaticImportPattern)) {
+      queue.push(match[1].startsWith('/') ? join(base, match[1]) : resolve(dirname(file), match[1]));
+    }
+  }
+  return bytes;
+}
 
 const UrlPattern = /\b(?:https?|wss?):\/\/[^\s"'`<>)\\,;]+/gi;
 const RelativeUrlPattern = /(?<=["'`(=\s])\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+[^\s"'`<>)\\,;]*/gi;
@@ -68,7 +92,7 @@ export function checkDist(dir, facts = readProjectFacts()) {
   const notes = [];
   const base = resolve(dir);
   if (!existsSync(base) || !statSync(base).isDirectory()) {
-    return { failures: [`${dir}: folder does not exist`], notes, sizes: { js: 0, css: 0, fonts: 0 } };
+    return { failures: [`${dir}: folder does not exist`], notes, sizes: { firstLoad: 0, js: 0, css: 0, fonts: 0 } };
   }
   const files = walk(base).map((full) => ({ full, rel: relative(base, full).split(sep).join('/') }));
   const fail = (rel, message) => failures.push(`${rel}: ${message}`);
@@ -174,10 +198,11 @@ export function checkDist(dir, facts = readProjectFacts()) {
   }
   if (policies.length === 2 && policies[0] !== policies[1]) fail('.htaccess', 'Content-Security-Policy differs from web.config');
 
-  const sizes = { js: 0, css: 0, fonts: 0 };
+  const sizes = { firstLoad: 0, js: 0, css: 0, fonts: 0 };
   for (const file of files) {
     const ext = extname(file.rel).toLowerCase();
     const size = statSync(file.full).size;
+    if (ext === '.html') sizes.firstLoad = Math.max(sizes.firstLoad, firstLoad(base, readFileSync(file.full, 'utf8')));
     if (ext === '.js') sizes.js += size;
     else if (ext === '.css') sizes.css += size;
     else if (['.woff2', '.woff', '.ttf', '.otf'].includes(ext)) sizes.fonts += size;
@@ -198,5 +223,5 @@ if (invoked) {
     console.error(`check-dist: ${failures.length} failure(s) in ${dir}`);
     process.exit(1);
   }
-  console.log(`check-dist: ${dir} ok; js ${sizes.js} B, css ${sizes.css} B, fonts ${sizes.fonts} B`);
+  console.log(`check-dist: ${dir} ok; js first load ${sizes.firstLoad} B, js ${sizes.js} B, css ${sizes.css} B, fonts ${sizes.fonts} B`);
 }

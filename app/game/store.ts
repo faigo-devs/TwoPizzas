@@ -4,7 +4,7 @@ import type { Lang } from '../i18n/index.ts';
 import type { TourSays } from './tour/script.ts';
 import type { ConnectionStatus, FailureCode, TransportKind } from './types.ts';
 
-export type StartFailure = FailureCode | 'codeShape';
+export type StartFailure = FailureCode | 'codeShape' | 'load';
 
 export interface AppState {
   lang: Lang;

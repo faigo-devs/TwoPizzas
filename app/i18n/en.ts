@@ -913,6 +913,7 @@ export const en = {
   'shell.team': 'Team {name}',
   'error.network': 'The game server cannot be reached right now. Try again in a moment. Meanwhile you can do the guided tour, which needs no server.',
   'error.codeShape': 'Type the five letters of the room code.',
+  'error.load': 'This part of the game did not load. Try again to reload the page.',
   'lobby.facilitatorIs': '{name} is the first {role}.',
   'phase.waitingFor': 'Waiting for the {role} to continue.',
   'phase.youAre': 'You are the {role}.',

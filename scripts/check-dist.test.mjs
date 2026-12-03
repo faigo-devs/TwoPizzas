@@ -156,6 +156,31 @@ test('exceeding the JS budget fails', () => failing({ '_astro/app.js': 'a'.repea
 test('exceeding the CSS budget fails', () => failing({ '_astro/app.css': 'a'.repeat(budget.css + 1) }, 'css is'));
 test('exceeding the font budget fails', () => failing({ '_astro/font.woff2': 'a'.repeat(budget.fonts + 1) }, 'fonts is'));
 
+const island = '<astro-island uid="u" component-url="/_astro/app.js" renderer-url="/_astro/client.js" client="only"></astro-island>';
+const app = 'import{a as e}from"./shared.js";const l=()=>import(`./lazy.js`);const m=()=>import("./lazy2.js");export{e,l,m};';
+const client = 'import{a}from"./shared.js";export default a;';
+const shared = 'export const a=1;';
+
+test('D-127: the first load counts the page entries and their static imports, not what loads on demand', () => {
+  const { failures, sizes } = checkDist(
+    build({
+      'index.html': page(island),
+      '_astro/app.js': app,
+      '_astro/client.js': client,
+      '_astro/shared.js': shared,
+      '_astro/lazy.js': 'x'.repeat(5_000),
+      '_astro/lazy2.js': 'y'.repeat(5_000),
+    }),
+    facts,
+  );
+  assert.deepEqual(failures, []);
+  assert.equal(sizes.firstLoad, app.length + client.length + shared.length);
+  assert.equal(sizes.js, app.length + client.length + shared.length + 10_000);
+});
+
+test('D-127: exceeding the first-load budget fails while the total stays under its own', () =>
+  failing({ 'index.html': page(island), '_astro/app.js': app, '_astro/client.js': client, '_astro/shared.js': `export const a=1;//${'s'.repeat(budget.firstLoad)}` }, 'firstLoad is'));
+
 const both = (policy) => ({ 'web.config': webConfig(policy), '.htaccess': htaccess(policy) });
 const placeholder =
   "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' wss://www.example.org wss://example.org; object-src 'none'; script-src-attr 'none'; style-src-attr 'none'";

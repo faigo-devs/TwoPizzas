@@ -211,8 +211,8 @@ describe('creating a room', () => {
 });
 
 describe('local and tour modes', () => {
-  it('starts the local game open with a view, and leave closes it', () => {
-    startLocal('kanban');
+  it('starts the local game open with a view, and leave closes it', async () => {
+    await startLocal('kanban');
     assert.equal(store.get().mode, 'local');
     assert.equal(store.get().status, 'open');
     assert.equal(store.get().view?.framework, 'kanban');
@@ -222,8 +222,17 @@ describe('local and tour modes', () => {
     assert.equal(stubs.pending.size, 0);
   });
 
-  it('starts the tour on its first step and clamps tourGo', () => {
-    startTour('scrum');
+  it('D-127: leaving while the engine loads keeps the start screen', async () => {
+    const starting = startTour('scrum');
+    leave();
+    await starting;
+    assert.equal(store.get().mode, null);
+    assert.equal(store.get().view, null);
+    assert.equal(store.get().startError, null);
+  });
+
+  it('starts the tour on its first step and clamps tourGo', async () => {
+    await startTour('scrum');
     assert.equal(store.get().mode, 'tour');
     assert.equal(store.get().tourStep, 0);
     assert.notEqual(store.get().view, null);

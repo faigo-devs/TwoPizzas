@@ -912,6 +912,7 @@ export const ro: Record<Key, string> = {
   'shell.team': 'Echipa {name}',
   'error.network': 'Serverul jocului nu răspunde acum. Încearcă din nou peste puțin timp. Între timp poți face turul ghidat, care nu are nevoie de server.',
   'error.codeShape': 'Scrie cele cinci litere ale codului camerei.',
+  'error.load': 'Partea asta a jocului nu s-a încărcat. Încearcă din nou ca să reîncarci pagina.',
   'lobby.facilitatorIs': '{name} este primul {role}.',
   'phase.waitingFor': 'Se așteaptă ca {role} să continue.',
   'phase.youAre': 'Ești {role}.',

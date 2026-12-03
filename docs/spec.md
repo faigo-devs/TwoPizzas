@@ -354,7 +354,8 @@ a decision that no longer holds is marked superseded with the id that replaces i
 - **D-006.** `scripts/check-dist.mjs` reads the site origin from `astro.config.mjs` and the three source addresses from
   `app/i18n/sources.ts`, allows nothing else but XML namespace identifiers, requires identical policies in `web.config`
   and `.htaccess`, and holds a size budget (JS 455 kB, CSS 150 kB, fonts 300 kB; 260, 61 and 206 kB on 15 November; 451, 90 and 206 kB on
-  19 November, D-116).
+  19 November, D-116). Since 3 December the JS budget has two parts, the first load 400 kB and all JS 500 kB (370 and
+  454 kB that day, D-127).
 - **D-007.** The review, retrospective and summary screens render only what the server's view holds: verdicts, scores, chart
   values and the average cycle time come from the view; nothing is computed in the browser.
 - **D-008.** A control is offered whenever `view.controls` allows it and never under a stricter rule of the client's own: ending
@@ -709,7 +710,8 @@ a decision that no longer holds is marked superseded with the id that replaces i
   by `core/test/tasks-dependency.test.ts`.
 - **D-116.** The JS budget of the output check is 455 kB (raised from 450 kB on 19 November 2026, at 451 kB after the
   user-test fixes). The growth since 15 November comes from the tour, micro-learning, the per-framework screens and the
-  fixes; the budget stays a ceiling, and splitting the bundle is on the list for after version 1.
+  fixes; the budget stays a ceiling, and splitting the bundle is on the list for after version 1. D-127 replaces this
+  budget.
 - **D-117.** Text files are stored with LF line endings (`.gitattributes`: `* text=auto eol=lf`, images and fonts
   binary), because editors and tools on Windows wrote CRLF into some files and made whole files look changed in a
   diff. The commit that adds the rule renormalizes the index once.
@@ -767,6 +769,16 @@ a decision that no longer holds is marked superseded with the id that replaces i
   grey text. The goal chip reads "+5 value if met", so the bonus explains itself where it is shown. A retrospective vote
   with no notes says "No notes to vote on." in place of the votes counter and three empty columns; the action step
   shows the same line under its panel.
+- **D-127.** The practice engine loads on demand (3 December 2026). The controller imports the tour and the practice
+  game with `import()` when a player starts one, so a player in a real room never downloads the engine, which runs on
+  the server there. The build marks the files of `core/` as free of load-time effects (`treeshake.moduleSideEffects`
+  in `astro.config.mjs`), because the core is pure; without it the bundler kept every engine module in the first load
+  through the re-exports of `core/index.ts`. A start that is left before the engine arrives is dropped; a load that
+  fails, for example a page left open across a new version, returns to the start screen with "This part of the game
+  did not load" and a Try again button that reloads the page. `scripts/check-dist.mjs` measures the first load: the
+  modules the pages name (island component and renderer, module scripts) and what they import statically, not what
+  they import with `import()`; its budget is 400 kB, and all JS together has a ceiling of 500 kB. On 3 December the
+  first load fell from 453 to 370 kB; the engine chunk is 66 kB.
 
 ## 11. Sources
 

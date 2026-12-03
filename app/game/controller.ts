@@ -1,10 +1,8 @@
 import { isErrorCode, isRoomCode } from '../../core/index.ts';
 import type { ClientAction, Framework, LeaderboardResponse, PlayerView } from '../../core/index.ts';
-import { createT, isLanguage, pickLanguage, type Lang, type Translate } from '../i18n/index.ts';
+import { createT, isLanguage, pickLanguage, type Key, type Lang, type Translate } from '../i18n/index.ts';
 import { clearDrafts, pruneDrafts } from './drafts.ts';
-import { createLocalTransport } from './local/transport.ts';
 import { stepsFor } from './tour/steps.ts';
-import { createTourTransport } from './tour/transport.ts';
 import { clearSeat, clearStaleTheme, readSeat, readStored, writeStored, type Seat } from './session.ts';
 import { store } from './store.ts';
 import { createRemoteTransport } from './transport/remote.ts';
@@ -66,7 +64,10 @@ function handlers(): TransportHandlers {
   };
 }
 
+let attempt = 0;
+
 function release(): void {
+  attempt += 1;
   clearDrafts();
   if (transport !== null) transport.close();
   transport = null;
@@ -160,26 +161,43 @@ export function takeSeatHere(): void {
   connect(seat);
 }
 
-export function startLocal(framework: Framework = 'scrum'): void {
+function voice(): (key: Key) => string {
+  const t = translator(store.get().lang);
+  return (key) => t(key);
+}
+
+async function loaded<T>(load: () => Promise<T>): Promise<T | null> {
+  const own = attempt;
+  try {
+    const module = await load();
+    return own === attempt ? module : null;
+  } catch {
+    if (own === attempt) {
+      teardown();
+      store.set({ startError: 'load', busy: null });
+    }
+    return null;
+  }
+}
+
+export async function startLocal(framework: Framework = 'scrum'): Promise<void> {
   release();
   store.set({ mode: 'local', status: 'connecting', view: null, clock: null, startError: null, toast: null, scriptStep: 0, busy: null });
-  transport = createLocalTransport(framework, handlers(), () => {
-    const t = translator(store.get().lang);
-    return (key) => t(key);
-  });
+  const engine = await loaded(() => import('./local/transport.ts'));
+  if (engine === null) return;
+  transport = engine.createLocalTransport(framework, handlers(), voice);
   transport.start();
 }
 
 let tourFramework: Framework = 'scrum';
 
-export function startTour(framework: Framework = 'scrum'): void {
+export async function startTour(framework: Framework = 'scrum'): Promise<void> {
   release();
   tourFramework = framework;
   store.set({ mode: 'tour', status: 'connecting', view: null, clock: null, startError: null, toast: null, scriptStep: 0, busy: null, tourStep: 0, tourSays: null });
-  transport = createTourTransport(framework, handlers(), () => {
-    const t = translator(store.get().lang);
-    return (key) => t(key);
-  });
+  const engine = await loaded(() => import('./tour/transport.ts'));
+  if (engine === null) return;
+  transport = engine.createTourTransport(framework, handlers(), voice);
   transport.start();
   tourShow();
 }
@@ -297,7 +315,7 @@ let initialised = false;
 /**
  * Reads the stored language, drops a stale theme entry, resumes a kept seat or starts the local mode asked for in the address, and loads the lists.
  */
-export function init(): void {
+export async function init(): Promise<void> {
   if (initialised) return;
   initialised = true;
   const stored = readStored('language');
@@ -312,7 +330,7 @@ export function init(): void {
     }
   });
   const entry = entryFor(location.search, readSeat());
-  if (entry.kind === 'local') startLocal(entry.framework);
+  if (entry.kind === 'local') await startLocal(entry.framework);
   else if (entry.kind === 'resume') connect(entry.seat);
   else void loadLeaderboard();
 }

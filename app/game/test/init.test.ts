@@ -13,16 +13,16 @@ describe('init', () => {
     stubs.restore();
   });
 
-  it('reads the language, starts the local mode the address asks for and runs only once', () => {
+  it('reads the language, starts the local mode the address asks for and runs only once', async () => {
     stubs = stubGlobals();
     (globalThis as unknown as { location: { search: string } }).location.search = '?local=1&framework=kanban';
     stubs.storage.set('lg-lang', 'en');
-    init();
+    await init();
     assert.equal(store.get().lang, 'en');
     assert.equal(store.get().mode, 'local');
     assert.equal(store.get().view?.framework, 'kanban');
     leave();
-    init();
+    await init();
     assert.equal(store.get().mode, null);
   });
 });

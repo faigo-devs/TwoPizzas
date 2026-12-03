@@ -403,7 +403,9 @@ Făcută de un evaluator independent pe toate textele și pe regulile jocului, f
   joc local întreg în română dă 16 note în română) și rămân text, ca notele unui om, dacă limba se schimbă după aceea.
 - Utilizatori (`docs/reviews/user-triage-2026-11-19.md`): „Înainte” apare doar în bara de jos după sarcină; backlogul
   grupat pe teme; link de cameră pe lângă cod; durata rundelor Kanban, de urmărit în sesiunea cu oameni.
-- Mărimea paginii: JS 453 kB față de bugetul de 455 kB (D-116); împărțirea pachetului JS.
+- Mărimea paginii: **pachetul JS împărțit pe 3 decembrie** (D-127). Turul și jocul de exersare își încarcă motorul
+  (66 kB) abia la clic; cine joacă într-o cameră reală nu-l descarcă deloc. Prima vizită a scăzut de la 453 la 370 kB.
+  `check-dist` măsoară acum prima vizită (buget 400 kB) și tot JS-ul (plafon 500 kB, acum 454 kB).
 - Fidelitate (`docs/reviews/fidelity-2026-11-19-final.md`): **toate cele 7 minore aplicate pe 2 decembrie** (D-125),
   inclusiv cele două opționale (WIP limit „practică uzuală” în turul Kanban, exemplul de acțiune din turul Scrum).
 - Cod (`docs/reviews/code-architecture-2026-11-19-final.md`): **toate minorele închise pe 2 decembrie** (D-119–D-122):
