@@ -173,7 +173,8 @@
     flex-wrap: wrap;
   }
 
-  .lg-ws__foot {
+  .lg-ws__foot,
+  .lg-actionbar--flow {
     position: static;
   }
 }

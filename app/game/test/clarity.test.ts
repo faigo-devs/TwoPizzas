@@ -23,7 +23,7 @@ test('D-126: the retrospective vote with no notes says so and hides the votes co
 });
 
 test('D-126: on a phone the puzzle footer sits in the page flow in every game, not only in the tour', () => {
-  assert.ok(phoneBlocks(polish).some((block) => /\.lg-ws__foot \{\s*position: static;/.test(block)));
+  assert.ok(phoneBlocks(polish).some((block) => /\.lg-ws__foot(?:,\s*[^{]+)? \{\s*position: static;/.test(block)));
   assert.equal(tour.includes('.lg-ws__foot'), false);
 });
 

@@ -169,6 +169,7 @@ export const buttonKeys = [
   'lobby.start',
   'lobby.copyCode',
   'lobby.copyLink',
+  'tour.finishShort',
   'phase.begin',
   'phase.next',
   'script.markDone',

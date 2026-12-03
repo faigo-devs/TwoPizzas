@@ -154,6 +154,16 @@ test('D-123: an IPv6 address is limited by its /64 prefix, an IPv4 address by it
   assert.equal(neighbour.status, 200);
 });
 
+test('D-131: an IPv4-mapped IPv6 address counts as its IPv4 address, not in one shared bucket', () => {
+  assert.equal(limitKey('::ffff:203.0.113.9'), '203.0.113.9');
+  assert.equal(limitKey('::FFFF:cb00:7109'), '203.0.113.9');
+  assert.equal(limitKey('0:0:0:0:0:ffff:198.51.100.7'), '198.51.100.7');
+  assert.notEqual(limitKey('::ffff:203.0.113.9'), limitKey('::ffff:203.0.113.10'));
+  assert.equal(limitKey('64:ff9b::203.0.113.9'), '64:ff9b:0:0::/64');
+  assert.equal(limitKey('1:2:3:4:5:6:7::'), '1:2:3:4::/64');
+  for (const kept of ['::ffff:300.1.1.1', '1:2:3:4:5', '1:2:3:4:5:6:7:8:9']) assert.equal(limitKey(kept), kept);
+});
+
 test('D-123: every JSON answer of the room server forbids content sniffing', async () => {
   const s = setup();
   const answers = [

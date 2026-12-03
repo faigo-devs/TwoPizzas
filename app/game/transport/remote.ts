@@ -142,7 +142,7 @@ export function createRemoteTransport(initial: Seat, handlers: TransportHandlers
   }
 
   function fail(code: ErrorCode | 'network'): void {
-    if (code === 'room_not_found' || code === 'removed') env.clearSeat();
+    if ((code === 'room_not_found' || code === 'removed') && seat.token !== null) env.clearSeat();
     stop();
     handlers.onStatus('closed');
     handlers.onError(code, true);

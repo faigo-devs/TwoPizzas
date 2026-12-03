@@ -344,7 +344,7 @@ function ActionStep({ view, t }: { view: PlayerView; t: Translate }) {
           />
         ) : null}
         {canChoose ? (
-          <ActionBar>
+          <ActionBar flow>
             <Button
               variant={draft !== null && retro.action === null ? 'primary' : 'secondary'}
               size="lg"

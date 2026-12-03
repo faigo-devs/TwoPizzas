@@ -846,6 +846,8 @@ export const ro: Record<Key, string> = {
   'tour.back': 'Înapoi',
   'tour.exit': 'Părăsește turul',
   'tour.finish': 'Încheie turul',
+  'tour.finishShort': 'Încheie',
+  'tour.stepShort': '{n} / {total}',
   'tour.scripted': 'Ceilalți jucători din acest tur sunt simulați.',
   'tour.do': 'Rândul tău',
   'tour.done': 'Gata. Continuă când vrei.',

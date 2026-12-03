@@ -796,6 +796,14 @@ a decision that no longer holds is marked superseded with the id that replaces i
   room at once, as "Join" with the code would (a seat kept for the same room is taken back); the fragment is then
   removed from the address bar, so a later reload resumes the seat instead of joining again. Order at page start:
   the local test mode, then a room link, then a kept seat, then the start screen.
+- **D-131.** The first batch of minors from the reviews of 3 December. `limitKey` reads an IPv4-mapped IPv6 address
+  (`::ffff:a.b.c.d`, also in hex) as its IPv4 address; before, every such address fell into the one key
+  `0:0:0:0::/64` and shared one limit (code and security reviewers). A failed join forgets the kept seat only when
+  that connection was using it (the transport's seat has a token): a link to a room that does not exist no longer
+  wipes a seat held in another room (security). On a phone the tour bar is the only sticky bar in the tour, and the
+  retrospective's action bar sits in the page in every game (`ActionBar flow`), because two stacked bars covered a
+  third of a 640 px screen (design); the tour bar shows "14 / 14" (the full "Step 14 of 14" stays for screen readers)
+  and "Finish", so it keeps one row at 360 px.
 
 ## 11. Sources
 

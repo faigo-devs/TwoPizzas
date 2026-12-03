@@ -184,7 +184,8 @@ export function Tour({ state, view, t }: TourProps) {
       <div class="lg-tourbar" role="group" aria-label={t('tour.title')}>
         <div class="lg-tourbar__row">
           <button type="button" class="lg-tourbar__toggle" aria-expanded={barOpen} aria-controls="lg-tourbar-more" onClick={() => setBarOpen(!barOpen)}>
-            <strong>{t('tour.step', { n, total: steps.length })}</strong>
+            <strong aria-hidden="true">{t('tour.stepShort', { n, total: steps.length })}</strong>
+            <span class="lg-sr">{t('tour.step', { n, total: steps.length })}</span>
             {done ? (
               <span class="lg-tourbar__done">
                 <Icon name="check" size={16} />
@@ -195,7 +196,7 @@ export function Tour({ state, view, t }: TourProps) {
             <span class="lg-sr">{t(barOpen ? 'tour.hideTask' : 'tour.showTask')}</span>
           </button>
           <Button variant="tour" size="md" icon="play" class={done ? 'is-ready' : undefined} onClick={() => tourGo(index + 1)}>
-            {last ? t('tour.finish') : t('tour.next')}
+            {last ? t('tour.finishShort') : t('tour.next')}
           </Button>
         </div>
         {barOpen ? (

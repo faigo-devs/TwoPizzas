@@ -20,3 +20,20 @@ test('D-128: the phone tour bar says Done and marks its Next button', () => {
   assert.equal(en['tour.doneShort'], 'Done');
   assert.equal(ro['tour.doneShort'], 'Gata');
 });
+
+test('D-131: on a phone the tour bar is the only sticky bar, and the retrospective action bar sits in the page', () => {
+  const phone = css.slice(css.indexOf('@media (max-width: 40rem)'));
+  assert.ok(/\.lg-tour \.lg-actionbar \{\s*position: static;/.test(phone));
+  const polish = readFileSync(new URL('../../styles/polish.css', import.meta.url), 'utf8');
+  assert.ok(/@media \(max-width: 40rem\) \{[^@]*\.lg-actionbar--flow \{\s*position: static;/.test(polish));
+  const retro = readFileSync(new URL('../screens/Retro.tsx', import.meta.url), 'utf8');
+  assert.ok(/\{canChoose \? \(\s*<ActionBar flow>/.test(retro));
+});
+
+test('D-131: the phone tour bar fits one row at 360 px with the short step and finish labels', () => {
+  assert.ok(tour.includes("<strong aria-hidden=\"true\">{t('tour.stepShort', { n, total: steps.length })}</strong>"));
+  assert.ok(tour.includes("<span class=\"lg-sr\">{t('tour.step', { n, total: steps.length })}</span>"));
+  assert.ok(tour.includes("{last ? t('tour.finishShort') : t('tour.next')}"));
+  assert.equal(en['tour.stepShort'], '{n} / {total}');
+  assert.equal(ro['tour.finishShort'], 'Încheie');
+});

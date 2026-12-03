@@ -43,19 +43,35 @@ export function generateCode(random: (bytes: number) => Uint8Array): string {
   return code;
 }
 
+function ipv6Groups(address: string): number[] | null {
+  let text = address;
+  const dotted = /^(.*:)(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(address);
+  if (dotted !== null) {
+    const [first = 0, second = 0, third = 0, fourth = 0] = dotted.slice(2).map(Number);
+    if ([first, second, third, fourth].some((octet) => octet > 255)) return null;
+    text = `${dotted[1] ?? ''}${((first << 8) | second).toString(16)}:${((third << 8) | fourth).toString(16)}`;
+  }
+  const [head = '', tail, extra] = text.split('::');
+  if (extra !== undefined) return null;
+  const front = head === '' ? [] : head.split(':');
+  const back = tail === undefined || tail === '' ? [] : tail.split(':');
+  const fill = 8 - front.length - back.length;
+  if (tail === undefined ? front.length !== 8 : fill < 1) return null;
+  const groups = tail === undefined ? front : [...front, ...Array<string>(fill).fill('0'), ...back];
+  if (!groups.every((group) => /^[0-9a-f]{1,4}$/.test(group))) return null;
+  return groups.map((group) => Number.parseInt(group, 16));
+}
+
 /**
- * The key the per-address limits count under: an IPv4 address as it is, an IPv6 address by its /64 prefix.
+ * The key the per-address limits count under: an IPv4 address as it is, also when written as IPv4-mapped IPv6, and any other IPv6 address by its /64 prefix.
  */
 export function limitKey(address: string): string {
   if (!address.includes(':')) return address;
-  const [head = '', tail, extra] = address.toLowerCase().split('::');
-  if (extra !== undefined) return address;
-  const front = head === '' ? [] : head.split(':');
-  const back = tail === undefined || tail === '' ? [] : tail.split(':');
-  const groups = tail === undefined ? front : [...front, ...Array<string>(Math.max(0, 8 - front.length - back.length)).fill('0'), ...back];
-  const prefix = groups.slice(0, 4);
-  if (prefix.length < 4 || !prefix.every((group) => /^[0-9a-f]{1,4}$/.test(group))) return address;
-  return `${prefix.map((group) => Number.parseInt(group, 16).toString(16)).join(':')}::/64`;
+  const groups = ipv6Groups(address.toLowerCase());
+  if (groups === null) return address;
+  const [a = 0, b = 0, c = 0, d = 0, e = 0, f = 0, g = 0, h = 0] = groups;
+  if (a === 0 && b === 0 && c === 0 && d === 0 && e === 0 && f === 0xffff) return [g >> 8, g & 255, h >> 8, h & 255].join('.');
+  return `${[a, b, c, d].map((group) => group.toString(16)).join(':')}::/64`;
 }
 
 function addressOf(request: Request): string {

@@ -262,6 +262,15 @@ describe('remote transport', () => {
     assert.equal(h.sockets[0]!.closedWith, 1000);
   });
 
+  it('D-131: a fresh join to a room that does not exist keeps the seat held in another room', () => {
+    const h = harness();
+    createRemoteTransport(NoSeat, h.handlers, h.env).start();
+    h.sockets[0]!.open();
+    h.sockets[0]!.receive({ t: 'error', code: 'room_not_found' });
+    assert.deepEqual(h.errors, [{ code: 'room_not_found', fatal: true }]);
+    assert.equal(h.cleared, 0);
+  });
+
   it('treats an error before the welcome as fatal and one after as a toast', () => {
     const early = harness();
     createRemoteTransport(NoSeat, early.handlers, early.env).start();

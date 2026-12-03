@@ -847,6 +847,8 @@ export const en = {
   'tour.back': 'Back',
   'tour.exit': 'Leave the tour',
   'tour.finish': 'Finish the tour',
+  'tour.finishShort': 'Finish',
+  'tour.stepShort': '{n} / {total}',
   'tour.scripted': 'The other players in this tour are scripted.',
   'tour.do': 'Your move',
   'tour.done': 'Done. Go on whenever you are ready.',

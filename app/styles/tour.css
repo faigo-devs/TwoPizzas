@@ -239,7 +239,7 @@
   }
 
   .lg-tour .lg-actionbar {
-    bottom: 4.75rem;
+    position: static;
   }
 
   .lg-tourbar__done {
