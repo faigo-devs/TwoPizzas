@@ -170,8 +170,8 @@ acțiune din retrospectivă pe telefon (design m1). **Lotul 2 închis tot atunci
 cele 3 de fidelitate (Kanban spune „ceasul jocului”, nu „timebox”; selecția fără „în ordinea backlogului”; Sprint Goal
 „obiectiv, nu listă” și la selecție). **Lotul 3 închis tot atunci** (D-133): cele 5 minore de design și cele 4 de cod.
 GDPR M1 (prefixul IPv6 în `privacy.p2`) și M2 (adresa de contact mutată pe domeniul firmei, la alegerea
-proprietarului din 3 decembrie) aplicate (D-134). Pe lista proprietarului: căsuța pe domeniu să existe și să fie citită
-înainte de publicare, iar găzduirea ei să fie la un furnizor deja numit în textul de confidențialitate.
+proprietarului din 3 decembrie) aplicate (D-134). Căsuța pe domeniu există și e găzduită la gazda site-ului, deja
+numită în textul de confidențialitate (confirmat de proprietar, 3 decembrie).
 
 Stare (19 noiembrie, 23:55): **versiunea 1 e gata local** după decizia 27, împinsă pe GitHub (commitul 44007a7) și
 reclonată în `repos/TwoPizzas`. Fiecare evaluator dă cel puțin 9 după grilă, toate cerințele au dovezi (în afară de
@@ -317,6 +317,12 @@ Stabilite într-o sesiune de întrebări și confirmate de el la final.
     constatare; 9 fără blocaj și fără major, toate cerințele domeniului cu dovezi; 8 fără blocaj, 1–3 majore; 7 mai multe
     majore; 5–6 cel puțin un blocaj; 3–4 mai multe blocaje; 1–2 inutilizabil, nesigur sau ilegal. Înainte de versiunea
     1 se repară doar blocajele și majorele. Runda finală notează toți evaluatorii după grila asta.
+29. **Publicare discretă pentru pilot** (3 decembrie; schimbă ordinea din decizia 14). Pilotul are nevoie de o adresă
+    la care ajung jucătorii, așa că jocul se publică înainte de pilot pe adresa lui, `twopizzas.faigo.ro` (decizia
+    21; codul nu se schimbă), dar discret: nu apare pe site-ul firmei și nu se anunță; linkul îl primesc doar
+    jucătorii pilotului. Lansarea anunțată vine după pilot, după reparațiile a ce i-a încurcat și după evaluatorii la
+    9/10. Alternativele respinse: un domeniu nou (schimbă decizia 21 și toată configurația) și un domeniu gratuit
+    (ar muta pagina de la gazdă și ar schimba textul de confidențialitate).
 
 ## Ce decurge tehnic din decizii
 - Clasamentul public cere ca răspunsurile să fie verificate de server: motorul rulează în Worker, iar pagina nu primește
@@ -444,6 +450,10 @@ Făcută de un evaluator independent pe toate textele și pe regulile jocului, f
 - Secretele și variabilele de publicare în repo, înainte de publicare. Secrete: `FTP_HOST`, `FTP_USER`,
   `FTP_PASSWORD`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`. Variabile: `FTP_REMOTE_DIR`, `SITE_URL`,
   `SITE_HOSTS`, iar la final `PUBLISH_ENABLED=true`. Mediul `production` se creează în setările repo-ului.
+- Publicarea discretă (decizia 29), în ordine: subdomeniul la gazdă, cu folderul lui (acela e `FTP_REMOTE_DIR`);
+  înregistrarea DNS a subdomeniului în Cloudflare, cu proxy pornit (ruta `/api/room*` a serverului de camere are
+  nevoie de ea); secretele, variabilele și mediul `production` de mai sus; `PUBLISH_ENABLED=true`; apoi
+  verificările la publicare D1–D4.
 - Cine joacă sesiunea de probă (3–6 începători) și când.
 - Textul de confidențialitate, înainte de publicare (îl propune echipa, îl aprobă proprietarul).
 - O regulă în rețeaua din fața gazdei care scoate antetul de răspuns ce numește panoul gazdei (fișierul de

@@ -301,7 +301,8 @@ at 16, 32 and 48 pixels).
   layout. What needs explaining goes into section 10.
 - No names of people, no email addresses, no mentions in code, documents or commits.
 - Before anything is shown as finished: tests, a clean build of both variants, the output check, and a browser run of a
-  whole game on three pages. Before publication: a pilot session with real beginners, then the independent reviewers at
+  whole game on three pages. Before the announced launch (a quiet publication for the pilot comes first, the owner's
+  decision 29): a pilot session with real beginners, then the independent reviewers at
   9/10 each (design, Romanian copy, English copy, fidelity to the guides, usability, security of the room server, data
   protection, code quality, maintainability, architecture). Version 1 is done when every requirement (the owner's
   decisions and this contract) has its evidence, checked by an independent reviewer, and every reviewer gives at

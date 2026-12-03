@@ -67,7 +67,9 @@ node scripts/staging-check.mjs https://<staging host>   # room server limits on 
   `public/web.config` and `public/.htaccess` that the output check requires, and is named in the documents. The seed of a room never leaves the server.
 - Never add `Strict-Transport-Security` to `public/web.config`: the host already sends it and a second entry makes the
   host answer 500 on every page.
-- Nothing is published before a pilot session with real beginners and the independent reviewers at 9/10 each.
+- For the pilot the game goes live quietly on twopizzas.faigo.ro: not linked from the firm's site and not announced;
+  only the pilot's players get the link (owner's decision 29). The announced launch waits for the pilot with real
+  beginners, the fixes it calls for, and the independent reviewers at 9/10 each.
 
 ## Working rules
 
