@@ -401,8 +401,10 @@ Făcută de un evaluator independent pe toate textele și pe regulile jocului, f
   de votat.” (văzute în browser la 390 și 1280 px, capturi în `.qa/design-126`; votul fără note doar în test, jocul
   local are mereu note). Notele colegilor simulați „în engleză” nu sunt un defect: se scriu în limba aleasă atunci (un
   joc local întreg în română dă 16 note în română) și rămân text, ca notele unui om, dacă limba se schimbă după aceea.
-- Utilizatori (`docs/reviews/user-triage-2026-11-19.md`): „Înainte” apare doar în bara de jos după sarcină; backlogul
-  grupat pe teme; link de cameră pe lângă cod; durata rundelor Kanban, de urmărit în sesiunea cu oameni.
+- Utilizatori (`docs/reviews/user-triage-2026-11-19.md`): **„Înainte” după sarcină, închis pe 3 decembrie** (D-128):
+  pe telefon bara turului spune „✓ Gata”, „Înainte” din bară primește un inel roz și focusul (văzut la 390 și 360 px,
+  capturi în `.qa/tour-bar-128`). Rămase: backlogul grupat pe teme; link de cameră pe lângă cod; durata rundelor
+  Kanban, de urmărit în sesiunea cu oameni.
 - Mărimea paginii: **pachetul JS împărțit pe 3 decembrie** (D-127). Turul și jocul de exersare își încarcă motorul
   (66 kB) abia la clic; cine joacă într-o cameră reală nu-l descarcă deloc. Prima vizită a scăzut de la 453 la 370 kB.
   `check-dist` măsoară acum prima vizită (buget 400 kB) și tot JS-ul (plafon 500 kB, acum 454 kB).

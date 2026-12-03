@@ -104,7 +104,10 @@ export function Tour({ state, view, t }: TourProps) {
     if (done) {
       if (finished.current) return;
       finished.current = true;
-      if (lost || document.querySelector('.lg-tour__stage')?.contains(active) === true) document.querySelector<HTMLElement>('.lg-coach__moves .lg-btn--tour')?.focus();
+      if (lost || document.querySelector('.lg-tour__stage')?.contains(active) === true) {
+        const nexts = [...document.querySelectorAll<HTMLElement>('.lg-coach__moves .lg-btn--tour, .lg-tourbar .lg-btn--tour')];
+        nexts.find((next) => next.offsetParent !== null)?.focus();
+      }
       return;
     }
     if (lost && step.target !== null) document.querySelector<HTMLElement>(step.target)?.focus();
@@ -182,11 +185,16 @@ export function Tour({ state, view, t }: TourProps) {
         <div class="lg-tourbar__row">
           <button type="button" class="lg-tourbar__toggle" aria-expanded={barOpen} aria-controls="lg-tourbar-more" onClick={() => setBarOpen(!barOpen)}>
             <strong>{t('tour.step', { n, total: steps.length })}</strong>
-            {done ? <Icon name="check" size={16} /> : null}
+            {done ? (
+              <span class="lg-tourbar__done">
+                <Icon name="check" size={16} />
+                {t('tour.doneShort')}
+              </span>
+            ) : null}
             <Icon name={barOpen ? 'down' : 'up'} size={16} />
             <span class="lg-sr">{t(barOpen ? 'tour.hideTask' : 'tour.showTask')}</span>
           </button>
-          <Button variant="tour" size="md" icon="play" onClick={() => tourGo(index + 1)}>
+          <Button variant="tour" size="md" icon="play" class={done ? 'is-ready' : undefined} onClick={() => tourGo(index + 1)}>
             {last ? t('tour.finish') : t('tour.next')}
           </Button>
         </div>

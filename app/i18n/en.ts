@@ -848,6 +848,7 @@ export const en = {
   'tour.scripted': 'The other players in this tour are scripted.',
   'tour.do': 'Your move',
   'tour.done': 'Done. Go on whenever you are ready.',
+  'tour.doneShort': 'Done',
   'tour.says': 'Your teammate says (a scripted line, standing in for the call):',
   'tour.end.title': 'That is the idea',
   'tour.end.text': 'A real session adds your teammates, a separate call and both iterations in full, in about 45 to 60 minutes.',

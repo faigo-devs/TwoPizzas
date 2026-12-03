@@ -241,6 +241,26 @@
   .lg-tour .lg-actionbar {
     bottom: 4.75rem;
   }
+
+  .lg-tourbar__done {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--lg-tour-strong);
+    font-weight: 600;
+  }
+
+  .lg-tourbar .lg-btn.is-ready {
+    outline: 3px solid var(--lg-tour-strong);
+    outline-offset: 2px;
+    animation: lg-ready 1.2s ease-in-out 3;
+  }
+}
+
+@keyframes lg-ready {
+  50% {
+    box-shadow: 0 0 0 6px var(--lg-tour-soft);
+  }
 }
 
 .lg-obs--fold > summary {

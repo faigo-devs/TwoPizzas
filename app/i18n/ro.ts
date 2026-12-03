@@ -847,6 +847,7 @@ export const ro: Record<Key, string> = {
   'tour.scripted': 'Ceilalți jucători din acest tur sunt simulați.',
   'tour.do': 'Rândul tău',
   'tour.done': 'Gata. Continuă când vrei.',
+  'tour.doneShort': 'Gata',
   'tour.says': 'Colegul tău spune (o replică simulată, în locul apelului):',
   'tour.end.title': 'Asta e ideea',
   'tour.end.text': 'O sesiune reală adaugă colegii tăi, un apel separat și ambele iterații în întregime, în aproximativ 45–60 de minute.',

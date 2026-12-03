@@ -779,6 +779,11 @@ a decision that no longer holds is marked superseded with the id that replaces i
   modules the pages name (island component and renderer, module scripts) and what they import statically, not what
   they import with `import()`; its budget is 400 kB, and all JS together has a ceiling of 500 kB. On 3 December the
   first load fell from 453 to 370 kB; the engine chunk is 66 kB.
+- **D-128.** The tour's Next after a task on a phone (user observation of 19 November). Next is always in the coach,
+  but on a phone the player is down at the board when the task is done, so the coach is out of view and only the
+  bottom bar shows Next. When the task is done the bar says "Done" next to the step, its Next button gets a pink ring
+  that pulses three times (no motion when reduced motion is asked for), and focus goes to the Next button the player
+  can see: the coach's on a laptop, the bar's on a phone.
 
 ## 11. Sources
 
