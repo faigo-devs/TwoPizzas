@@ -10,7 +10,7 @@ node scripts/e2e/run.mjs kanban
 node scripts/e2e/run.mjs tour
 ```
 
-`tour` walks the guided tour with Next on four screens, one page each and no room: 1280×800 (Scrum and Kanban), 1024×768 (Scrum), 768×1024 (Kanban) and 390×844 (Scrum and Kanban). On every step the coach heading has focus and the step's marked area is in view: under a sticky coach its top is uncovered and in the upper half of the space below the coach; where the coach is not sticky, the area's top or the coach heading is uncovered. It takes about eight minutes.
+`tour` walks the guided tour with Next on four screens, one page each and no room: 1280×800 (Scrum and Kanban), 1024×768 (Scrum), 768×1024 (Kanban) and 390×844 (Scrum and Kanban). On every step the coach heading has focus and is uncovered, the coach is in the page flow (neither sticky nor fixed), and the screen starts below the coach. It takes about eight minutes.
 
 Exit code 0 means every assertion held. Anything else, including a known game defect that was recorded and passed over, gives exit code 1.
 

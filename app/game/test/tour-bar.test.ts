@@ -38,19 +38,19 @@ test('D-131: the phone tour bar fits one row at 360 px with the short step and f
   assert.equal(ro['tour.finishShort'], 'Încheie');
 });
 
-test('D-136: every tour step names the area it marks, and the tour style marks that same area', async () => {
-  const { stepsFor } = await import('../tour/steps.ts');
-  for (const step of [...stepsFor('scrum'), ...stepsFor('kanban')]) {
-    assert.ok(css.includes(`.lg-tour[data-tour-step='${step.id}'] ${step.region}`), step.id);
+test('D-137: the coach is never sticky, so it covers nothing on any screen', () => {
+  const polish = readFileSync(new URL('../../styles/polish.css', import.meta.url), 'utf8');
+  for (const sheet of [polish, css]) {
+    for (const rule of sheet.split('}').filter((block) => block.includes('.lg-coach'))) {
+      assert.equal(/position:\s*(sticky|fixed)/.test(rule), false, rule);
+    }
   }
+  assert.equal(polish.includes('--lg-coach-h'), false);
+  assert.equal(polish.includes('scroll-margin-top: 15rem'), false);
 });
 
-test('D-136: on a laptop the scroll offset is the sticky coach, measured, and a new step brings its area into view', () => {
-  const polish = readFileSync(new URL('../../styles/polish.css', import.meta.url), 'utf8');
-  const laptop = polish.slice(polish.indexOf('@media (min-width: 64rem) and (min-height: 40rem)'));
-  assert.ok(/:root:has\(\.lg-coach:not\(\.lg-coach--end\)\) \{\s*scroll-padding-top: calc\(5rem \+ var\(--lg-coach-h, [0-9.]+rem\)\);/.test(laptop));
-  assert.equal(polish.includes('scroll-margin-top: 15rem'), false);
-  assert.ok(tour.includes("setProperty('--lg-coach-h', `${node.offsetHeight}px`)"));
-  assert.ok(tour.includes('step.region'));
-  assert.ok(tour.includes("removeProperty('--lg-coach-h')"));
+test('D-137: a new step brings the coach into view; a work space opened during a step scrolls itself into view', () => {
+  assert.ok(tour.includes('if (arrived) bring(node);'));
+  assert.ok(tour.includes("else document.querySelector('.lg-work-space')?.scrollIntoView({ block: 'nearest' });"));
+  assert.ok(tour.includes('if (!arrived && (opened === null || !step.task)) return;'));
 });

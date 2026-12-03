@@ -131,9 +131,6 @@
 
 @media (min-width: 64rem) and (min-height: 40rem) {
   .lg-coach:not(.lg-coach--end) {
-    position: sticky;
-    top: 4.25rem;
-    z-index: 15;
     gap: var(--lg-s-2);
     padding: var(--lg-s-3) var(--lg-s-5);
   }
@@ -149,10 +146,6 @@
 
   .lg-coach:not(.lg-coach--end) .lg-coach__text {
     font-size: var(--lg-t-base);
-  }
-
-  :root:has(.lg-coach:not(.lg-coach--end)) {
-    scroll-padding-top: calc(5rem + var(--lg-coach-h, 14rem));
   }
 }
 

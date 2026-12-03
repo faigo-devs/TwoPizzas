@@ -847,7 +847,20 @@ a decision that no longer holds is marked superseded with the id that replaces i
   half of that space, so the first steps do not jump. Where the coach is not sticky (phone, tablet, short laptop) a new
   step brings the coach back into view by the same rule, as focusing its heading did only when focus moved; an opened
   work space still scrolls itself into view. `node scripts/e2e/run.mjs tour` checks every step on 1280×800, 1024×768,
-  768×1024 and 390×844.
+  768×1024 and 390×844. Replaced by D-137.
+- **D-137.** The tour coach is in the page flow on every screen, never sticky (owner's report and suggestion of
+  3 December, after D-136: on a laptop the review step's heading was still hidden after Next, and on step 2 the board
+  sat right under the coach while the screen's title, the Sprint Goal and "what you should do now" were scrolled away
+  above it). A sticky coach of 11 to 16rem takes a third of a laptop screen, and any scroll rule under it hides either
+  the step's text or the screen around the marked area. Now the coach scrolls with the page, as it already did on a
+  phone, a tablet and a short laptop: on a new step the page brings the coach into view unless its top is already in
+  the upper half of the visible band, so each step opens with its text and the screen directly under it, and the
+  player scrolls down to the marked area. A work space opened while a step is shown scrolls itself into view by its
+  nearest edge. `region`, `--lg-coach-h` and the coach's scroll padding are removed. No review caught the sticky coach:
+  the design passes drove the tour only at phone width, where the coach was never sticky, the laptop passes played the
+  real game, and the tour check asserted focus, not what was visible. `node scripts/e2e/run.mjs tour` now checks on
+  every step, on 1280×800, 1024×768, 768×1024 and 390×844, that the coach heading has focus and is uncovered, that the
+  coach is neither sticky nor fixed, and that the screen starts below it.
 
 ## 11. Sources
 

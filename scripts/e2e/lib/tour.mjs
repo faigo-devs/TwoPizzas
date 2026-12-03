@@ -1,9 +1,6 @@
-import { stepsFor } from '../../../app/game/tour/steps.ts';
 import { sleep } from './session-run.mjs';
 
 const Totals = { scrum: 14, kanban: 15 };
-
-const Regions = Object.fromEntries([...stepsFor('scrum'), ...stepsFor('kanban')].map((step) => [step.id, step.region]));
 
 const Screens = [
   { number: 1, name: 'tour-laptop', width: 1280, height: 800, frameworks: ['scrum', 'kanban'] },
@@ -13,38 +10,31 @@ const Screens = [
 ];
 
 async function inView(player) {
-  return player.exec(
-    `
-    return await page.evaluate((regions) => {
+  return player.exec(`
+    return await page.evaluate(() => {
       const tour = document.querySelector('.lg-tour');
       const coach = document.querySelector('.lg-coach');
-      if (tour === null || coach === null) return null;
-      const seen = (node) => {
-        if (node === null) return false;
-        const box = node.getBoundingClientRect();
-        if (box.top < 0 || box.top + 8 > innerHeight) return false;
-        return [box.left + 24, (box.left + box.right) / 2, box.right - 24].every((x) => {
+      const stage = document.querySelector('.lg-tour__stage');
+      const heading = document.getElementById('lg-coach-title');
+      if (tour === null || coach === null || stage === null || heading === null) return null;
+      const box = heading.getBoundingClientRect();
+      const seen =
+        box.top >= 0 &&
+        box.top + 8 <= innerHeight &&
+        [box.left + 24, (box.left + box.right) / 2, box.right - 24].every((x) => {
           const hit = document.elementFromPoint(x, box.top + 8);
-          return hit !== null && node.contains(hit);
+          return hit !== null && heading.contains(hit);
         });
-      };
-      const step = tour.dataset.tourStep;
-      const region = document.querySelector('.lg-tour__stage ' + regions[step]);
-      const lowest = innerHeight - parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom);
-      const under = coach.getBoundingClientRect().bottom;
       return {
-        step,
-        sticky: getComputedStyle(coach).position === 'sticky',
-        region: seen(region),
-        upper: region !== null && region.getBoundingClientRect().top <= (under + lowest) / 2,
-        heading: seen(document.getElementById('lg-coach-title')),
-        regionTop: region === null ? null : Math.round(region.getBoundingClientRect().top),
+        step: tour.dataset.tourStep,
+        position: getComputedStyle(coach).position,
+        heading: seen,
+        headingTop: Math.round(box.top),
         coachBottom: Math.round(coach.getBoundingClientRect().bottom),
+        stageTop: Math.round(stage.getBoundingClientRect().top),
       };
-    }, A.regions);
-    `,
-    { regions: Regions },
-  );
+    });
+  `);
 }
 
 async function next(player, last) {
@@ -71,11 +61,14 @@ async function tourOf(run, player, framework, screen) {
       found: active === null ? 'none' : `${active.tag}#${active.id}`,
     });
     const view = await inView(player);
-    const shown = view !== null && (view.sticky ? view.region && view.upper : view.region || view.heading);
-    run.check(shown, `tour ${framework}: the step's marked area is in view, not under the coach or a bar`, {
+    const shown = view !== null && view.heading && view.position !== 'sticky' && view.position !== 'fixed' && view.stageTop >= view.coachBottom;
+    run.check(shown, `tour ${framework}: after Next the step text is in view and the screen starts below it, nothing under the coach`, {
       player,
-      expected: 'the top of the marked area uncovered, in the upper half under a sticky coach (on a phone or tablet, or the coach heading)',
-      found: view === null ? 'no tour' : `${where} step ${view.step}: area top ${view.regionTop}, coach bottom ${view.coachBottom}, sticky coach ${view.sticky}`,
+      expected: 'coach heading uncovered, coach in the page flow, screen top below the coach',
+      found:
+        view === null
+          ? 'no tour'
+          : `${where} step ${view.step}: heading seen ${view.heading} at ${view.headingTop}, coach ${view.position} ending at ${view.coachBottom}, screen top ${view.stageTop}`,
     });
     run.counters.bump(`tour ${framework} steps shown`);
     await next(player, step === total);

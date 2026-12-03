@@ -29,16 +29,12 @@ function useHeadingFocus(token: string) {
   return heading;
 }
 
-function measure(node: HTMLElement): void {
-  document.documentElement.style.setProperty('--lg-coach-h', `${node.offsetHeight}px`);
-}
-
-function bring(area: Element): void {
+function bring(target: Element): void {
   const page = getComputedStyle(document.documentElement);
   const from = parseFloat(page.scrollPaddingTop);
   const to = window.innerHeight - parseFloat(page.scrollPaddingBottom);
-  const top = area.getBoundingClientRect().top;
-  if (top < from || top > (from + to) / 2) area.scrollIntoView({ block: 'start' });
+  const top = target.getBoundingClientRect().top;
+  if (top < from || top > (from + to) / 2) target.scrollIntoView({ block: 'start' });
 }
 
 function copyKey(id: string, part: string, suffix: string): string {
@@ -87,35 +83,22 @@ export function Tour({ state, view, t }: TourProps) {
     }
     if (step !== undefined && LanguageScenes.includes(step.scene)) tourRefresh();
   }, [state.lang]);
+  const entered = useRef<number | null>(null);
   useEffect(() => {
     const node = coach.current;
-    if (node === null) return;
-    measure(node);
-    const watch = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => measure(node));
-    watch?.observe(node);
-    return () => {
-      watch?.disconnect();
-      document.documentElement.style.removeProperty('--lg-coach-h');
-    };
-  }, [step === undefined]);
-  useEffect(() => {
-    const node = coach.current;
-    if (node === null || step === undefined) return;
+    if (node === null || step === undefined) {
+      entered.current = null;
+      return;
+    }
+    const arrived = entered.current !== index;
+    if (!arrived && (opened === null || !step.task)) return;
     const frame = requestAnimationFrame(() => {
-      measure(node);
-      const area = getComputedStyle(node).position === 'sticky' ? document.querySelector(`.lg-tour__stage ${step.region}`) : node;
-      if (area !== null) bring(area);
+      entered.current = index;
+      if (arrived) bring(node);
+      else document.querySelector('.lg-work-space')?.scrollIntoView({ block: 'nearest' });
     });
     return () => cancelAnimationFrame(frame);
-  }, [index]);
-  useEffect(() => {
-    if (opened === null || step === undefined || !step.task) return;
-    const frame = requestAnimationFrame(() => {
-      if (coach.current !== null) measure(coach.current);
-      document.querySelector('.lg-work-space')?.scrollIntoView({ block: 'nearest' });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [opened]);
+  }, [index, opened]);
   const [barOpen, setBarOpen] = useState(false);
   useEffect(() => {
     setBarOpen(false);
