@@ -825,6 +825,9 @@ a decision that no longer holds is marked superseded with the id that replaces i
   treats the core as free of load-time effects (D-127) and would drop such a statement silently; the code rules scan
   inline `<script>` bodies in `.astro`, refuse a doc comment on a symbol that is not exported (members of exported
   classes and interfaces keep theirs), and tell regex from division after `if (…)` and in JSX text.
+- **D-134.** The privacy text says that the abuse limits count an IPv6 address by its network prefix (D-123), so a
+  reader knows that one limit can cover a whole household or office network (data-protection review of 3 December,
+  M1). The other optional finding, M2, the contact address on a consumer mail provider, waits for the owner's choice.
 
 ## 11. Sources
 

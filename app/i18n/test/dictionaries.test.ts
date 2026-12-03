@@ -389,6 +389,11 @@ test('D-082: the privacy text names the IP address, what the team asks for and t
   assert.ok(en['privacy.p5'].includes('only while this tab is open') && ro['privacy.p5'].includes('doar cât timp această filă e deschisă'));
 });
 
+test('D-134: the privacy text says that an IPv6 address is counted by its network prefix (D-123)', () => {
+  assert.ok(en['privacy.p2'].includes('(for IPv6, counted per network prefix)'));
+  assert.ok(ro['privacy.p2'].includes('(pentru IPv6, pe prefix de rețea)'));
+});
+
 test('beginner glosses are present once where the term first appears', () => {
   assert.ok(en['puzzle.verdict.note'].includes('Looks Good To Me') && ro['puzzle.verdict.note'].includes('Looks Good To Me'));
   assert.ok(en['puzzle.verdict.note'].includes('Request changes'));
