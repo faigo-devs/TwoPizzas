@@ -37,3 +37,20 @@ test('D-131: the phone tour bar fits one row at 360 px with the short step and f
   assert.equal(en['tour.stepShort'], '{n} / {total}');
   assert.equal(ro['tour.finishShort'], 'Încheie');
 });
+
+test('D-136: every tour step names the area it marks, and the tour style marks that same area', async () => {
+  const { stepsFor } = await import('../tour/steps.ts');
+  for (const step of [...stepsFor('scrum'), ...stepsFor('kanban')]) {
+    assert.ok(css.includes(`.lg-tour[data-tour-step='${step.id}'] ${step.region}`), step.id);
+  }
+});
+
+test('D-136: on a laptop the scroll offset is the sticky coach, measured, and a new step brings its area into view', () => {
+  const polish = readFileSync(new URL('../../styles/polish.css', import.meta.url), 'utf8');
+  const laptop = polish.slice(polish.indexOf('@media (min-width: 64rem) and (min-height: 40rem)'));
+  assert.ok(/:root:has\(\.lg-coach:not\(\.lg-coach--end\)\) \{\s*scroll-padding-top: calc\(5rem \+ var\(--lg-coach-h, [0-9.]+rem\)\);/.test(laptop));
+  assert.equal(polish.includes('scroll-margin-top: 15rem'), false);
+  assert.ok(tour.includes("setProperty('--lg-coach-h', `${node.offsetHeight}px`)"));
+  assert.ok(tour.includes('step.region'));
+  assert.ok(tour.includes("removeProperty('--lg-coach-h')"));
+});

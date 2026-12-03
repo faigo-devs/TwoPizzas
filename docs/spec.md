@@ -835,6 +835,19 @@ a decision that no longer holds is marked superseded with the id that replaces i
   "Estimate", not "Estim." / "Est." (owner's question of 3 December). The abbreviation saved two to four characters,
   the card's meta row wraps anyway (on a narrow card the estimate moves under the value), and the legend had to spell
   the abbreviation out.
+- **D-136.** The tour keeps the marked area in view on every screen (owner's report of 3 December: on a laptop the
+  coach covered the marked boxes from step 4 on, even after scrolling up). The coach is sticky on screens of at least
+  64rem × 40rem and is 11 to 16rem tall depending on the step, language and width, while the page's scroll offset was
+  the header's 5rem plus a fixed 15rem margin on some controls; opening the work space scrolled it to 5rem, under the
+  coach, and a new step kept the old scroll position. Now each step names the area it marks (`region` in
+  `app/game/tour/steps.ts`, the same selector `tour.css` outlines, a test keeps the two equal); the coach's measured
+  height is the CSS variable `--lg-coach-h`, and while a sticky coach is shown the page's top scroll padding is 5rem
+  plus that height, so every scroll (a new step, an opened work space, keyboard focus) stops 12px under the coach. On a
+  new step the marked area is scrolled to the top of the space under the coach unless its top is already in the upper
+  half of that space, so the first steps do not jump. Where the coach is not sticky (phone, tablet, short laptop) a new
+  step brings the coach back into view by the same rule, as focusing its heading did only when focus moved; an opened
+  work space still scrolls itself into view. `node scripts/e2e/run.mjs tour` checks every step on 1280×800, 1024×768,
+  768×1024 and 390×844.
 
 ## 11. Sources
 

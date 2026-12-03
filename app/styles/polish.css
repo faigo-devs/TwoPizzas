@@ -151,8 +151,8 @@
     font-size: var(--lg-t-base);
   }
 
-  .lg-tour__stage :is(button, input, textarea, section, h3) {
-    scroll-margin-top: 15rem;
+  :root:has(.lg-coach:not(.lg-coach--end)) {
+    scroll-padding-top: calc(5rem + var(--lg-coach-h, 14rem));
   }
 }
 

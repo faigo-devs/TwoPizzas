@@ -29,6 +29,18 @@ function useHeadingFocus(token: string) {
   return heading;
 }
 
+function measure(node: HTMLElement): void {
+  document.documentElement.style.setProperty('--lg-coach-h', `${node.offsetHeight}px`);
+}
+
+function bring(area: Element): void {
+  const page = getComputedStyle(document.documentElement);
+  const from = parseFloat(page.scrollPaddingTop);
+  const to = window.innerHeight - parseFloat(page.scrollPaddingBottom);
+  const top = area.getBoundingClientRect().top;
+  if (top < from || top > (from + to) / 2) area.scrollIntoView({ block: 'start' });
+}
+
 function copyKey(id: string, part: string, suffix: string): string {
   const variant = `tour.${id}.${part}${suffix}`;
   return variant in dictionaries.en ? variant : `tour.${id}.${part}`;
@@ -66,6 +78,7 @@ export function Tour({ state, view, t }: TourProps) {
   const step = steps[index];
   const heading = useHeadingFocus(step === undefined ? 'end' : `${index}`);
   const first = useRef(true);
+  const coach = useRef<HTMLElement>(null);
   const opened = view.workspace === null ? null : `${view.workspace.itemId}:${view.workspace.readyAt}`;
   useEffect(() => {
     if (first.current) {
@@ -75,15 +88,38 @@ export function Tour({ state, view, t }: TourProps) {
     if (step !== undefined && LanguageScenes.includes(step.scene)) tourRefresh();
   }, [state.lang]);
   useEffect(() => {
+    const node = coach.current;
+    if (node === null) return;
+    measure(node);
+    const watch = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => measure(node));
+    watch?.observe(node);
+    return () => {
+      watch?.disconnect();
+      document.documentElement.style.removeProperty('--lg-coach-h');
+    };
+  }, [step === undefined]);
+  useEffect(() => {
+    const node = coach.current;
+    if (node === null || step === undefined) return;
+    const frame = requestAnimationFrame(() => {
+      measure(node);
+      const area = getComputedStyle(node).position === 'sticky' ? document.querySelector(`.lg-tour__stage ${step.region}`) : node;
+      if (area !== null) bring(area);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [index]);
+  useEffect(() => {
     if (opened === null || step === undefined || !step.task) return;
-    const frame = requestAnimationFrame(() => document.querySelector('.lg-work-space')?.scrollIntoView({ block: 'nearest' }));
+    const frame = requestAnimationFrame(() => {
+      if (coach.current !== null) measure(coach.current);
+      document.querySelector('.lg-work-space')?.scrollIntoView({ block: 'nearest' });
+    });
     return () => cancelAnimationFrame(frame);
   }, [opened]);
   const [barOpen, setBarOpen] = useState(false);
   useEffect(() => {
     setBarOpen(false);
   }, [index]);
-  const coach = useRef<HTMLElement>(null);
   const [coachOn, setCoachOn] = useState(true);
   useEffect(() => {
     const node = coach.current;
