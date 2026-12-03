@@ -353,6 +353,7 @@ export const en = {
   'commit.unpull': 'Put back',
   'commit.pulled': 'Selected: {count}',
   'commit.productBacklog': 'Product Backlog',
+  'commit.goalCount': 'Sprint Goal theme, {theme}: {left, plural, one {# item} other {# items}} left in the Product Backlog, {selected, plural, one {# selected} other {# selected}}.',
   'commit.minimum': 'Select at least one item to start the work.',
   'commit.start': 'Start the work',
   'replenish.title': 'Choose the first requests',

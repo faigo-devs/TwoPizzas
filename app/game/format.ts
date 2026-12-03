@@ -42,6 +42,14 @@ export function itemsOfTheme(view: { items: ItemView[] }, theme: string): { id: 
   return view.items.filter((item) => item.theme === theme).map((item) => ({ id: item.id, subject: item.subject }));
 }
 
+/**
+ * How many items of one theme are still in the Product Backlog and how many are already selected for the Sprint.
+ */
+export function themeCount(view: { items: ItemView[] }, theme: string): { left: number; selected: number } {
+  const own = view.items.filter((item) => item.theme === theme);
+  return { left: own.filter((item) => item.status === 'backlog').length, selected: own.filter((item) => item.status === 'todo').length };
+}
+
 export function named(text: string, item: ItemView): string {
   return `${text}: ${item.id} ${item.subject}`;
 }

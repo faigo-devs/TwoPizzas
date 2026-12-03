@@ -784,6 +784,12 @@ a decision that no longer holds is marked superseded with the id that replaces i
   bottom bar shows Next. When the task is done the bar says "Done" next to the step, its Next button gets a pink ring
   that pulses three times (no motion when reduced motion is asked for), and focus goes to the Next button the player
   can see: the coach's on a laptop, the bar's on a phone.
+- **D-129.** Finding the goal theme in the Product Backlog (user observation of 19 November: the theme's items are
+  scattered and marked only by a small tag). The list is not grouped or sorted by theme, because the game, as
+  Product Owner, owns the backlog order (section 3). Instead, in Sprint Planning's selection step the Product Backlog
+  opens with one line, "Sprint Goal theme, Platform: 2 items left in the Product Backlog, 1 selected", and each card
+  of the goal theme gets a full frame in the accent colour in both lists; the left edge keeps showing the status.
+  The board in the Sprint is unchanged.
 
 ## 11. Sources
 

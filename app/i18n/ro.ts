@@ -352,6 +352,7 @@ export const ro: Record<Key, string> = {
   'commit.unpull': 'Pune la loc',
   'commit.pulled': 'Selectate: {count}',
   'commit.productBacklog': 'Product Backlog',
+  'commit.goalCount': 'Tema obiectivului, {theme}: {left, plural, one {# element rămas} few {# elemente rămase} other {# de elemente rămase}} în Product Backlog, {selected, plural, one {# selectat} few {# selectate} other {# de selectate}}.',
   'commit.minimum': 'Selectează cel puțin un element ca să începi lucrul.',
   'commit.start': 'Începe lucrul',
   'replenish.title': 'Alege primele cereri',

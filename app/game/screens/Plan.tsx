@@ -5,8 +5,9 @@ import { Button } from '../../ui/Button.tsx';
 import { Panel } from '../../ui/Hero.tsx';
 import { GoalOption, PokerCard } from '../../ui/Poker.tsx';
 import { WorkItemCard } from '../../ui/WorkItemCard.tsx';
+import { Icon } from '../../ui/Icon.tsx';
 import { act } from '../controller.ts';
-import { facilitatorRoleDef, itemLabels, itemsOfTheme, lowerFirst, key, markerOf, named, playerName, statusText, themeOf, titleIdOf } from '../format.ts';
+import { facilitatorRoleDef, itemLabels, itemsOfTheme, lowerFirst, key, markerOf, named, playerName, statusText, themeCount, themeOf, titleIdOf } from '../format.ts';
 import { ScriptBox, stepTitle } from './Parts.tsx';
 
 export interface PlanProps {
@@ -17,6 +18,7 @@ export interface PlanProps {
 }
 
 function itemCard(item: ItemView, view: ScrumPlayerView, t: Translate) {
+  const marks = themeOf(view, item, t);
   return (
     <WorkItemCard
       id={item.id}
@@ -28,7 +30,8 @@ function itemCard(item: ItemView, view: ScrumPlayerView, t: Translate) {
       status={markerOf(item)}
       statusLabel={statusText(item, t)}
       titleId={titleIdOf(item)}
-      {...themeOf(view, item, t)}
+      {...marks}
+      class={marks.goalTheme ? 'is-goal' : undefined}
       labels={itemLabels(t)}
     />
   );
@@ -229,6 +232,12 @@ function CommitStep({ view, t }: { view: ScrumPlayerView; t: Translate }) {
           </ul>
         </Panel>
         <Panel title={t('commit.productBacklog')} icon="diff">
+          {planning.goal !== null ? (
+            <p class="lg-goalcount">
+              <Icon name="flag" size={16} />
+              <span>{t('commit.goalCount', { theme: planning.goal, ...themeCount(view, planning.goal) })}</span>
+            </p>
+          ) : null}
           <ul class="lg-pulls">
             {backlog.length === 0 ? <li class="lg-muted">{t('board.empty')}</li> : null}
             {backlog.map((item) => (
