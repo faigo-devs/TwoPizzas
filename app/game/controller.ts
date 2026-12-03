@@ -75,7 +75,7 @@ function release(): void {
 
 function teardown(): void {
   release();
-  store.set({ mode: null, status: 'idle', view: null, clock: null, toast: null, connectionNote: null, scriptStep: 0, copied: false, tourStep: 0, tourSays: null, tourBaseline: null, learn: {}, said: null });
+  store.set({ mode: null, status: 'idle', view: null, clock: null, toast: null, connectionNote: null, scriptStep: 0, copied: null, tourStep: 0, tourSays: null, tourBaseline: null, learn: {}, said: null });
 }
 
 function connect(seat: Seat): void {
@@ -269,14 +269,31 @@ export function setScriptStep(step: number): void {
   store.set({ scriptStep: step });
 }
 
-export async function copyCode(code: string): Promise<void> {
+async function copy(what: 'code' | 'link', text: string): Promise<void> {
   try {
-    await navigator.clipboard.writeText(code);
-    store.set({ copied: true });
-    setTimeout(() => store.set({ copied: false }), 2500);
+    await navigator.clipboard.writeText(text);
+    store.set({ copied: what });
+    setTimeout(() => {
+      if (store.get().copied === what) store.set({ copied: null });
+    }, 2500);
   } catch {
-    store.set({ copied: false });
+    store.set({ copied: null });
   }
+}
+
+/**
+ * The address that opens this page and joins the room; the code rides in the fragment, which a browser never sends to the host.
+ */
+export function roomLink(page: string, code: string): string {
+  return `${page}#room=${code}`;
+}
+
+export async function copyCode(code: string): Promise<void> {
+  await copy('code', code);
+}
+
+export async function copyLink(code: string): Promise<void> {
+  await copy('link', roomLink(`${location.origin}${location.pathname}`, code));
 }
 
 async function loadLeaderboard(): Promise<void> {
@@ -298,14 +315,16 @@ async function loadLeaderboard(): Promise<void> {
   }
 }
 
-export type Entry = { kind: 'local'; framework: Framework } | { kind: 'resume'; seat: Seat } | { kind: 'start' };
+export type Entry = { kind: 'local'; framework: Framework } | { kind: 'join'; code: string } | { kind: 'resume'; seat: Seat } | { kind: 'start' };
 
 /**
- * How the page begins: the local mode the address asks for, the kept seat, or the start screen.
+ * How the page begins: the local mode the address asks for, the room a shared link names, the kept seat, or the start screen.
  */
-export function entryFor(search: string, seat: Seat | null): Entry {
+export function entryFor(search: string, seat: Seat | null, hash = ''): Entry {
   const params = new URLSearchParams(search);
   if (params.get('local') === '1') return { kind: 'local', framework: params.get('framework') === 'kanban' ? 'kanban' : 'scrum' };
+  const linked = normalCode(new URLSearchParams(hash.replace(/^#/, '')).get('room') ?? '');
+  if (linked !== null) return { kind: 'join', code: linked };
   if (seat !== null) return { kind: 'resume', seat };
   return { kind: 'start' };
 }
@@ -329,9 +348,12 @@ export async function init(): Promise<void> {
       store.set({ lang: event.newValue });
     }
   });
-  const entry = entryFor(location.search, readSeat());
+  const entry = entryFor(location.search, readSeat(), location.hash);
   if (entry.kind === 'local') await startLocal(entry.framework);
-  else if (entry.kind === 'resume') connect(entry.seat);
+  else if (entry.kind === 'join') {
+    history.replaceState(null, '', `${location.pathname}${location.search}`);
+    joinRoom(entry.code);
+  } else if (entry.kind === 'resume') connect(entry.seat);
   else void loadLeaderboard();
 }
 

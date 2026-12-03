@@ -303,6 +303,7 @@ test('Romanian buttons for one player are imperative singular', () => {
     'start.join': 'Intră',
     'lobby.start': 'Pornește jocul',
     'lobby.copyCode': 'Copiază codul',
+    'lobby.copyLink': 'Copiază linkul',
     'lobby.volunteer.scrum': 'Oferă-te ca Scrum Master',
     'lobby.withdraw': 'Renunță la ofertă',
     'phase.begin': 'Începe',

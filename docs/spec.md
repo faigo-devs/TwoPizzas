@@ -790,6 +790,12 @@ a decision that no longer holds is marked superseded with the id that replaces i
   opens with one line, "Sprint Goal theme, Platform: 2 items left in the Product Backlog, 1 selected", and each card
   of the goal theme gets a full frame in the accent colour in both lists; the left edge keeps showing the status.
   The board in the Sprint is unchanged.
+- **D-130.** A room link next to the code (user observation of 19 November). The lobby offers "Copy link" beside
+  "Copy code"; the link is the page address with `#room=<code>`. The code rides in the fragment, which a browser never
+  sends to the host, so it stays out of the host's request logs and of any referrer. Opening the link joins that
+  room at once, as "Join" with the code would (a seat kept for the same room is taken back); the fragment is then
+  removed from the address bar, so a later reload resumes the seat instead of joining again. Order at page start:
+  the local test mode, then a room link, then a kept seat, then the start screen.
 
 ## 11. Sources
 

@@ -406,7 +406,10 @@ Făcută de un evaluator independent pe toate textele și pe regulile jocului, f
   capturi în `.qa/tour-bar-128`). **Backlogul și tema obiectivului, închis pe 3 decembrie** (D-129): ordinea
   backlogului rămâne a Product Owner-ului; la selecție, un rând „Tema obiectivului, Platformă: 2 elemente rămase în
   Product Backlog, 1 selectat” și chenar galben pe cardurile temei (văzute la 390 și 1280 px, capturi în
-  `.qa/goal-129`). Rămase: link de cameră pe lângă cod; durata rundelor Kanban, de urmărit în sesiunea cu oameni.
+  `.qa/goal-129`). **Linkul de cameră, închis pe 3 decembrie** (D-130): „Copiază linkul” lângă „Copiază codul”;
+  linkul `…/#room=COD` intră direct în cameră, iar codul stă după `#`, deci nu ajunge la serverul de găzduire
+  (încercat cu două browsere pe serverul local de camere, captură în `.qa/link-130`). Rămasă doar de urmărit: durata
+  rundelor Kanban, în sesiunea cu oameni.
 - Mărimea paginii: **pachetul JS împărțit pe 3 decembrie** (D-127). Turul și jocul de exersare își încarcă motorul
   (66 kB) abia la clic; cine joacă într-o cameră reală nu-l descarcă deloc. Prima vizită a scăzut de la 453 la 370 kB.
   `check-dist` măsoară acum prima vizită (buget 400 kB) și tot JS-ul (plafon 500 kB, acum 454 kB).

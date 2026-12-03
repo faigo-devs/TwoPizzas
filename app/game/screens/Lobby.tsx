@@ -6,7 +6,7 @@ import { Button } from '../../ui/Button.tsx';
 import { TextField } from '../../ui/Field.tsx';
 import { Panel } from '../../ui/Hero.tsx';
 import { PlayerList, RoomCode } from '../../ui/Lobby.tsx';
-import { act, copyCode } from '../controller.ts';
+import { act, copyCode, copyLink } from '../controller.ts';
 import { avatarOf, facilitatorRole, key, playerName } from '../format.ts';
 import { profileOf } from '../framework.ts';
 import type { AppState } from '../store.ts';
@@ -105,9 +105,12 @@ export function Lobby({ view, state, t }: LobbyProps) {
                 code={view.code}
                 label={t('lobby.share')}
                 copyLabel={t('lobby.copyCode')}
-                copied={state.copied}
+                copied={state.copied === 'code'}
                 copiedLabel={t('common.copied')}
                 onCopy={() => void copyCode(view.code)}
+                linkLabel={t('lobby.copyLink')}
+                linkCopied={state.copied === 'link'}
+                onCopyLink={() => void copyLink(view.code)}
               />
               <p class="lg-muted">{t('lobby.shareSteps')}</p>
             </>

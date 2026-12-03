@@ -23,7 +23,7 @@ export interface AppState {
   startFocus: boolean;
   leaderboard: LeaderboardResponse | null;
   leaderboardStatus: 'idle' | 'loading' | 'ready' | 'error';
-  copied: boolean;
+  copied: 'code' | 'link' | null;
   learn: Record<string, number>;
   said: number | null;
 }
@@ -45,7 +45,7 @@ const initial: AppState = {
   startFocus: false,
   leaderboard: null,
   leaderboardStatus: 'idle',
-  copied: false,
+  copied: null,
   learn: {},
   said: null,
 };

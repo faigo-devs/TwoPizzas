@@ -168,6 +168,7 @@ export const buttonKeys = [
   'lobby.withdraw',
   'lobby.start',
   'lobby.copyCode',
+  'lobby.copyLink',
   'phase.begin',
   'phase.next',
   'script.markDone',

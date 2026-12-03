@@ -26,8 +26,8 @@ describe('store', () => {
       off();
     });
     store.subscribe(() => order.push('b'));
-    store.set({ copied: true });
-    store.set({ copied: false });
+    store.set({ copied: 'code' });
+    store.set({ copied: null });
     assert.deepEqual(order, ['a', 'b', 'b']);
   });
 

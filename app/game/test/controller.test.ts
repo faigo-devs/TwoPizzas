@@ -11,6 +11,7 @@ import {
   joinRoom,
   leave,
   normalCode,
+  roomLink,
   setLanguage,
   setScriptStep,
   skipAhead,
@@ -65,6 +66,16 @@ describe('room code and failure parsing', () => {
     assert.deepEqual(entryFor('?local=1&framework=other', null), { kind: 'local', framework: 'scrum' });
     assert.deepEqual(entryFor('?local=2', seat), { kind: 'resume', seat });
     assert.deepEqual(entryFor('', null), { kind: 'start' });
+  });
+
+  it('D-130: a shared room link joins its room, ahead of a kept seat but not of the local test mode', () => {
+    const seat = { code: 'KLMNP', playerId: 'p', token: 't' };
+    assert.deepEqual(entryFor('', null, '#room=bcdfg'), { kind: 'join', code: Code });
+    assert.deepEqual(entryFor('', seat, `#room=${Code}`), { kind: 'join', code: Code });
+    assert.deepEqual(entryFor('', seat, '#room=12'), { kind: 'resume', seat });
+    assert.deepEqual(entryFor('', null, '#lg-main'), { kind: 'start' });
+    assert.deepEqual(entryFor('?local=1', null, `#room=${Code}`), { kind: 'local', framework: 'scrum' });
+    assert.equal(roomLink('https://twopizzas.faigo.ro/', Code), `https://twopizzas.faigo.ro/#room=${Code}`);
   });
 });
 

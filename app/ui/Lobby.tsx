@@ -9,12 +9,15 @@ export interface RoomCodeProps {
   copied?: boolean;
   copiedLabel?: string;
   onCopy?: () => void;
+  linkLabel?: string;
+  linkCopied?: boolean;
+  onCopyLink?: () => void;
 }
 
 /**
- * Room code shown as five large mono tiles with a copy button.
+ * Room code shown as five large mono tiles with a copy button, and a second button for the room link when one is given.
  */
-export function RoomCode({ code, label, copyLabel, copied = false, copiedLabel, onCopy }: RoomCodeProps) {
+export function RoomCode({ code, label, copyLabel, copied = false, copiedLabel, onCopy, linkLabel, linkCopied = false, onCopyLink }: RoomCodeProps) {
   return (
     <div class="lg-roomcode">
       <p class="lg-roomcode__label">{label}</p>
@@ -25,9 +28,16 @@ export function RoomCode({ code, label, copyLabel, copied = false, copiedLabel, 
           </span>
         ))}
       </p>
-      <Button variant="secondary" size="sm" icon={copied ? 'check' : 'copy'} onClick={onCopy}>
-        {copied && copiedLabel ? copiedLabel : copyLabel}
-      </Button>
+      <div class="lg-cluster">
+        <Button variant="secondary" size="sm" icon={copied ? 'check' : 'copy'} onClick={onCopy}>
+          {copied && copiedLabel ? copiedLabel : copyLabel}
+        </Button>
+        {linkLabel !== undefined && onCopyLink !== undefined ? (
+          <Button variant="secondary" size="sm" icon={linkCopied ? 'check' : 'link'} onClick={onCopyLink}>
+            {linkCopied && copiedLabel ? copiedLabel : linkLabel}
+          </Button>
+        ) : null}
+      </div>
     </div>
   );
 }
