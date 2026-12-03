@@ -2,7 +2,7 @@ import type { EventRecord, IterationMetrics, ObservationEntry, PlayerView } from
 import { dictionaries, type Translate } from '../../i18n/index.ts';
 import { Button } from '../../ui/Button.tsx';
 import { leave } from '../controller.ts';
-import { formatClock, key } from '../format.ts';
+import { formatClock, framed, key } from '../format.ts';
 import { buildQuestion, Slots, slotId } from '../learn.ts';
 import type { AppState } from '../store.ts';
 import { limitsLine } from './Flow.tsx';
@@ -103,7 +103,7 @@ function Recap({ view, recap, t }: { view: PlayerView; recap: EventRecord[]; t: 
                   <span>
                     {t('summary.recap.used', { used: formatClock(record.usedMs), timebox: formatClock(record.timeboxMs) })}
                     {' · '}
-                    {record.overrunMs > 0 ? t('summary.recap.over', { overrun: formatClock(record.overrunMs) }) : t('summary.recap.onTime')}
+                    {record.overrunMs > 0 ? t('summary.recap.over', { overrun: formatClock(record.overrunMs) }) : t(framed('summary.recap.onTime', view.framework))}
                   </span>
                 </li>
               ))}
@@ -135,7 +135,7 @@ function History({ view, history, t }: { view: PlayerView; history: ObservationE
                     <li key={observation.id} class={observation.positive ? 'lg-hist__obs lg-hist__obs--good' : 'lg-hist__obs lg-hist__obs--watch'}>
                       <span class="lg-hist__tag">{t(observation.positive ? 'observation.positive' : 'observation.watch')}</span>
                       <span>
-                        <strong>{t(key(`observation.${observation.id}.title`))}.</strong> {t(key(`observation.${observation.id}.text`), observation.params)}
+                        <strong>{t(framed(`observation.${observation.id}.title`, view.framework))}.</strong> {t(framed(`observation.${observation.id}.text`, view.framework), observation.params)}
                       </span>
                     </li>
                   ))}

@@ -4,7 +4,7 @@ import { Button } from '../../ui/Button.tsx';
 import { Callout } from '../../ui/Callout.tsx';
 import { ScriptPanel } from '../../ui/Phase.tsx';
 import { setScriptStep } from '../controller.ts';
-import { facilitatorRole, key } from '../format.ts';
+import { facilitatorRole, framed, key } from '../format.ts';
 import { store } from '../store.ts';
 import { profileOf } from '../framework.ts';
 
@@ -31,9 +31,9 @@ export function Observations({ view, t }: PartProps) {
             key={observation.id}
             tone={observation.positive ? 'good' : 'watch'}
             tag={t(observation.positive ? 'observation.positive' : 'observation.watch')}
-            title={t(key(`observation.${observation.id}.title`))}
+            title={t(framed(`observation.${observation.id}.title`, view.framework))}
           >
-            {t(key(`observation.${observation.id}.text`), observation.params)}
+            {t(framed(`observation.${observation.id}.text`, view.framework), observation.params)}
           </Callout>
         ))}
       </div>

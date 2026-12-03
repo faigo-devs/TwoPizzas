@@ -166,7 +166,9 @@ cod, 9 per total provizoriu; GDPR 9 pe cod și text, 8 per total (tot O1, al pro
 securitate 2, GDPR 2 (opționale). Două sunt văzute de doi evaluatori deodată: adresele IPv4 scrise ca IPv6
 (`::ffff:a.b.c.d`) cad toate în aceeași limită (`limitKey`), iar un link de cameră cu un cod inexistent șterge locul
 păstrat al vizitatorului (securitate m1). **Lotul 1 închis pe 3 decembrie** (D-131): cele două de mai sus și bara de
-acțiune din retrospectivă pe telefon (design m1). Rămase: limbă 12, fidelitate 3, design 5, cod 4, GDPR 2 (opționale).
+acțiune din retrospectivă pe telefon (design m1). **Lotul 2 închis tot atunci** (D-132): cele 12 minore de limbă și
+cele 3 de fidelitate (Kanban spune „ceasul jocului”, nu „timebox”; selecția fără „în ordinea backlogului”; Sprint Goal
+„obiectiv, nu listă” și la selecție). Rămase: design 5, cod 4, GDPR 2 (opționale).
 
 Stare (19 noiembrie, 23:55): **versiunea 1 e gata local** după decizia 27, împinsă pe GitHub (commitul 44007a7) și
 reclonată în `repos/TwoPizzas`. Fiecare evaluator dă cel puțin 9 după grilă, toate cerințele au dovezi (în afară de

@@ -1,5 +1,5 @@
-import type { ItemView, Phase, PlayerView, PublicPlayer } from '../../core/index.ts';
-import type { Key, Translate } from '../i18n/index.ts';
+import type { Framework, ItemView, Phase, PlayerView, PublicPlayer } from '../../core/index.ts';
+import { dictionaries, type Key, type Translate } from '../i18n/index.ts';
 import { goalThemeOf } from './framework.ts';
 import { store } from './store.ts';
 import type { AvatarProps } from '../ui/Avatar.tsx';
@@ -7,6 +7,14 @@ import type { ItemStatus } from '../ui/Status.tsx';
 
 export function key(value: string): Key {
   return value as Key;
+}
+
+/**
+ * The Kanban variant of a copy key in a Kanban session when the dictionary has one, otherwise the key itself.
+ */
+export function framed(base: string, framework: Framework): Key {
+  const variant = `${base}.kanban`;
+  return key(framework === 'kanban' && variant in dictionaries.en ? variant : base);
 }
 
 /**

@@ -2,7 +2,7 @@ import type { PlayerView, TimedPhase } from '../../../core/index.ts';
 import { dictionaries, type Translate } from '../../i18n/index.ts';
 import { PhaseCard } from '../../ui/Phase.tsx';
 import { act } from '../controller.ts';
-import { facilitatorRoleDef, key, lowerFirst, minutes } from '../format.ts';
+import { facilitatorRoleDef, framed, key, lowerFirst, minutes } from '../format.ts';
 import { profileOf } from '../framework.ts';
 import { goalKey } from '../learn.ts';
 import { store } from '../store.ts';
@@ -25,7 +25,7 @@ export function Card({ view, phase, t, scriptStep }: CardProps) {
   const roles = profile.roles.map((role) => ({ who: t(role.who), what: t(key(`${prefix}.${role.what}`)) }));
   const akaKey = `${prefix}.aka`;
   const aka = akaKey in dictionaries.en ? `${t('phase.akaLabel')}: ${t(key(akaKey))}` : undefined;
-  const scale = [t('phase.scale', { minutes: Math.round(phase.timebox.durationMs / 60_000) })];
+  const scale = [t(framed('phase.scale', view.framework), { minutes: Math.round(phase.timebox.durationMs / 60_000) })];
   if (phase.kind === 'daily') scale.push(t(key(`phase.resume.${view.framework}`)));
   return (
     <div class="lg-card-layout">
@@ -39,7 +39,7 @@ export function Card({ view, phase, t, scriptStep }: CardProps) {
           purpose={t(key(`${prefix}.purpose`))}
           purposeLabel={t('phase.purposeLabel')}
           timebox={minutes(phase.timebox.durationMs, t)}
-          timeboxLabel={t('phase.timeboxLabel')}
+          timeboxLabel={t(framed('phase.timeboxLabel', view.framework))}
           endsLabel={t(phase.timebox.hard ? 'phase.ends.hard' : profile.softEnd)}
           rolesLabel={t('phase.rolesLabel')}
           roles={roles}

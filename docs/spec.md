@@ -804,6 +804,16 @@ a decision that no longer holds is marked superseded with the id that replaces i
   retrospective's action bar sits in the page in every game (`ActionBar flow`), because two stacked bars covered a
   third of a 640 px screen (design); the tour bar shows "14 / 14" (the full "Step 14 of 14" stays for screen readers)
   and "Finish", so it keeps one row at 360 px.
+- **D-132.** The language and fidelity minors of 3 December. A Kanban session never calls its clock a timebox: the
+  Kanban Guide defines no events and no timeboxes, and the Kanban cards already said so. `framed(key, framework)` in
+  `app/game/format.ts` reads the `.kanban` variant of a key when the dictionary has one; the phase card shows "Game
+  clock" and "on the clock", the observations of the Replenishment and the daily say "the game clock" (and name the
+  Replenishment, not "Planning"), and the summary recap says "inside the game clock"; the Kanban facilitator rows and
+  scripts say the same. The Scrum facilitator script no longer asks to select "in the order of the backlog": the
+  Developers select in talk with the Product Owner, and the order only shows what the Product Owner wants first. The
+  selection hint says that taking every item of the theme is this game's rule and that a real Sprint Goal is an
+  objective, not a list. The twelve language minors are applied with the reviewer's wording, except that the
+  Romanian selection hint addresses the team ("selectați"), as the rest of that hint does.
 
 ## 11. Sources
 

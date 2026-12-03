@@ -31,7 +31,7 @@ test('D-129: the Product Backlog counts the goal theme items left and selected, 
   assert.deepEqual(themeCount(view, 'payments'), { left: 2, selected: 1 });
   assert.deepEqual(themeCount(view, 'platform'), { left: 0, selected: 0 });
   assert.equal(createT('en')('commit.goalCount', { theme: 'payments', left: 2, selected: 1 }), 'Sprint Goal theme, Payments: 2 items left in the Product Backlog, 1 selected.');
-  assert.equal(createT('ro')('commit.goalCount', { theme: 'payments', left: 1, selected: 2 }), 'Tema obiectivului, Plăți: 1 element rămas în Product Backlog, 2 selectate.');
+  assert.equal(createT('ro')('commit.goalCount', { theme: 'payments', left: 1, selected: 2 }), 'Tema Sprint Goal‑ului, Plăți: 1 element rămas în Product Backlog, 2 selectate.');
 });
 
 test('D-129: in Sprint Planning the goal theme cards carry a full frame, and the list keeps the backlog order', () => {

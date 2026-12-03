@@ -32,5 +32,5 @@ test('D-126: the item legend is body text, and the goal bonus says when it count
   assert.ok(replenish.includes('<p class="lg-legend">'));
   assert.ok(/\.lg-legend \{[^}]*color: var\(--lg-text\);[^}]*font-size: var\(--lg-t-base\);/.test(polish));
   assert.equal(en['goal.bonus'], '+{bonus} value if met');
-  assert.equal(ro['goal.bonus'], '+{bonus} valoare dacă e atins');
+  assert.equal(ro['goal.bonus'], '+{bonus} valoare dacă obiectivul e atins');
 });

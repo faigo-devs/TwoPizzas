@@ -95,8 +95,8 @@ function sources(dir: string): string[] {
 function templatesIn(text: string): string[] {
   const locals = new Map<string, string>();
   for (const match of text.matchAll(/const (\w+) = `([^`]*)`;/g)) locals.set(match[1] as string, match[2] as string);
-  return [...text.matchAll(/key\(`([^`]*)`\)/g)].map((match) =>
-    (match[1] as string).replace(/\$\{(\w+)\}/g, (whole, name: string) => locals.get(name) ?? whole),
+  return [...text.matchAll(/(?:key\(`([^`]*)`\)|framed\(`([^`]*)`,)/g)].map((match) =>
+    (match[1] ?? match[2] ?? '').replace(/\$\{(\w+)\}/g, (whole, name: string) => locals.get(name) ?? whole),
   );
 }
 

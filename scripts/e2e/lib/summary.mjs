@@ -32,7 +32,8 @@ export async function summaryEvent(run, state, { leaderboardDeadlineMs = 180_000
     const history = player.view.summary.observationHistory.flatMap((entry) => entry.observations);
     run.check(history.length > 0, 'the session sheet has per-event observations', { player, expected: 'at least one observation', found: '0' });
     for (const observation of history) {
-      const title = player.t(`observation.${observation.id}.title`);
+      const base = `observation.${observation.id}.title`;
+      const title = player.t(framework === 'kanban' && `${base}.kanban` in dictionaries.en ? `${base}.kanban` : base);
       run.check(has(title), 'each observation of the history is on the sheet', { player, expected: title, found: 'missing' });
     }
     run.check(
